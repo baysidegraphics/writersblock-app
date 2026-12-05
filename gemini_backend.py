@@ -27,7 +27,7 @@ class GeminiWriterBackend(PlotMixin, ScenesMixin, RevisionMixin, PictureBookMixi
             options['http_options'] = types.HttpOptions(
                 retry_options=types.HttpRetryOptions(attempts=1))
         self.client = (client_factory or genai.Client)(**options) if self.api_key else None
-        self.model_name = "gemini-2.5-flash"
+        self.model_name = "gemini-3.5-flash-lite"
 
 
     def _load_api_key(self):

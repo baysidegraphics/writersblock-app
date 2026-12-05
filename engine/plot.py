@@ -260,7 +260,7 @@ text only and no commentary about the scene, beat, narrative or writing process.
             response = self.client.models.generate_content(
                 model=self.model_name,
                 contents=request,
-                config=types.GenerateContentConfig(temperature=0.55),
+                config=types.GenerateContentConfig(),
             )
             produced = str(getattr(response, "text", "") or "").strip()
             last_issues = self._writer_facing_outline_issues(produced)

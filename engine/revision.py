@@ -50,7 +50,7 @@ Return the report with these sections:
             response = self.client.models.generate_content(
                 model=self.model_name,
                 contents=prompt,
-                config=types.GenerateContentConfig(temperature=0.5),
+                config=types.GenerateContentConfig(),
             )
 
             response_text = response.text.strip() if response and response.text else ""
@@ -219,7 +219,6 @@ Rewritten Manuscript Text:
                 model=self.model_name,
                 contents=prompt,
                 config=types.GenerateContentConfig(
-                    temperature=temperature,
                     system_instruction=(
                         "You are a controlled rewriting engine. Rewrite only the supplied selected text. "
                         "Never echo instructions. Never introduce unrelated characters or storylines. "

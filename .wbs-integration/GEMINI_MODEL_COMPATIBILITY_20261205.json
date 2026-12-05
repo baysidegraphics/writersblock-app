@@ -1,0 +1,41 @@
+{
+  "base_commit": "4983d28a214e603c00d77f7a1f4744a3576abb9b",
+  "base_package": "WBS_MODULAR_20261204_03533310145e",
+  "scope": "Shared Gemini model compatibility only",
+  "availability_run": 47552207996,
+  "explicit_model": "gemini-3.5-flash-lite",
+  "changes": [
+    {
+      "path": "gemini_backend.py",
+      "before_sha256": "5bd7f909a1d9a492d5df3cd57cc03a3fe1129c2d040addb5bd22c8dd3ea316ee",
+      "after_sha256": "72451ae5a217c87ec3e105eb27874452a9289e5fb01c23a2b0995dc6a93cf9b0"
+    },
+    {
+      "path": "engine/plot.py",
+      "before_sha256": "66dc95b601c6c869018fc90a5400b9307863cc6a937cea6aed205d03bd119e95",
+      "after_sha256": "e038b1833e2b4458c3010c4ced4c25dda9561217510ccf446d8a9a2137f7d3a4"
+    },
+    {
+      "path": "engine/scenes.py",
+      "before_sha256": "b32c0c6d8fe01ce3dcb857b9cd43612cc507fdb81d64c9bc39de240301b24d52",
+      "after_sha256": "ca29d93c560505fea1b295134d62c801e8ee0bfd466e26f0068c350f12e9c2c7"
+    },
+    {
+      "path": "engine/revision.py",
+      "before_sha256": "a99f7820c22671cd6394a1090b69faee5e0dcb90ef98870ccc47b6689b5ab6d5",
+      "after_sha256": "2e841464844d57f62664de702e38f8be839801544ae10e828b832529673db849"
+    },
+    {
+      "path": "engine/picture_book.py",
+      "before_sha256": "64e22da9fcd68aabfe816c28979bfbd27e3a59d3be4ec656647b095b489d296f",
+      "after_sha256": "8173994d52f740c51f3f47f4d745df5a2ab72e7ee3f0d569d33c21bebae67f1e"
+    },
+    {
+      "path": "engine/video_director.py",
+      "before_sha256": "2a001e3729b9fb17ebbdedaf3a1a1a6b4c0524f30f094d212e32e0faae00afc3",
+      "after_sha256": "1a68832d1ea28c8372076751bd6da786f441499f4e52044f05a34f690b6eb9c4"
+    }
+  ],
+  "writing_prompts_and_other_logic_AST_identical": true,
+  "production_deployment": false
+}

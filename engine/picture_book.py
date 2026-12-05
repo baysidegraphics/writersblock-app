@@ -82,7 +82,6 @@ Return exactly 16 spread objects numbered 1 through 16, covering pages 1-2 throu
                 model=self.model_name,
                 contents=prompt,
                 config=types.GenerateContentConfig(
-                    temperature=0.35,
                     response_mime_type="application/json",
                 ),
             )

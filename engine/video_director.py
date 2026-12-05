@@ -122,7 +122,7 @@ RULES:
             response = self.client.models.generate_content(
                 model=self.model_name,
                 contents=prompt,
-                config=types.GenerateContentConfig(temperature=0.35),
+                config=types.GenerateContentConfig(),
             )
 
             response_text = response.text.strip() if response and response.text else ""
@@ -191,7 +191,7 @@ STRICT RULES:
             response = self.client.models.generate_content(
                 model=self.model_name,
                 contents=self._video_director_contents(prompt, images),
-                config=types.GenerateContentConfig(temperature=0.65),
+                config=types.GenerateContentConfig(),
             )
 
             response_text = response.text.strip() if response and response.text else ""
@@ -281,7 +281,6 @@ STRICT RULES:
                 model=self.model_name,
                 contents=self._video_director_contents(prompt, images),
                 config=types.GenerateContentConfig(
-                    temperature=0.55 if action_name != "suggest" else 0.7
                 ),
             )
 
@@ -328,7 +327,7 @@ cinematic quality, whimsy, authority, intimacy, or enthusiasm as appropriate.
             response = self.client.models.generate_content(
                 model=self.model_name,
                 contents=prompt,
-                config=types.GenerateContentConfig(temperature=0.5),
+                config=types.GenerateContentConfig(),
             )
 
             response_text = response.text.strip() if response and response.text else ""

@@ -94,7 +94,6 @@ Do not use markdown code blocks.
                 model=self.model_name,
                 contents=prompt,
                 config=types.GenerateContentConfig(
-                    temperature=0.8,
                     system_instruction=(
                         "You are a precise parsing engine. Never wrap structural split markers "
                         "in markdown quotes or code blocks."
