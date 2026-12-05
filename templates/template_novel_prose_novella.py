@@ -1,11 +1,11 @@
 """
-WritersBlock Studios format template: Novel / Prose / Novella
+WritersBlock Studios format template: Novel / Novella
 
 Format-specific UI/configuration data for the selected WritersBlock writing format.
 """
 
 TEMPLATE = {'id': 'novel_prose_novella',
- 'display_name': 'Novel / Prose / Novella',
+ 'display_name': 'Novel / Novella',
  'description': 'Long-form prose fiction with chapter development, character arcs, subplots, pacing, and '
                 'continuity.',
  'uses_existing_concept_layout_as_base': True,
