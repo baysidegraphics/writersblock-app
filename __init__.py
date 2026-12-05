@@ -1,1 +1,0 @@
-# WritersBlock format-template package

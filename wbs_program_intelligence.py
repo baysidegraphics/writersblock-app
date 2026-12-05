@@ -64,12 +64,11 @@ INTERNAL_STAGE_NAMES: Tuple[str, ...] = tuple(dict.fromkeys(stage.internal_stage
 
 PROJECT_TYPES: Tuple[str, ...] = (
     "Novel / Prose",
-    "Standard Manuscript",
     "Short Story",
     "Novella",
     "Audio Book",
     "Screenplay Outline",
-    "Stage Play / Theatre Script",
+    "Stage Play / Dramatic Script",
     "Full Novel Blueprint",
     "Children's Picture Book (32-Page Layout)",
     "YouTube Shorts",
@@ -78,11 +77,10 @@ PROJECT_TYPES: Tuple[str, ...] = (
 
 FINAL_OUTPUT_FORMATS: Tuple[str, ...] = (
     "Novel / Prose",
-    "Standard Manuscript",
     "Short Story",
     "Novella",
     "Screenplay Outline",
-    "Stage Play / Theatre Script",
+    "Stage Play / Dramatic Script",
     "Audio Book",
     "Children's Picture Book (32-Page Layout)",
     "Full Novel Blueprint",
@@ -92,11 +90,10 @@ FINAL_OUTPUT_FORMATS: Tuple[str, ...] = (
 
 FINAL_OUTPUT_DISPLAY_LABELS: Dict[str, str] = {
     "Novel / Prose": "Novel / Prose",
-    "Standard Manuscript": "Standard Manuscript",
     "Short Story": "Short Story",
     "Novella": "Novella",
     "Screenplay Outline": "Screenplay",
-    "Stage Play / Theatre Script": "Stage Play / Theatre Script",
+    "Stage Play / Dramatic Script": "Stage Play / Dramatic Script",
     "Audio Book": "Audiobook Theatre Production Script",
     "Children's Picture Book (32-Page Layout)": "Children's Picture Book",
     "Full Novel Blueprint": "Full Novel Blueprint",
@@ -287,7 +284,7 @@ VERSION_STATUS_BY_SOURCE_STAGE = {
 LEGACY_PROJECT_TYPE_ALIASES = {
     "Novel": "Novel / Prose",
     "Screenplay": "Screenplay Outline",
-    "Stage Play": "Stage Play / Theatre Script",
+    "Stage Play": "Stage Play / Dramatic Script",
     "Audiobook": "Audio Book",
     "Audio Short Story — 15–30 min": "Audio Book",
     "Children's Storybook (32-Page Writing Layout)": PICTURE_BOOK_PROJECT_TYPE,
@@ -331,10 +328,6 @@ def stage_spec(step: int) -> StageSpec:
 
 def resolve_step(internal_stage: str, *, export_view: Optional[bool] = None) -> StageSpec:
     internal = str(internal_stage or "").strip()
-    # Optional report stage added by the modular application. Keep every
-    # historical stage number intact; this shares the existing report mode.
-    if internal == "Publisher Assessment":
-        return StageSpec(6, "Publisher Assessment", internal)
     candidates = [spec for spec in STAGES if spec.internal_stage == internal]
     if not candidates:
         raise ValueError(f"Unsupported WritersBlock internal stage: {internal_stage}")

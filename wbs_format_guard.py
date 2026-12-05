@@ -11,28 +11,21 @@ from copy import deepcopy
 import re
 
 FORMAT_LEGACY = {
-    "poetry": "Poetry",
     "short_story": "Short Story",
     "novel_prose_novella": "Novel / Prose",
     "screenplay": "Screenplay Outline",
-    "stage_play": "Stage Play / Theatre Script",
+    "stage_play": "Stage Play / Dramatic Script",
     "youtube_shorts": "YouTube Shorts",
     "audiobook": "Audio Book",
     "childrens_picture_book": "Children's Picture Book (32-Page Layout)",
     "full_novel_blueprint": "Full Novel Blueprint",
     "podcast_script": "Podcast Script",
     "standard_manuscript": "Standard Manuscript",
-    "biography_memoir": "Biography / Autobiography / Memoir",
-    "childrens_interactive_educational": "Children's Interactive Educational Books",
 }
 
 LEGACY_FORMAT_IDS = {name: key for key, name in FORMAT_LEGACY.items()}
 LEGACY_FORMAT_IDS.update({
-    "Stage Play / Dramatic Script": "stage_play",
     "Novella": "novel_prose_novella",
-    "Novel": "novel_prose_novella",
-    "Prose": "novel_prose_novella",
-    "Novel / Novella": "novel_prose_novella",
     "Screenplay": "screenplay",
     "Stage Play": "stage_play",
     "Audio Short Story — 15–30 min": "audiobook",
@@ -44,25 +37,10 @@ LEGACY_FORMAT_IDS.update({
 # Reused for loads from older project-session snapshots that omitted newer keys.
 # No keys connected to access, licensing, authentication, or secrets belong here.
 PROJECT_RESTORE_DEFAULTS = {
-    "wbs_navigation_checkpoint": {},
-    "wbs_stage4_final_acceptance": {},
     "project_stage": "Intake",
     "story_seed": "",
     "wbs_project_original_concept": "",
     "starting_source_mode": "Story Idea",
-    "version_source_mode": "Custom Plot Line",
-    "saved_version_source_text": "",
-    "saved_version_source_name": "",
-    "saved_version_source_word_count": 0,
-    "quill_starting_direction": "",
-    "project_version_name": "Original",
-    "concept_change_areas": [],
-    "picture_book_word_target": None,
-    "_wbs_picture_book_budget_age": None,
-    "wbs_stage4_scene_approvals": {},
-    "children_publication_layout": None,
-    "publication_layout": None,
-    "publisher_review_state": None,
     "imported_source_text": "",
     "imported_source_name": "",
     "imported_source_word_count": 0,

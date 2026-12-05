@@ -1,11 +1,11 @@
 """
-WritersBlock Studios format template: Stage Play / Theatre Script
+WritersBlock Studios format template: Stage Play / Dramatic Script
 
 Format-specific UI/configuration data for the selected WritersBlock writing format.
 """
 
 TEMPLATE = {'id': 'stage_play',
- 'display_name': 'Stage Play / Theatre Script',
+ 'display_name': 'Stage Play / Dramatic Script',
  'description': 'Live-performance dramatic writing organized around acts, scenes, cast, stageable action, '
                 'dialogue, and practical locations.',
  'uses_existing_concept_layout_as_base': False,
@@ -179,10 +179,3 @@ TEMPLATE = {'id': 'stage_play',
                 'style_reference_help': 'Let Quill use your selected playwright influence to guide dialogue, '
                                         'dramatic structure, pacing, and stagecraft while keeping the play '
                                         'original.'}}
-
-# Keep legacy development-tone metadata compatible with the single runtime tone.
-_tone_field=next(field for field in TEMPLATE['concept_fields'] if field.get('key')=='tone')
-_tone_field['label']='Performance Tone'
-_tone_choices=list(dict.fromkeys(TEMPLATE['concept_ui']['tone_options']+_tone_field['options']+['Suspenseful']))
-TEMPLATE['concept_ui']['tone_options']=_tone_choices
-_tone_field['options']=_tone_choices
