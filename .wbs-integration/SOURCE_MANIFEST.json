@@ -1,0 +1,2253 @@
+{
+  "status": "FROZEN_LOCAL_CANDIDATE_NOT_AUTHORIZED_FOR_DEPLOYMENT",
+  "version": "WBS_MODULAR_20261204_03533310145e",
+  "source": "E:\\1) A.I. Projects\\WBS Modular Commercial\\Test\\release-preparation\\WBS_FEATURE_PARITY_CORRECTIONS_20261123\\application",
+  "entrypoint": "app.py",
+  "source_tree_sha256": "03533310145edc90cd3d86088f5ef48266f2c2ec7e56c20463caae2648f102a8",
+  "file_count": 437,
+  "archive": "WBS_MODULAR_20261204_03533310145e.zip",
+  "archive_sha256": "1a255c6fe3ca359ab81620f2361813ac985c8dab4b29d05d466d0f3183534397",
+  "files": [
+    {
+      "path": ".devcontainer/devcontainer.json",
+      "size": 1046,
+      "sha256": "1da4b571d0b4d6c2a3f44c64bf3d6d7879b733b7a00e6dbd6b57485a1993fc0c"
+    },
+    {
+      "path": ".gitignore",
+      "size": 97,
+      "sha256": "b0540802bb000a0bacb231c10ea15d437a2b01e4b06f3617ef34f715649cc973"
+    },
+    {
+      "path": ".streamlit/config.toml",
+      "size": 178,
+      "sha256": "adeffecebf0264e8c09861e4a5faa5c4b6676e7136e1cfdcb2b35d0f05631aae"
+    },
+    {
+      "path": "__init__.py",
+      "size": 40,
+      "sha256": "f15dd0ed42b9e7efc24e64e13b8c3466bb8a75872fd50b33b4c7c9665ed8ffd0"
+    },
+    {
+      "path": "app.py",
+      "size": 395692,
+      "sha256": "03f859e19eec91788e5a7fd0c82dcb58c1e7645fe11a98f91604cbc940f2bd7a"
+    },
+    {
+      "path": "assets/saved-version-manager.png",
+      "size": 3175671,
+      "sha256": "fd95e1d86d7d7c4b12194f7e23115b591fc157ecf7d53801ffcb1c45e18782b8"
+    },
+    {
+      "path": "assets/short_story/stage-1.svg",
+      "size": 4606147,
+      "sha256": "f4a8a6e8027ecbb3114c96db92b3215d87c4eb144a2cc63125a003af71d50123"
+    },
+    {
+      "path": "assets/short_story/stage-2.svg",
+      "size": 4606148,
+      "sha256": "54595128b0094303ae405435dfd5220da4bf9ef8ec1128689ef739e8858bfd40"
+    },
+    {
+      "path": "assets/short_story/stage-3.svg",
+      "size": 4606145,
+      "sha256": "ea76bda84b35127f5221a1ecd2b537cc9a861cd872d432d46f574d99236fc553"
+    },
+    {
+      "path": "assets/short_story/stage-4.svg",
+      "size": 4606165,
+      "sha256": "5d44ba5b3e8fdd0f1d78253ad1e6a61c6e207b58a9ae24fc322ec459a3a679f1"
+    },
+    {
+      "path": "assets/short_story/stage-5.svg",
+      "size": 4606162,
+      "sha256": "1234c56e05bb2096cbe27c9722185530318ac35ce847d408333309805012a02e"
+    },
+    {
+      "path": "assets/short_story/stage-6.svg",
+      "size": 4606149,
+      "sha256": "de3f507ab49ad491d2183634f013c90391db3d232b773be5d4ca915205357f1d"
+    },
+    {
+      "path": "assets/short_story/stage1_concept_banner.png",
+      "size": 2849675,
+      "sha256": "a04279cd0613b739c6b38d3f5973623191a9546bed7f819b954e52755e70c935"
+    },
+    {
+      "path": "components/image_flow_editor/__init__.py",
+      "size": 1121,
+      "sha256": "b499870e68bacebe062733895a295c7a8935f7e314450ba79e9d844ff85a758d"
+    },
+    {
+      "path": "components/image_flow_editor/editor.js",
+      "size": 1694,
+      "sha256": "836457eba3dda0f2bbd114f514c953b29309364abee86b01abcdd5e3749b82a4"
+    },
+    {
+      "path": "components/novel_scene_editor/__init__.py",
+      "size": 1698,
+      "sha256": "4e84e14bd8aeb205d09ebcb40af9bedd4a71adbbc0818b907eaf0211f0803911"
+    },
+    {
+      "path": "components/novel_scene_editor/editor.js",
+      "size": 876,
+      "sha256": "0f1d5d89de6710bf07dce51432083182fc49d434d9e653c875d75a4dcc710be6"
+    },
+    {
+      "path": "components/page_turn_editor/__init__.py",
+      "size": 1595,
+      "sha256": "2f73521caa6efa82b6cdc826ac6ce0e9e2e91ee2777e9b4e539783a9c73a4f85"
+    },
+    {
+      "path": "components/page_turn_editor/editor.css",
+      "size": 2456,
+      "sha256": "1525a0f83eb38a7a2e46367a8aee8ba34ae87abe76a9c17cdc11b9dd2db2a685"
+    },
+    {
+      "path": "components/page_turn_editor/editor.js",
+      "size": 3624,
+      "sha256": "28aeeb768ae9086283abbf31ed01edcbf3a9ab57c18cec434ac9757bcdf125b6"
+    },
+    {
+      "path": "components/picture_page_preview/__init__.py",
+      "size": 2071,
+      "sha256": "f8198b0f167da7021a0d9501ab41f0a0cabe7c0b078c992e5be4af15c4867263"
+    },
+    {
+      "path": "components/picture_page_preview/preview.css",
+      "size": 1687,
+      "sha256": "a5e6b8e5a35ab8e1146e371cf3cb668663de761552b21e7964c032bfeef04cee"
+    },
+    {
+      "path": "components/picture_page_preview/preview.js",
+      "size": 4675,
+      "sha256": "f6f28571b906ddf4f7c775a036bc47fa0b98955eaa8374f9d70fff408cfb1ced"
+    },
+    {
+      "path": "core/__init__.py",
+      "size": 70,
+      "sha256": "5afd88e4c5baca658f3f197cebd784f2875309d4278519ec91b098b8f6a2f8d8"
+    },
+    {
+      "path": "core/auth_ui.py",
+      "size": 7924,
+      "sha256": "3d827ff77e801d0346c2ffa6ee17d5fdef9cc998a172713c1a3d708928e18730"
+    },
+    {
+      "path": "core/authentication.py",
+      "size": 13969,
+      "sha256": "770a02b2dbcfd8d07ac9a9ed1df8ac07d82467c9e826c8d78f1ab6cfed5e4235"
+    },
+    {
+      "path": "core/checkpoint_sessions.py",
+      "size": 3699,
+      "sha256": "4ab2c7427ccb5c46bbfed7401a0e807b70aec8cdd9cb9a5d60a9e0e2dada34d9"
+    },
+    {
+      "path": "core/children_arrangements.py",
+      "size": 18925,
+      "sha256": "7ddb1749841c8a881d8ab2c972cc9759024264b0b6a80ed2697dabd13321c504"
+    },
+    {
+      "path": "core/children_publication.py",
+      "size": 15881,
+      "sha256": "b6b1c029ef9aedd87826bc3321d5a31bcb1b3f82cb4807810431aa56f2609b47"
+    },
+    {
+      "path": "core/concept_sections.py",
+      "size": 5215,
+      "sha256": "a690dee18058d1d13d0d3689b107fbf1a32aeb6a54593de4e81557643e955126"
+    },
+    {
+      "path": "core/domain_validation.py",
+      "size": 1617,
+      "sha256": "f9c2704440ce260947be98b1c1b9088dcf7388ba6e227a74857edfaff0584663"
+    },
+    {
+      "path": "core/extended_concept.py",
+      "size": 17639,
+      "sha256": "f3a01ad737833a73f5eac624daefdc3c6c6768804c5ba2f86102b1838a1971c3"
+    },
+    {
+      "path": "core/extended_quill.py",
+      "size": 5328,
+      "sha256": "b1f16e6113ca7cb4b43fc4a78a6d0ae4cbf24b24fa2d60f7417dd401b44802ed"
+    },
+    {
+      "path": "core/format_presentation.py",
+      "size": 9274,
+      "sha256": "b9476a477ababdf1d8a057a1fb4e6ae106df2b1d37d475bb93fcfa245070bf35"
+    },
+    {
+      "path": "core/format_services.py",
+      "size": 11133,
+      "sha256": "111d38481c70a29174e6954cb936fb71bc7e2021aaf356e9cc516b8107d61686"
+    },
+    {
+      "path": "core/image_editor.py",
+      "size": 6915,
+      "sha256": "a211c78ef7164b951de26c9c8c45d9dd3f929a768704920d0f7020aa012bbc5f"
+    },
+    {
+      "path": "core/image_library.py",
+      "size": 12785,
+      "sha256": "6019770b49343c23c6bfc4df43f1e6d1a6406e1c470d970bf55e4eb5437962d5"
+    },
+    {
+      "path": "core/image_pdf.py",
+      "size": 14797,
+      "sha256": "f98fc94abd8a1bf583b713cd7f02f6c62bb054fc0dc0c70c5835216209204354"
+    },
+    {
+      "path": "core/image_placement.py",
+      "size": 7453,
+      "sha256": "e1cdd8d713d70cac25e681a2a0ff25bc77f348edd41944945d2a5b196c2d9833"
+    },
+    {
+      "path": "core/inline_images.py",
+      "size": 12658,
+      "sha256": "e67caf78b13f7598079d1b6200b9121d414b9304067ddc463ac11816c60f4bfd"
+    },
+    {
+      "path": "core/integrity.py",
+      "size": 1803,
+      "sha256": "301b708d3772fac31131c871d1bcd40de2085ee6cceadb98605c40294f84e8e0"
+    },
+    {
+      "path": "core/integrity_review.py",
+      "size": 3492,
+      "sha256": "6471fac29fcdc676a99e7a676d3e0ddbaf0a6546183f63589777f9a3f29c3dff"
+    },
+    {
+      "path": "core/manuscript_print.py",
+      "size": 9570,
+      "sha256": "b7912c8b0adfdc0e94173466ed7ce77d929bf2cda664a05fe92d9c70b92c4009"
+    },
+    {
+      "path": "core/manuscript_structure.py",
+      "size": 14791,
+      "sha256": "af5cffe54d0524fe582956cb039ea696572d25c4b77e4f27b1d3c3a119d6db4f"
+    },
+    {
+      "path": "core/new_project.py",
+      "size": 1639,
+      "sha256": "5dcac284ef0fca145f23b99d042664dee6bef17a63652bd4a87dcb7d8d351c1a"
+    },
+    {
+      "path": "core/persistence.py",
+      "size": 7740,
+      "sha256": "1f3763de878cbd9559f85ca6604c4d7f9dbd284a3f2cea40a45d937092c6d656"
+    },
+    {
+      "path": "core/print_export.py",
+      "size": 835,
+      "sha256": "0dce98b7849c943f5ada6651765b047e585570f0cb1a95bed1d57d6f666ab7df"
+    },
+    {
+      "path": "core/project_basics.py",
+      "size": 11180,
+      "sha256": "ae28ca563ebd25a5613f3b0be3ef237df431900b0900647deb43b3b4921a2c04"
+    },
+    {
+      "path": "core/project_state.py",
+      "size": 2088,
+      "sha256": "02be9b914dbc3389fd97132dff5fbf374f96441a6c368fa951ab4a55231c8584"
+    },
+    {
+      "path": "core/publication_choices.py",
+      "size": 4729,
+      "sha256": "ca0809932dc8782070fa7d747b258fb2bfc7de544a56052400fd8a6d305f7756"
+    },
+    {
+      "path": "core/publication_layout.py",
+      "size": 27456,
+      "sha256": "25ea93bbaf2e755f4d079381e840ae7d78177195421b091561b9a2880aeac456"
+    },
+    {
+      "path": "core/publisher_assessment.py",
+      "size": 8322,
+      "sha256": "e39e854c9992241e27c1cb42bda0d39375bc98072ae1c157d0cc822ae29b779c"
+    },
+    {
+      "path": "core/publisher_evaluation.py",
+      "size": 9025,
+      "sha256": "240c217209100ec210417359e830a72a9418eb54b9b07935ff265cb304a2772b"
+    },
+    {
+      "path": "core/publisher_evaluation_service.py",
+      "size": 3635,
+      "sha256": "70c9013d7ab86b0836a13e700d9efeaf56372be393d3979e442a3c771b1adc85"
+    },
+    {
+      "path": "core/publisher_history.py",
+      "size": 4376,
+      "sha256": "ac7a06074650f5bc7aa0ee8284b3515368638b56972b3ed5cd372fb41b89b065"
+    },
+    {
+      "path": "core/publisher_presentation.py",
+      "size": 12513,
+      "sha256": "6e865efd7189ff8e71ba84794b2798054853ceed0a93c8475e856a3dea1fe0e3"
+    },
+    {
+      "path": "core/registry.py",
+      "size": 422,
+      "sha256": "c79fd29b3ed7e28ee62f453aeb727ce574e8b0cfab9727141e3fb93236ceeda5"
+    },
+    {
+      "path": "core/runtime_startup.py",
+      "size": 1671,
+      "sha256": "51cbd59975923aa0389a6d69214668181295e3863dda7269c5389c8d7d31f494"
+    },
+    {
+      "path": "core/save_conflicts.py",
+      "size": 1146,
+      "sha256": "fa41f2278e51461fdc605f7f17c1878064497055abd271aa935029c08f93e38e"
+    },
+    {
+      "path": "core/save_continue.py",
+      "size": 28847,
+      "sha256": "d43ac9eac76b45d64caae840bcd314b10a864ce887aeb0091d3a5c9951fb63fe"
+    },
+    {
+      "path": "core/saved_scene_state.py",
+      "size": 3473,
+      "sha256": "d98ad7a5fbb905c1f5c5ec0c61823f5298aaac3701741c2351e8e366b12f25d7"
+    },
+    {
+      "path": "core/saved_version_manager.py",
+      "size": 12228,
+      "sha256": "cab73a8c7f9aaf9feefcee729a9960900d001618e5dbc287cc5d667fb9f239fb"
+    },
+    {
+      "path": "core/shared_presentation.py",
+      "size": 18000,
+      "sha256": "e110b6628099a10ce0b32c915d2b2c8a04c8f677dcd7e7c89bdc2475d9ee0e07"
+    },
+    {
+      "path": "core/short_story_series_ui.py",
+      "size": 4778,
+      "sha256": "639e794a65f5db4ea691f1b98d0cbbda3a6e2c30b140e6ac8a1dea96e32a13b5"
+    },
+    {
+      "path": "core/stage_navigation.py",
+      "size": 4448,
+      "sha256": "b3357979417af6f762d45a2e958c104cfa1781e19c453057471955ee06f88ebe"
+    },
+    {
+      "path": "core/stages.py",
+      "size": 558,
+      "sha256": "366476edfa248c23f374dd9ff6fe28297616b4375cf6605b31d8786f32d8ebf9"
+    },
+    {
+      "path": "core/starting_storyline_preview.py",
+      "size": 3567,
+      "sha256": "0e006a825dc04e5d84ac2c83d107e475a6469f4ef7250c476136a73856acb974"
+    },
+    {
+      "path": "core/structure_ui.py",
+      "size": 14746,
+      "sha256": "6418692716b6915591a8c372e2b737081ebb01efca27623e411a071575d175e7"
+    },
+    {
+      "path": "core/text.py",
+      "size": 595,
+      "sha256": "0588572ad5d180c237390448b9bf3fe990c9dafa8c95de166746ef622a4e10e9"
+    },
+    {
+      "path": "core/word_count.py",
+      "size": 8707,
+      "sha256": "4b616d08edb2f7c31f486f48b6483bc0f34fd77164088c987c0c38f3881fff0a"
+    },
+    {
+      "path": "core/workflow_checkpoint.py",
+      "size": 3303,
+      "sha256": "d8c43286f551d6b70a2b23910da5a0e7c2bf19b8eb14fa3cacd3fab8c64ab0b5"
+    },
+    {
+      "path": "core/workflow_runtime.py",
+      "size": 11945,
+      "sha256": "2a5bdad5485af968ca603759da82f241b9eac15f9d6da30a551422b80b2c2642"
+    },
+    {
+      "path": "engine/__init__.py",
+      "size": 72,
+      "sha256": "7720e37d5e510ad7227dfd7964fd19b5d7ecafbc66a8692f3250dd8344d85a1b"
+    },
+    {
+      "path": "engine/picture_book.py",
+      "size": 6720,
+      "sha256": "64e22da9fcd68aabfe816c28979bfbd27e3a59d3be4ec656647b095b489d296f"
+    },
+    {
+      "path": "engine/plot.py",
+      "size": 14668,
+      "sha256": "66dc95b601c6c869018fc90a5400b9307863cc6a937cea6aed205d03bd119e95"
+    },
+    {
+      "path": "engine/revision.py",
+      "size": 15601,
+      "sha256": "a99f7820c22671cd6394a1090b69faee5e0dcb90ef98870ccc47b6689b5ab6d5"
+    },
+    {
+      "path": "engine/scenes.py",
+      "size": 10905,
+      "sha256": "b32c0c6d8fe01ce3dcb857b9cd43612cc507fdb81d64c9bc39de240301b24d52"
+    },
+    {
+      "path": "engine/video_director.py",
+      "size": 12267,
+      "sha256": "2a001e3729b9fb17ebbdedaf3a1a1a6b4c0524f30f094d212e32e0faae00afc3"
+    },
+    {
+      "path": "format_quill/__init__.py",
+      "size": 42,
+      "sha256": "38216252795e649c8a738a157503664e737e9cb50a17e1268d1cae1a35b29aa3"
+    },
+    {
+      "path": "format_quill/quill_audiobook.py",
+      "size": 1158,
+      "sha256": "202246775b1b68d8b6f5b963067b120b2ae26689cf89825bc784c10fe1b6af7c"
+    },
+    {
+      "path": "format_quill/quill_biography_memoir.py",
+      "size": 1009,
+      "sha256": "9375a4dd6f832b32b9a83b06a1cd814036c152ba4804dabcd233de719c31e1de"
+    },
+    {
+      "path": "format_quill/quill_childrens_interactive_educational.py",
+      "size": 1586,
+      "sha256": "e0bb2172ccb9394931b7a31d029b7db3031e7d9e9d8fa89a87a67867f97e26d0"
+    },
+    {
+      "path": "format_quill/quill_childrens_picture_book.py",
+      "size": 1218,
+      "sha256": "612a0a4b666751ad9642e0c3076c893e5c839af48de197f6c8801cb8e6f852a0"
+    },
+    {
+      "path": "format_quill/quill_full_novel_blueprint.py",
+      "size": 1202,
+      "sha256": "6dd086f75f3953aec95376908a6d003f3d6e698b260f2de095a66cc109641302"
+    },
+    {
+      "path": "format_quill/quill_novel_prose_novella.py",
+      "size": 1220,
+      "sha256": "414895dbc5a622fc791cd2ffaeeed0370f428680e35ecf909137ba4eb039ecd6"
+    },
+    {
+      "path": "format_quill/quill_podcast_script.py",
+      "size": 1941,
+      "sha256": "60d3839367169963c0f4f80358f8c04b5a1393a781df1006da92a5f6ed399e00"
+    },
+    {
+      "path": "format_quill/quill_poetry.py",
+      "size": 1044,
+      "sha256": "62350b723d1384265cda4ce876bbc7538170e544f87ade1b888d2b55427a6a5f"
+    },
+    {
+      "path": "format_quill/quill_screenplay.py",
+      "size": 1210,
+      "sha256": "4a2a6fab80ad6c02b80cabe89308542a080cf141e065e5b6ec5252003b4e4cb5"
+    },
+    {
+      "path": "format_quill/quill_short_story.py",
+      "size": 1200,
+      "sha256": "b55e5f12f3bd928fbde59760f679a66a5aa0df70ae7383e054c0d63647166f3f"
+    },
+    {
+      "path": "format_quill/quill_stage_play.py",
+      "size": 1283,
+      "sha256": "f0215d2dd47920fb184964d5f22e477e9af642ce8294ec55a6edc73e71aed941"
+    },
+    {
+      "path": "format_quill/quill_standard_manuscript.py",
+      "size": 968,
+      "sha256": "33be2321e3f5fb2bef1673a597d1190196b4c3b9aa36edbe3285d33c43e9ec67"
+    },
+    {
+      "path": "format_quill/quill_youtube_shorts.py",
+      "size": 1030,
+      "sha256": "479ba93776e6c7c8fdab5122e7378f94cd833a8734cf2e89c75f8759fc29bbca"
+    },
+    {
+      "path": "format_quill/README.md",
+      "size": 21,
+      "sha256": "842dde96be1dec98336801fe327f71235536c8484c86547dd0c04ab2c5b58365"
+    },
+    {
+      "path": "formats/__init__.py",
+      "size": 71,
+      "sha256": "30df199750f96680214d8e1faad790c0529e22bee3fda35890d14ad9386f670a"
+    },
+    {
+      "path": "formats/audiobook/__init__.py",
+      "size": 774,
+      "sha256": "766a9ecc9c80ec420e61b121eb74127d73028dc260262933879a9e0ffabf5b02"
+    },
+    {
+      "path": "formats/audiobook/concept_development.py",
+      "size": 41459,
+      "sha256": "f14e7612b939098751cc47993cd54d10c43b2996f1f600f1397e9356c9136505"
+    },
+    {
+      "path": "formats/audiobook/drafting.py",
+      "size": 25185,
+      "sha256": "53aca83b7a3960f51bd7e92492885829ee3528db14f39489f32532bae0efdcdf"
+    },
+    {
+      "path": "formats/audiobook/editorial_layout.py",
+      "size": 6117,
+      "sha256": "dc89b45e5f4ec27f5b5842601a7b4385262a640fa0d422df5f3c170d96758b15"
+    },
+    {
+      "path": "formats/audiobook/editorial_review.py",
+      "size": 56371,
+      "sha256": "4f6f7a6b871a452272aded32946b4a91e0b4135dbbc77b24d0870b7ccaff1f5d"
+    },
+    {
+      "path": "formats/audiobook/exports.py",
+      "size": 493,
+      "sha256": "178b6ae163b2ac3a062c79969e8eaf211f29f81346ba1059e9d6373b9d342f6f"
+    },
+    {
+      "path": "formats/audiobook/final_manuscript.py",
+      "size": 4431,
+      "sha256": "e7bcf119b5b36fcac7170ca8c65fe262afff3991caa431ae11d0708f666549c0"
+    },
+    {
+      "path": "formats/audiobook/helpers.py",
+      "size": 33749,
+      "sha256": "900ff4ff9ead52e7b45009f105169c3fa6e97cc84f94821c928ab93bc0edd8ef"
+    },
+    {
+      "path": "formats/audiobook/plot_architecture.py",
+      "size": 16622,
+      "sha256": "a94163bbec9040a95c8c213edcb5bf4880ba7c45466da405f619676b7b2aa285"
+    },
+    {
+      "path": "formats/audiobook/production.py",
+      "size": 7395,
+      "sha256": "cde83d63618ea608073d8844551bf0ae0ceef47cf646ee64e0a2610b8f3fb8fb"
+    },
+    {
+      "path": "formats/audiobook/publication.py",
+      "size": 308,
+      "sha256": "581dd4a9bdb44d2c888b9fc4df5a2605b5dc0a354b3952532f5c805a263f22c2"
+    },
+    {
+      "path": "formats/audiobook/publisher_assessment.py",
+      "size": 1468,
+      "sha256": "81d7dcfb63a6157563abc728a9e57a926d840685cac48d50148bcba100d68f23"
+    },
+    {
+      "path": "formats/audiobook/scene_scripting.py",
+      "size": 32927,
+      "sha256": "9edb07b138e67e2a5abc05f7fabf0d7c73903f88d695d32d3917639fefe821bc"
+    },
+    {
+      "path": "formats/audiobook/scenes.py",
+      "size": 1725,
+      "sha256": "f22e641d6058efe4764ed1da1ce21c64e4ea201fc12a25b88f018f0c7b8cb098"
+    },
+    {
+      "path": "formats/audiobook/script_polish.py",
+      "size": 4112,
+      "sha256": "ece238ae9922a94bd0faebf7fd28f16b748fc9c6020be50be5e4d0ef7a911092"
+    },
+    {
+      "path": "formats/audiobook/script_rewrite.py",
+      "size": 22563,
+      "sha256": "b1b5d01f381d1244704a335a7d456d9ce1a0574492dd9b2fd6224d57a4fb8cf3"
+    },
+    {
+      "path": "formats/audiobook/stage_layout.py",
+      "size": 22592,
+      "sha256": "f89a19470c1f03620ee66eed213882e3d25acc2bd56133ec5e63eebf228de1a1"
+    },
+    {
+      "path": "formats/audiobook/state.py",
+      "size": 394,
+      "sha256": "1445e2e434dbcfa3bd3e6018c05755869ec3ed3f8d5d7146dfda47ceb2253fea"
+    },
+    {
+      "path": "formats/audiobook/structure.py",
+      "size": 368,
+      "sha256": "76b2382c76194587d918350de5e3311dd941a0c04cfdaf4396459d609c804ef2"
+    },
+    {
+      "path": "formats/biography_memoir/__init__.py",
+      "size": 761,
+      "sha256": "b6bc1db9493ed00c4fb1ded0118f6e0f8ae64f95fabcfaa175e92e4759bb7f3a"
+    },
+    {
+      "path": "formats/biography_memoir/concept_development.py",
+      "size": 1154,
+      "sha256": "197825a6655920d280dd4b1079d2c6bee370c8f13eae144312722e1f52715dbe"
+    },
+    {
+      "path": "formats/biography_memoir/concept_style.py",
+      "size": 4569,
+      "sha256": "7545095ded62567e3a1ef97bb9941d63834f22ddd01bf9ec2b1f1b7958396059"
+    },
+    {
+      "path": "formats/biography_memoir/drafting.py",
+      "size": 171,
+      "sha256": "4117751363cd08da849252c60e00fd47296201a7edd5676a3551c8486a85987a"
+    },
+    {
+      "path": "formats/biography_memoir/editorial_review.py",
+      "size": 2293,
+      "sha256": "8c4d3a1e2053f2d1bdf92d4b89cddde8921cbebbfa63d6328e79147b2df391da"
+    },
+    {
+      "path": "formats/biography_memoir/exports.py",
+      "size": 4490,
+      "sha256": "3ad4c69a92ff6b936abe5458d2609e49a40f976054525deb6a5dc74cb03f7594"
+    },
+    {
+      "path": "formats/biography_memoir/final_manuscript.py",
+      "size": 2311,
+      "sha256": "7ccfa870103afc344438a97be35e3d5280c63f5a8e658b7ecafd5a6b1b77047e"
+    },
+    {
+      "path": "formats/biography_memoir/helpers.py",
+      "size": 366,
+      "sha256": "70aa57cd7b89b9b7622ff88c63aeac1e8062c34e883196c32b0364550b0020a7"
+    },
+    {
+      "path": "formats/biography_memoir/layout_selection.py",
+      "size": 4327,
+      "sha256": "26cbf35ff9051c7c4fa1e7124eeade6f27d71ba7df0bfd5d8410c4f6f47dd3e1"
+    },
+    {
+      "path": "formats/biography_memoir/plot_architecture.py",
+      "size": 1172,
+      "sha256": "cfb5b73a278cc629cbc97e41a8910e8fdc95042126df3935ac0392dd86e96afe"
+    },
+    {
+      "path": "formats/biography_memoir/publication.py",
+      "size": 465,
+      "sha256": "fc9dfe0445d6d3e34efdba84dd3513bf673bbd2a44e0e5fe05a1f05204ee8b9d"
+    },
+    {
+      "path": "formats/biography_memoir/publisher_assessment.py",
+      "size": 1364,
+      "sha256": "499e777d6afff83c65d7b156069f74f969d2a42427edc58d6adb661e41ef3d77"
+    },
+    {
+      "path": "formats/biography_memoir/research_page.py",
+      "size": 14140,
+      "sha256": "47af8b5eb30aaba678c869d4584457a424dbc3371169bb1ca66df6214541a60d"
+    },
+    {
+      "path": "formats/biography_memoir/scene_scripting.py",
+      "size": 1979,
+      "sha256": "50823f6f405d3f2eb7987f87cfe79ab0b1a49d2158712084417a680e43d0aee5"
+    },
+    {
+      "path": "formats/biography_memoir/scenes.py",
+      "size": 819,
+      "sha256": "4fbba3411ddeb371050a528a0ab7dccf03e5ad5bf8aa85913175987aa1abe887"
+    },
+    {
+      "path": "formats/biography_memoir/script_polish.py",
+      "size": 172,
+      "sha256": "ca8ae69ea64f4c33851c18005be9b7b06414c4b11024f0232982bb0dd97fbbc3"
+    },
+    {
+      "path": "formats/biography_memoir/script_rewrite.py",
+      "size": 171,
+      "sha256": "4117751363cd08da849252c60e00fd47296201a7edd5676a3551c8486a85987a"
+    },
+    {
+      "path": "formats/biography_memoir/stage_layout.py",
+      "size": 19009,
+      "sha256": "d228ee81f210c5a05828902a8c73f3b3fd57df5975c76d0efaf5ff9d8f7af908"
+    },
+    {
+      "path": "formats/biography_memoir/state.py",
+      "size": 918,
+      "sha256": "16f7ce9af3c01a4825a37a89da68cbd9a97746cdd863279f745fc61bcf4174d7"
+    },
+    {
+      "path": "formats/biography_memoir/structure.py",
+      "size": 327,
+      "sha256": "efa440f50fef88c6d13e4a322c5daaee55e5405e3f1c5d7fbf0a1c95d0a6ba61"
+    },
+    {
+      "path": "formats/biography_memoir/validation.py",
+      "size": 5075,
+      "sha256": "4f55477691b1888a5ba30037b1ba148de25aaeda8ebc1da67e0b9a38f789fee1"
+    },
+    {
+      "path": "formats/childrens_interactive_educational/__init__.py",
+      "size": 830,
+      "sha256": "5986fdf0a4f5afb2d7bd118a959e6b1cb6cfbe44c6b4c4d5e770f263344fe9cd"
+    },
+    {
+      "path": "formats/childrens_interactive_educational/concept_development.py",
+      "size": 1480,
+      "sha256": "4587fd96f68c0fe109771d8f7755a3d8ea180bfc7b87cf98c95b412681870360"
+    },
+    {
+      "path": "formats/childrens_interactive_educational/concept_style.py",
+      "size": 4438,
+      "sha256": "e0e39f3f58bb8aefcaf74ffbd7aa72475bba34197559c9b53e0c2afdb33d367e"
+    },
+    {
+      "path": "formats/childrens_interactive_educational/digital_output.py",
+      "size": 1494,
+      "sha256": "c21ccd72c9f6e74147f2dc553e8a2b8e4413fd9eb40878e61ea566296e634e9c"
+    },
+    {
+      "path": "formats/childrens_interactive_educational/drafting.py",
+      "size": 171,
+      "sha256": "4117751363cd08da849252c60e00fd47296201a7edd5676a3551c8486a85987a"
+    },
+    {
+      "path": "formats/childrens_interactive_educational/editorial_review.py",
+      "size": 2502,
+      "sha256": "ec5b002195d9576d009eee19c7b02a3ee08f45c2a1ca2a1a443253069a7576c2"
+    },
+    {
+      "path": "formats/childrens_interactive_educational/exports.py",
+      "size": 7098,
+      "sha256": "8bac2c96b19eb31c6456c64e90fce2f5589cca66f807e9c7c5a5d21a007440ae"
+    },
+    {
+      "path": "formats/childrens_interactive_educational/final_manuscript.py",
+      "size": 3185,
+      "sha256": "99db6810c8804f56ec3deab234cdfb99b9a989d2b6d66722f994465c36ad00b6"
+    },
+    {
+      "path": "formats/childrens_interactive_educational/helpers.py",
+      "size": 366,
+      "sha256": "70aa57cd7b89b9b7622ff88c63aeac1e8062c34e883196c32b0364550b0020a7"
+    },
+    {
+      "path": "formats/childrens_interactive_educational/plot_architecture.py",
+      "size": 1423,
+      "sha256": "df303619be5f68209467cd765ef84f884c7c82958e6da3823fdf835a6c8b8ae4"
+    },
+    {
+      "path": "formats/childrens_interactive_educational/publication.py",
+      "size": 322,
+      "sha256": "624484b242f5110f7ba790df7dfb1836ce7042c6d177f38d8f1f19802769c68d"
+    },
+    {
+      "path": "formats/childrens_interactive_educational/publisher_assessment.py",
+      "size": 1364,
+      "sha256": "0cb6da7f251037fb56e788f08a95f7eb553b6dccb7285c3a24aab19a49ef1542"
+    },
+    {
+      "path": "formats/childrens_interactive_educational/scene_scripting.py",
+      "size": 2377,
+      "sha256": "dcf56cccc301b011694b2b2162e7cb0b51ae935be4d41bcad984d310b3bb1f27"
+    },
+    {
+      "path": "formats/childrens_interactive_educational/scenes.py",
+      "size": 819,
+      "sha256": "4fbba3411ddeb371050a528a0ab7dccf03e5ad5bf8aa85913175987aa1abe887"
+    },
+    {
+      "path": "formats/childrens_interactive_educational/script_polish.py",
+      "size": 172,
+      "sha256": "ca8ae69ea64f4c33851c18005be9b7b06414c4b11024f0232982bb0dd97fbbc3"
+    },
+    {
+      "path": "formats/childrens_interactive_educational/script_rewrite.py",
+      "size": 171,
+      "sha256": "4117751363cd08da849252c60e00fd47296201a7edd5676a3551c8486a85987a"
+    },
+    {
+      "path": "formats/childrens_interactive_educational/stage_layout.py",
+      "size": 18042,
+      "sha256": "a1b96a87e9113beafec61ed6b142da6fe633f6a09d1bd158efa6d11c934a8b04"
+    },
+    {
+      "path": "formats/childrens_interactive_educational/state.py",
+      "size": 952,
+      "sha256": "713bf544b89121329f7850a1b4d5766c1b3568dbac2e3d54dcd2f96d77ad115b"
+    },
+    {
+      "path": "formats/childrens_interactive_educational/structure.py",
+      "size": 375,
+      "sha256": "8ff5d4e3d2764de1bb3321946e9c4b31777c6ddd6924cff78865dcebab9d3103"
+    },
+    {
+      "path": "formats/childrens_interactive_educational/teacher_setup.py",
+      "size": 6242,
+      "sha256": "1952e5d1fda0d6f64980cf3590f9096c0d77a937f7ad5442829fe9e43cd7d532"
+    },
+    {
+      "path": "formats/childrens_interactive_educational/validation.py",
+      "size": 5693,
+      "sha256": "32461c9022280cc1122863a3ad9d648fe9337a96a34fa2d5536f67e33b5015b2"
+    },
+    {
+      "path": "formats/childrens_picture_book/__init__.py",
+      "size": 827,
+      "sha256": "51aa81fce2a1594059aa9af466cb22d6e031693ae5bff9e516e6643d1006c350"
+    },
+    {
+      "path": "formats/childrens_picture_book/concept_development.py",
+      "size": 38944,
+      "sha256": "6cf9402581c5af0646f9b3fff6361da721f850ec4b6b42d45268a604393dace8"
+    },
+    {
+      "path": "formats/childrens_picture_book/concept_style.py",
+      "size": 1595,
+      "sha256": "d119da9d0e67cda6a9d3749f9656ef665f80975c246950d33e332e2520bebfff"
+    },
+    {
+      "path": "formats/childrens_picture_book/drafting.py",
+      "size": 30123,
+      "sha256": "e03326d66849734b01f05bbfec4da69d5f56dd04cb536e21c69aef6aa3c7bc44"
+    },
+    {
+      "path": "formats/childrens_picture_book/editorial_review.py",
+      "size": 55909,
+      "sha256": "0fafc70b10bf1a2a37030feabd3fdbc8eaa9a2fe7ffc72f572aaef3cfad52020"
+    },
+    {
+      "path": "formats/childrens_picture_book/exports.py",
+      "size": 493,
+      "sha256": "178b6ae163b2ac3a062c79969e8eaf211f29f81346ba1059e9d6373b9d342f6f"
+    },
+    {
+      "path": "formats/childrens_picture_book/final_manuscript.py",
+      "size": 4444,
+      "sha256": "301ed54f2cd62383a1dd112347e183571cd979d792c9a341503e9c9ff319dcdf"
+    },
+    {
+      "path": "formats/childrens_picture_book/helpers.py",
+      "size": 41119,
+      "sha256": "cac98ebb317256b327508ab1e51c78e5a76b04cb2294d3b99026242dd664daf7"
+    },
+    {
+      "path": "formats/childrens_picture_book/image_placement_ui.py",
+      "size": 24763,
+      "sha256": "d70ad221c099c804da2906075e615566938f02fa9d3853693e5513220736edc8"
+    },
+    {
+      "path": "formats/childrens_picture_book/page_budget.py",
+      "size": 3254,
+      "sha256": "498be32bbb653c231e76261e351319e98e97b817e5f5bd0f3e79dc17b92fe077"
+    },
+    {
+      "path": "formats/childrens_picture_book/page_images.py",
+      "size": 16995,
+      "sha256": "f6119706d72528e4605105801385d957ae5ec2281d49a4f21e1e27d1008cd688"
+    },
+    {
+      "path": "formats/childrens_picture_book/page_turn_ui.py",
+      "size": 5281,
+      "sha256": "99a9f71a75030451cd78f535f41377e0c031d65847ce7c87cf19390d3822eec0"
+    },
+    {
+      "path": "formats/childrens_picture_book/page_turns.py",
+      "size": 10497,
+      "sha256": "15174caaeacf6e4ae24f014ace553d9064ca9f33b6b52a3e0976c97cbc808f8d"
+    },
+    {
+      "path": "formats/childrens_picture_book/plot_architecture.py",
+      "size": 14090,
+      "sha256": "60bdbefb0e9249fe3d95b47eb99d69b0be05488a6e6b8bac258b82b546b278f8"
+    },
+    {
+      "path": "formats/childrens_picture_book/publication.py",
+      "size": 300,
+      "sha256": "d16355b3619fc732f3e468ff8ad376c47467b497647bec9eb85aadf0e1782a73"
+    },
+    {
+      "path": "formats/childrens_picture_book/publisher_assessment.py",
+      "size": 1634,
+      "sha256": "be9f458e1948eccb71845acfe1c1487ee890408138148254cf87a08f70669e0e"
+    },
+    {
+      "path": "formats/childrens_picture_book/scene_scripting.py",
+      "size": 31996,
+      "sha256": "2ac918520d2d6b411de8bfd803dc7627bb5d07e49d8d74935c98091745f5e505"
+    },
+    {
+      "path": "formats/childrens_picture_book/scenes.py",
+      "size": 1725,
+      "sha256": "f22e641d6058efe4764ed1da1ce21c64e4ea201fc12a25b88f018f0c7b8cb098"
+    },
+    {
+      "path": "formats/childrens_picture_book/script_polish.py",
+      "size": 4134,
+      "sha256": "5f20e92e70e6009c83bea82cb01a3f9fb9149d15448d1020c9d9c8312910278c"
+    },
+    {
+      "path": "formats/childrens_picture_book/script_rewrite.py",
+      "size": 22757,
+      "sha256": "774202c77e0782cf3fc0077cf7556f0926cbf7bc0e161947c14e78281c18a355"
+    },
+    {
+      "path": "formats/childrens_picture_book/stage_layout.py",
+      "size": 19812,
+      "sha256": "16913d761df0ed032bb56f3aa5d2edc5b8f6abc5c7acaabec6f72980f5e2a556"
+    },
+    {
+      "path": "formats/childrens_picture_book/state.py",
+      "size": 407,
+      "sha256": "802bc728dd3942608315ba0b7b4eded08ba095bc13e57ce3b63ad4835f864f7d"
+    },
+    {
+      "path": "formats/childrens_picture_book/structure.py",
+      "size": 387,
+      "sha256": "be5559740a57d6215b1ce2bb1278986547fe0e0778df84ef81483f3a40e2ae1b"
+    },
+    {
+      "path": "formats/common/__init__.py",
+      "size": 62,
+      "sha256": "878c3bb915378eda92f0e0ac098ac831aa774fd2a17507ae90514fdc78597e34"
+    },
+    {
+      "path": "formats/common/concept.py",
+      "size": 1227,
+      "sha256": "c39038f16bb343195fa340a0f6e4b0ef231e217dd3c9f9901f04e95ac6474354"
+    },
+    {
+      "path": "formats/extension_manifest.json",
+      "size": 6710,
+      "sha256": "6a6d972d263471470d6791d234e6725321ee946786f79a78fc25cda8aeff349b"
+    },
+    {
+      "path": "formats/full_novel_blueprint/__init__.py",
+      "size": 878,
+      "sha256": "15cb3247f60f5c6a22a370ee85bb0565befca2caf8627074690a07c2e6a4be6e"
+    },
+    {
+      "path": "formats/full_novel_blueprint/concept_development.py",
+      "size": 38652,
+      "sha256": "5b9efc99bfcf330aaa7b033ca56cee91235cc3a9f36b837b47cfea5ce73c1213"
+    },
+    {
+      "path": "formats/full_novel_blueprint/drafting.py",
+      "size": 23631,
+      "sha256": "a1c5bed4c8ce70231be91a73f6a42b4a7311f5b9005b12a51fb0fdc48affd069"
+    },
+    {
+      "path": "formats/full_novel_blueprint/editorial_review.py",
+      "size": 58278,
+      "sha256": "fdcd30514d992129dddc8b6fb1de9054c5088adbb1282a60caebc1a5ffeb97e5"
+    },
+    {
+      "path": "formats/full_novel_blueprint/exports.py",
+      "size": 493,
+      "sha256": "178b6ae163b2ac3a062c79969e8eaf211f29f81346ba1059e9d6373b9d342f6f"
+    },
+    {
+      "path": "formats/full_novel_blueprint/final_manuscript.py",
+      "size": 4442,
+      "sha256": "e74e9ca26c6ebc2cb1d30e6f6cfabf767770d4aa3f33374ae83d1b875183e129"
+    },
+    {
+      "path": "formats/full_novel_blueprint/helpers.py",
+      "size": 33793,
+      "sha256": "4a7e77dabfb304c0f8fefb6218bb7bd8a92aebe42c5b8c4515db41b7fae6af1a"
+    },
+    {
+      "path": "formats/full_novel_blueprint/plot_architecture.py",
+      "size": 14084,
+      "sha256": "550f3b976560bef97e90d564f63ecdbd8cec181e795b46febb3f08d9d660d239"
+    },
+    {
+      "path": "formats/full_novel_blueprint/publication.py",
+      "size": 290,
+      "sha256": "64b76a3dc402e9b139c1acf5022bfac4f11de0cb0e076a179460a98bed0ee67a"
+    },
+    {
+      "path": "formats/full_novel_blueprint/publisher_assessment.py",
+      "size": 1490,
+      "sha256": "548daaaebea94176e08808be136aeee6170d0d8467a91b5aa866be053ee6668d"
+    },
+    {
+      "path": "formats/full_novel_blueprint/scene_scripting.py",
+      "size": 31994,
+      "sha256": "de0948c54cf7aaa0253ad5a92f9c5cd16b0ea81e07eea909a7b0430ce09204c2"
+    },
+    {
+      "path": "formats/full_novel_blueprint/scenes.py",
+      "size": 1725,
+      "sha256": "f22e641d6058efe4764ed1da1ce21c64e4ea201fc12a25b88f018f0c7b8cb098"
+    },
+    {
+      "path": "formats/full_novel_blueprint/script_polish.py",
+      "size": 4123,
+      "sha256": "72be7275fb8ff9477c51b211727be93e94d9cff304f72eceb1432e3fe244a48b"
+    },
+    {
+      "path": "formats/full_novel_blueprint/script_rewrite.py",
+      "size": 22574,
+      "sha256": "249eda5844ce9a78184cc4b1ca1ccefa3225682108d0ee1e0d037ecab1927f95"
+    },
+    {
+      "path": "formats/full_novel_blueprint/state.py",
+      "size": 405,
+      "sha256": "3ceae12b14272028afd382893d1b77c3d6f3499fc30c3ac125988db4b5a6e8ad"
+    },
+    {
+      "path": "formats/full_novel_blueprint/structure.py",
+      "size": 354,
+      "sha256": "3e8026fcc099e5989cc72af5491acb69aa8aa8342c09b53045eefa390b7074e1"
+    },
+    {
+      "path": "formats/novel_prose_novella/__init__.py",
+      "size": 874,
+      "sha256": "da8e32d39a3d4f359aa273659e8176cbbb34e98d9edfb885be91a6dcde4339a9"
+    },
+    {
+      "path": "formats/novel_prose_novella/concept_cleanup.py",
+      "size": 2791,
+      "sha256": "53283baa23824153ef4d21c6db03cce4ac9e456bc400aea99b7c026c94190ae5"
+    },
+    {
+      "path": "formats/novel_prose_novella/concept_development.py",
+      "size": 38192,
+      "sha256": "917b22294f9892226f1ad180132e427d0f3cea650b1867067a75880e43447278"
+    },
+    {
+      "path": "formats/novel_prose_novella/drafting.py",
+      "size": 23668,
+      "sha256": "03e444ee21453c39f8e746ba83e2da664132de8067eb04d536af102ecdd76546"
+    },
+    {
+      "path": "formats/novel_prose_novella/editorial_review.py",
+      "size": 48525,
+      "sha256": "500bd7c6f4b4e166b048a6e5f632a75f45779ed4296f0c4f2c3eff1d3e3fe13d"
+    },
+    {
+      "path": "formats/novel_prose_novella/exports.py",
+      "size": 493,
+      "sha256": "178b6ae163b2ac3a062c79969e8eaf211f29f81346ba1059e9d6373b9d342f6f"
+    },
+    {
+      "path": "formats/novel_prose_novella/final_manuscript.py",
+      "size": 4441,
+      "sha256": "904cd61768bb4b6ce787e16ab454b542353cc07cce951c4715f405e6b6476d5c"
+    },
+    {
+      "path": "formats/novel_prose_novella/final_workspace.py",
+      "size": 4129,
+      "sha256": "d77f1ecad3182c3129c7fb353bfa3a9b83feb0db13abbc458368beba46bd6669"
+    },
+    {
+      "path": "formats/novel_prose_novella/helpers.py",
+      "size": 40631,
+      "sha256": "8aa22f41c81050518537bdd0d8009cbb32a32efa9bf1915c73c38e6f421e641f"
+    },
+    {
+      "path": "formats/novel_prose_novella/illustrations.py",
+      "size": 2149,
+      "sha256": "98f2cb50c6e2b9ece1ea8315c92581e62de187b1dd6998bdc64e402d25bbd4a5"
+    },
+    {
+      "path": "formats/novel_prose_novella/planning.py",
+      "size": 961,
+      "sha256": "338f74be68eb9182ef4732adcd4dc6054bc11d3806680ef7fb4457b8b7431edc"
+    },
+    {
+      "path": "formats/novel_prose_novella/plot_architecture.py",
+      "size": 14845,
+      "sha256": "c7edda6e604279a7a7f30e28e8947a624653694702b4c54cdb100c794bd4647a"
+    },
+    {
+      "path": "formats/novel_prose_novella/publication.py",
+      "size": 445,
+      "sha256": "3018178e6ccb582a60551753febb099944537829285d91a28227bad503b32b0c"
+    },
+    {
+      "path": "formats/novel_prose_novella/publisher_assessment.py",
+      "size": 210,
+      "sha256": "143d7324fa823922ef81131a0b773ad6f9fefe92b06b682bc6ace66ab8091f1a"
+    },
+    {
+      "path": "formats/novel_prose_novella/publisher_workspace.py",
+      "size": 9931,
+      "sha256": "49a26b92d5233ebd9b34ed054a64bf4ab26a20ab2d0bc7f94fc571ebf43665ae"
+    },
+    {
+      "path": "formats/novel_prose_novella/review_controls.py",
+      "size": 2822,
+      "sha256": "c5bc1e67d1c2882197c746ae825b47ec4db31787f31b840810d9f8e6b108defe"
+    },
+    {
+      "path": "formats/novel_prose_novella/review_style.py",
+      "size": 2560,
+      "sha256": "2a14fbbc0d6eac6d3c15ef66ea43f83f6656c6bfd7a541e2d66586c005d5e161"
+    },
+    {
+      "path": "formats/novel_prose_novella/scene_scripting.py",
+      "size": 31993,
+      "sha256": "4e19be271e0efbb919adde9edc25e2d0725f65f55ac11f52ce48ea2daa79845e"
+    },
+    {
+      "path": "formats/novel_prose_novella/scene_workspace.py",
+      "size": 9744,
+      "sha256": "83118f7a240fb80660b513def219f9bfcce84053a6e26360baa7e7aea0a04678"
+    },
+    {
+      "path": "formats/novel_prose_novella/scenes.py",
+      "size": 1995,
+      "sha256": "b93ba5dd24474db14ab0ae81707f01dcc3e8176d5b9efaefb418ebbef7d83781"
+    },
+    {
+      "path": "formats/novel_prose_novella/script_polish.py",
+      "size": 4122,
+      "sha256": "c0f0617275bd126423dc112a6c463e8f3a56ca8aadc6540563457d2c278c9dd1"
+    },
+    {
+      "path": "formats/novel_prose_novella/script_rewrite.py",
+      "size": 22573,
+      "sha256": "b593bf3304a44079b507d3b2be91b0ea830bbf5d4e31ee4d56de6287981ed672"
+    },
+    {
+      "path": "formats/novel_prose_novella/state.py",
+      "size": 404,
+      "sha256": "f6d687cc5be701b08a7d5147a74bbbc610d59c39c35b49689e733e8d892f0c7a"
+    },
+    {
+      "path": "formats/novel_prose_novella/structure.py",
+      "size": 333,
+      "sha256": "0c6be3e432bc90be43581ccd9da472d2be7d3a5dbb9405b451b15ed35a363c4f"
+    },
+    {
+      "path": "formats/novel_prose_novella/work_type.py",
+      "size": 6717,
+      "sha256": "1c1a1d1e41e6988cffb38afded7c4f018a03e67df8603e36be4d08899efd6520"
+    },
+    {
+      "path": "formats/podcast_script/__init__.py",
+      "size": 1430,
+      "sha256": "c466e91fad3edadc5efe131832875b3e830362273f25aac143279df4d33157d9"
+    },
+    {
+      "path": "formats/podcast_script/concept_development.py",
+      "size": 27379,
+      "sha256": "ebafb520c8fd6adc307830b19c4c0426c41dedb6f9e75132d8a62b6713ff3ba1"
+    },
+    {
+      "path": "formats/podcast_script/concept_paths.py",
+      "size": 12204,
+      "sha256": "06a6404a5d604ceabc9066f522ceb1aee8c28ef851f1ec461e8b6132d528175d"
+    },
+    {
+      "path": "formats/podcast_script/drafting.py",
+      "size": 23625,
+      "sha256": "97989e702d8b00923a10263a0808f5439e7f1edcb1379fd270df89146e7ad736"
+    },
+    {
+      "path": "formats/podcast_script/editorial_review.py",
+      "size": 58497,
+      "sha256": "02b5aa979ebc3f00dcbd421c8deb330040276333908737d9df54a78f02c2dc1b"
+    },
+    {
+      "path": "formats/podcast_script/exports.py",
+      "size": 493,
+      "sha256": "178b6ae163b2ac3a062c79969e8eaf211f29f81346ba1059e9d6373b9d342f6f"
+    },
+    {
+      "path": "formats/podcast_script/final_manuscript.py",
+      "size": 4533,
+      "sha256": "e89a0995070c376957bd72113242d4e605b60ac9ad6292f9e01ef40a4282b3ba"
+    },
+    {
+      "path": "formats/podcast_script/final_workspace.py",
+      "size": 5038,
+      "sha256": "b05ac56f6ea7c1d1acbc0060fb2f1c5028bdf133a9d9f1d1cb2da56bf6ae76e5"
+    },
+    {
+      "path": "formats/podcast_script/formatting.py",
+      "size": 1583,
+      "sha256": "df7cf3714c480e31ffddeb5b48475672e84fd585012d817a947c5718a064bb8c"
+    },
+    {
+      "path": "formats/podcast_script/helpers.py",
+      "size": 33769,
+      "sha256": "7738e9949777f6cd26d4e25a4abd78ddb5711762c344933bf6e8f711e08f36c4"
+    },
+    {
+      "path": "formats/podcast_script/plot_architecture.py",
+      "size": 14066,
+      "sha256": "14d65e442d39d65698980af6d73b07fa65f2424090fcdd38a8e0319e59182dae"
+    },
+    {
+      "path": "formats/podcast_script/publication.py",
+      "size": 279,
+      "sha256": "45954f85d43175cb6644cdbb323dad6128f59dde80e0a0751fc92daa9946183b"
+    },
+    {
+      "path": "formats/podcast_script/publisher_assessment.py",
+      "size": 1579,
+      "sha256": "bec221ace8c39761939042060dc15b9d462aa609022e6fd70f2000cc6f399915"
+    },
+    {
+      "path": "formats/podcast_script/publisher_workspace.py",
+      "size": 10256,
+      "sha256": "71467b6735224c0a824560f2fdbc500980c2c131d489c0b53fd8f4afa63c2351"
+    },
+    {
+      "path": "formats/podcast_script/review_workspace.py",
+      "size": 5190,
+      "sha256": "16d2e54401280a7014db43752d05b591f5fab140834cb2db5bbc55b14cac22aa"
+    },
+    {
+      "path": "formats/podcast_script/scene_scripting.py",
+      "size": 32168,
+      "sha256": "a23dc1f7190c75a3a1ec7d3530522692c0a587cada30625853f0fec28707ef2c"
+    },
+    {
+      "path": "formats/podcast_script/scene_workspace.py",
+      "size": 18310,
+      "sha256": "a69e9864c0b0112b3308ab93a2f83792641b1031cdb50edd3ef8697fea880a14"
+    },
+    {
+      "path": "formats/podcast_script/scenes.py",
+      "size": 2430,
+      "sha256": "2a7114122f0dff1339c417974d0f707af70aaeafb0a00066bbcad3ffbdab0265"
+    },
+    {
+      "path": "formats/podcast_script/script_polish.py",
+      "size": 4117,
+      "sha256": "a1b60baf776c33ee1949d5b72c5e939de51dd418e575caa15fea816aa4fc1ee3"
+    },
+    {
+      "path": "formats/podcast_script/script_rewrite.py",
+      "size": 22568,
+      "sha256": "6bc10c60e5199df94c488f570c244c733ec7fb440f3e5b50ca35f0965913b1e1"
+    },
+    {
+      "path": "formats/podcast_script/state.py",
+      "size": 399,
+      "sha256": "029e5d248b49479e6d872b4eecff4363cca93dd3def5b3491a2769da47d98415"
+    },
+    {
+      "path": "formats/podcast_script/structure.py",
+      "size": 308,
+      "sha256": "dad3ce94c3c686207292e680d8c0865fe2f30d0495c633b6b916e3ebc07dde4d"
+    },
+    {
+      "path": "formats/poetry/__init__.py",
+      "size": 636,
+      "sha256": "b8f92529a220fea7e672f535d9608d606cd1f5e639b4899aa49182c02ae5127b"
+    },
+    {
+      "path": "formats/poetry/concept_development.py",
+      "size": 42,
+      "sha256": "9fa07228b2ce4d52f4fdca1a2302ff57a7366bb48acbcd83ebbd2596337de897"
+    },
+    {
+      "path": "formats/poetry/drafting.py",
+      "size": 46,
+      "sha256": "c50a9acac3ee90af6797846ac6f542663bbb75dff5fb3e223c3a58fe945e237e"
+    },
+    {
+      "path": "formats/poetry/editor.py",
+      "size": 1772,
+      "sha256": "5796eca6f57c86ff8e5ecc1d2742365749e7786eac042651771f80adacaa44ef"
+    },
+    {
+      "path": "formats/poetry/editorial_review.py",
+      "size": 44,
+      "sha256": "76cf529e11a7cfad23eb993306ab4f382737c28b537b87169fe0ecf9e92115a8"
+    },
+    {
+      "path": "formats/poetry/exports.py",
+      "size": 9284,
+      "sha256": "79a41dcf297d6019de5221a912d14d8145e502fcab2eec835a66ea47d54f9abf"
+    },
+    {
+      "path": "formats/poetry/final_manuscript.py",
+      "size": 40,
+      "sha256": "08ab884f267697608d3447a605729b5e3206e5d0c0ac497294afe50ea27be034"
+    },
+    {
+      "path": "formats/poetry/helpers.py",
+      "size": 440,
+      "sha256": "441ff87b892d1181e5531deedd914582781c7580cb11a7fc68a79ffa5773123d"
+    },
+    {
+      "path": "formats/poetry/integrity_panel.py",
+      "size": 3475,
+      "sha256": "010d4175541be2c7cc262f3bf9250f65b449bf1afca454b0a28261c3df59259b"
+    },
+    {
+      "path": "formats/poetry/plot_architecture.py",
+      "size": 47,
+      "sha256": "9e1be52b706b179ece0580a2d93c5c3fc351c5bcda72d1f1ee61df9ad13a758f"
+    },
+    {
+      "path": "formats/poetry/presentation.py",
+      "size": 9297,
+      "sha256": "06d906fafb612778373fab7a514a927a8f2d01c3cbc82b080c5189044bb5b796"
+    },
+    {
+      "path": "formats/poetry/publication.py",
+      "size": 144,
+      "sha256": "52c0f85752600073a967164e6a51718b173d78ae92f86fc90b0c62bb9ec58d92"
+    },
+    {
+      "path": "formats/poetry/publisher.py",
+      "size": 7631,
+      "sha256": "a431dc129af9b00d201370ec6e329a60bba69b5bd4bf7098ca6edd8e938cd6fc"
+    },
+    {
+      "path": "formats/poetry/publisher_assessment.py",
+      "size": 44,
+      "sha256": "5d75b081d135db3fde73c53e5f887bdcea6c921d1a74e1dc01cf9c7343473c74"
+    },
+    {
+      "path": "formats/poetry/review.py",
+      "size": 3748,
+      "sha256": "7a00da3085a7aa3fbb151b1d94a6343651b3c88159c6dc5641ebfbeb10c01c96"
+    },
+    {
+      "path": "formats/poetry/scene_scripting.py",
+      "size": 46,
+      "sha256": "c50a9acac3ee90af6797846ac6f542663bbb75dff5fb3e223c3a58fe945e237e"
+    },
+    {
+      "path": "formats/poetry/scenes.py",
+      "size": 360,
+      "sha256": "7dce3a180a1d549a2e83bcc9fd160ada1ebfc718f6ce217f9eb4adab4b39c1dd"
+    },
+    {
+      "path": "formats/poetry/script_polish.py",
+      "size": 44,
+      "sha256": "76cf529e11a7cfad23eb993306ab4f382737c28b537b87169fe0ecf9e92115a8"
+    },
+    {
+      "path": "formats/poetry/script_rewrite.py",
+      "size": 46,
+      "sha256": "c50a9acac3ee90af6797846ac6f542663bbb75dff5fb3e223c3a58fe945e237e"
+    },
+    {
+      "path": "formats/poetry/state.py",
+      "size": 2572,
+      "sha256": "d269f85fe4e40db56b7f35332baf4a1937dd7c7655aff91eecae9a86e0616464"
+    },
+    {
+      "path": "formats/poetry/structure.py",
+      "size": 200,
+      "sha256": "a254ac6704a5f8558325e2f7f1b7dac2bddedbacf37739e720e625123a9a911e"
+    },
+    {
+      "path": "formats/poetry/workflow_controls.py",
+      "size": 8596,
+      "sha256": "bcfdaf4a3ee809565dd84f847e4dac7cdfded7e0e1bcca4d0572642f4e6a5509"
+    },
+    {
+      "path": "formats/poetry/workspace.py",
+      "size": 13779,
+      "sha256": "20b6411fd2cef8d6b1691466616ce3f60c018e4595cb15fecf97f8e9af7140c0"
+    },
+    {
+      "path": "formats/screenplay/__init__.py",
+      "size": 967,
+      "sha256": "f17b11070083b271fea389e69d3b1d69c9407f6348a49214fd0b2936a5f8f1d6"
+    },
+    {
+      "path": "formats/screenplay/concept_development.py",
+      "size": 27110,
+      "sha256": "58cd699a47a34d3f1e697129d3286f478e5d49d4d2870d479117e5bb909b3025"
+    },
+    {
+      "path": "formats/screenplay/concept_paths.py",
+      "size": 12209,
+      "sha256": "edae55d9420b242b576ba8044b550f467775950e09b988e6fabb5db2f1113b85"
+    },
+    {
+      "path": "formats/screenplay/drafting.py",
+      "size": 23621,
+      "sha256": "a4c04bee8359b92843a0eadb66f33d672c5d05c59f5f7f8ba7d10273ec9d66c9"
+    },
+    {
+      "path": "formats/screenplay/editor.py",
+      "size": 2795,
+      "sha256": "f275a87ac016523c2a6dcfd1e6ad47ac4dc1be4597eb3fd651a22b6c034b9c10"
+    },
+    {
+      "path": "formats/screenplay/editorial_review.py",
+      "size": 58268,
+      "sha256": "2757e8fab7855de8ac4d3eb1fffdb4cacf7a3cf50067f663b2dc88f52490035a"
+    },
+    {
+      "path": "formats/screenplay/exports.py",
+      "size": 493,
+      "sha256": "178b6ae163b2ac3a062c79969e8eaf211f29f81346ba1059e9d6373b9d342f6f"
+    },
+    {
+      "path": "formats/screenplay/final_manuscript.py",
+      "size": 4432,
+      "sha256": "1513583866feb4d627e03976a6ee2e9cbbcf59c344299c5ca6e9bce78e2c4c0c"
+    },
+    {
+      "path": "formats/screenplay/formatting.py",
+      "size": 1675,
+      "sha256": "92532d5381cfcf33a1d8bb5a639d3a5fd86890c0e8f73d171cbe822d91cc7682"
+    },
+    {
+      "path": "formats/screenplay/helpers.py",
+      "size": 33753,
+      "sha256": "bf1e1d129d84ca8a76b3b06b7086dfb01191f534b5701eeb92be40b641620be1"
+    },
+    {
+      "path": "formats/screenplay/plot_architecture.py",
+      "size": 13858,
+      "sha256": "917f3c50e0c85ce15baff12c1fd26bc7441e5cd0bd2075dfb71ac8cd5eebbdd5"
+    },
+    {
+      "path": "formats/screenplay/publication.py",
+      "size": 287,
+      "sha256": "1d982ea36866d55d01a09964dcdb56eb3c33c1550a419425e5850014a309e78e"
+    },
+    {
+      "path": "formats/screenplay/publisher_assessment.py",
+      "size": 1470,
+      "sha256": "fa5dde3164614b9cc4c36716c46e816316ce501cd0baea601b62f19e9ec254e5"
+    },
+    {
+      "path": "formats/screenplay/scene_scripting.py",
+      "size": 31984,
+      "sha256": "eb44d87af82a3cf1490bae604453954586842a01fd8d4146633d7b778ebcbb57"
+    },
+    {
+      "path": "formats/screenplay/scenes.py",
+      "size": 2437,
+      "sha256": "33ba78be11d32f7ba5c59faad75d68288d607c1bd8084174ab09bf3dc2c82905"
+    },
+    {
+      "path": "formats/screenplay/screenplay_editor.js",
+      "size": 5893,
+      "sha256": "1b476ef8e7c64fe268d1e428490aa9ff9c6e9471225454e491dae398a9499a26"
+    },
+    {
+      "path": "formats/screenplay/script_polish.py",
+      "size": 4113,
+      "sha256": "7c478169e225cbc71434177fdc5315564e2af1ff82ce90697ccc65b801c9803d"
+    },
+    {
+      "path": "formats/screenplay/script_rewrite.py",
+      "size": 22564,
+      "sha256": "fdc689d1d4d01b5c8b36c5003301cede6d30e536086b10264ca0f6e33f02561b"
+    },
+    {
+      "path": "formats/screenplay/state.py",
+      "size": 395,
+      "sha256": "d87489772dabbd57b2e8e239feb912812ad97d770994a5052034506afc622bab"
+    },
+    {
+      "path": "formats/screenplay/structure.py",
+      "size": 301,
+      "sha256": "74119a6b5be6dbfa654af2fc644e64d052e9c87983e2d0e3b259010183ccb86e"
+    },
+    {
+      "path": "formats/screenplay/workspace.py",
+      "size": 11074,
+      "sha256": "9240532edd6931fd67e3666e5e0038f7ca44d0849b6b3c49828439c1eeb04dde"
+    },
+    {
+      "path": "formats/screenplay/workspace_state.py",
+      "size": 6028,
+      "sha256": "5b9b29b87207b723df66f2ec104332de5ebd1b0330280d4240bd71158a2f7c43"
+    },
+    {
+      "path": "formats/screenplay/workspace_style.py",
+      "size": 4084,
+      "sha256": "d7c5eb37bb2133b27b56b706852f37322bf3c06d060b70613296fe2891721963"
+    },
+    {
+      "path": "formats/short_story/__init__.py",
+      "size": 842,
+      "sha256": "700ae152378eb025753053de58a4e52b909a950519fbff78d39da1a223538414"
+    },
+    {
+      "path": "formats/short_story/concept_development.py",
+      "size": 52458,
+      "sha256": "aaee0cc456ba140c7bfea5c2670be705841942111990bd610ff22f8b7e1bf9e2"
+    },
+    {
+      "path": "formats/short_story/drafting.py",
+      "size": 23622,
+      "sha256": "e6c674f0d8d846d72287b97acfac69048576231ddbffbfc5df62ea8122e94272"
+    },
+    {
+      "path": "formats/short_story/editorial_review.py",
+      "size": 71578,
+      "sha256": "0e9826fe223434248327cbf912fed93ce11694d451a119b710bc5483cc86a609"
+    },
+    {
+      "path": "formats/short_story/final_manuscript.py",
+      "size": 4433,
+      "sha256": "adabeab546555a6fc88c17cc93d6555655f88f4771d9066bf10c7cb23100288f"
+    },
+    {
+      "path": "formats/short_story/final_page_style.py",
+      "size": 8526,
+      "sha256": "44d5958902784ac309fb4f5beb3ff58a4eb1ee7369f8b9add1dd0bd195272a75"
+    },
+    {
+      "path": "formats/short_story/helpers.py",
+      "size": 42523,
+      "sha256": "5e79c6b96b111fb3b7a9739cf0b227f5658d1129bf9d3a567062af269ab2bdcc"
+    },
+    {
+      "path": "formats/short_story/plot_architecture.py",
+      "size": 24112,
+      "sha256": "4d0cc525f1895628fd63e73a93d9bbff56a2d7d1b7b21dd7d8ed4901a993a87c"
+    },
+    {
+      "path": "formats/short_story/publication.py",
+      "size": 281,
+      "sha256": "eea3c9561237298e15db9e61865dd6010bd79ea3a77419b79162dda6e9abe903"
+    },
+    {
+      "path": "formats/short_story/publisher_assessment.py",
+      "size": 11238,
+      "sha256": "5ad2a0453f1247f571686d80ee80357c268f43ec2943de09fa99485440e34558"
+    },
+    {
+      "path": "formats/short_story/scene_scripting.py",
+      "size": 34819,
+      "sha256": "ec9d5afbe17124a6cd8c5b8e97ceeac272edb8092ec2add5f92df876b4336c67"
+    },
+    {
+      "path": "formats/short_story/scenes.py",
+      "size": 2307,
+      "sha256": "a6bbb3c52f9b960832bc579b9384f0acac63b49c8bb7fc3f780f8fcf5b404f7a"
+    },
+    {
+      "path": "formats/short_story/script_polish.py",
+      "size": 4114,
+      "sha256": "c13b803e7b2f1165f9a0afee5c6c8d8711ee65dfafa50416c4ae44bd4791ce22"
+    },
+    {
+      "path": "formats/short_story/script_rewrite.py",
+      "size": 22565,
+      "sha256": "23f77a268f0603007f0529658e088af92fb640f7540d74f1b55834b111c2f7ba"
+    },
+    {
+      "path": "formats/short_story/stage_banner.py",
+      "size": 585,
+      "sha256": "9d9b00aae965932fa0d10d4978ee4bfdc56014e10ae5c7923d5915182c393e8c"
+    },
+    {
+      "path": "formats/short_story/state.py",
+      "size": 396,
+      "sha256": "74e59c1f0a61a84bfc05a438c8fb2c9555f1ed502b1e9ec957b9eb64a0c2e569"
+    },
+    {
+      "path": "formats/short_story/storyline_word_count.py",
+      "size": 552,
+      "sha256": "cad596d3dbed8ac8263a4f502671ae53b073825640d240a776328560912b8995"
+    },
+    {
+      "path": "formats/short_story/structure.py",
+      "size": 282,
+      "sha256": "5c6fab8330f626fd663a9f0c6166a722e88a76ad9144d610a58a56285f709a92"
+    },
+    {
+      "path": "formats/stage_play/__init__.py",
+      "size": 1411,
+      "sha256": "869ab98bddb0a28f3b23da5b8bd1c767ce998b56d006f1b9a000dc18458c6b6e"
+    },
+    {
+      "path": "formats/stage_play/concept_development.py",
+      "size": 27140,
+      "sha256": "c5c7b7ccdd306274085b95684535a6713103eac5369cfa40a9967c56affa4f05"
+    },
+    {
+      "path": "formats/stage_play/concept_paths.py",
+      "size": 12209,
+      "sha256": "0474be0df2af6be12f45c1c3948c04e224849ee4a15dd203c317a7e8d0be659f"
+    },
+    {
+      "path": "formats/stage_play/concept_workspace.py",
+      "size": 3672,
+      "sha256": "354c0e773271345b7204e01dc775d572372f84ec1c4111073525ce17ec2630cd"
+    },
+    {
+      "path": "formats/stage_play/drafting.py",
+      "size": 23621,
+      "sha256": "9d47a3ca8090e0693121ff9bc29aa65eac0321c3c9048f3d9de7dc64a860d60e"
+    },
+    {
+      "path": "formats/stage_play/editor.py",
+      "size": 3236,
+      "sha256": "8e6a1a00443d3dc3192e2a4bf2c0e2254b3539dab08f3c3b821bd0c33876bf05"
+    },
+    {
+      "path": "formats/stage_play/editorial_review.py",
+      "size": 58387,
+      "sha256": "3d5e4f128d3232d01855817992d6135ffceb9c888e8aa8c6763dd236587bff0e"
+    },
+    {
+      "path": "formats/stage_play/exports.py",
+      "size": 493,
+      "sha256": "178b6ae163b2ac3a062c79969e8eaf211f29f81346ba1059e9d6373b9d342f6f"
+    },
+    {
+      "path": "formats/stage_play/final_manuscript.py",
+      "size": 4551,
+      "sha256": "588a26f0b9d045aba741276bf001466b63812458006def84ee8cbaabee969bbd"
+    },
+    {
+      "path": "formats/stage_play/final_workspace.py",
+      "size": 5105,
+      "sha256": "8beffa1ed39b7fa8c9239736d0197444503f35583c6d35ed90bb518666d4500c"
+    },
+    {
+      "path": "formats/stage_play/formatting.py",
+      "size": 2029,
+      "sha256": "f7237dffb8cace47dc871744d620f60f603bf51ac53910ef418721aa705b4a6d"
+    },
+    {
+      "path": "formats/stage_play/helpers.py",
+      "size": 33654,
+      "sha256": "559501ab5212a026c430c0ef2b81f6b6af1bb682121ce809ad4301db46899f5e"
+    },
+    {
+      "path": "formats/stage_play/performance_tone.py",
+      "size": 808,
+      "sha256": "a570640895407137963c73d3744e6416254f67511e2ad9cc78f6c2475f2ec074"
+    },
+    {
+      "path": "formats/stage_play/plot_architecture.py",
+      "size": 14054,
+      "sha256": "e5b52207c44f6224fe9eb8737bd96d3a608b78fa7839a1a66dbd73a196ccfad0"
+    },
+    {
+      "path": "formats/stage_play/publication.py",
+      "size": 285,
+      "sha256": "62620f5554733e23d9076c2ffc5bd9fd6fa053b11d51a0db175798dd91a23f19"
+    },
+    {
+      "path": "formats/stage_play/publisher_assessment.py",
+      "size": 1593,
+      "sha256": "3bd1d670f3bd2e6a058c29a1bf5a76c7379075ff1df96aa6f558c102017972e6"
+    },
+    {
+      "path": "formats/stage_play/publisher_workspace.py",
+      "size": 10989,
+      "sha256": "ce7b3efb94ca0e0e25e6ae22c9d55692417dfe76da1b240ff4a109e62a380705"
+    },
+    {
+      "path": "formats/stage_play/review_workspace.py",
+      "size": 7551,
+      "sha256": "a0be9f2cb9b70265be813cd85521c32910ba413a5be5796b285d2b7d970a3e08"
+    },
+    {
+      "path": "formats/stage_play/scene_scripting.py",
+      "size": 32102,
+      "sha256": "91d33099d67edc97a70d83c4930b97a4f56d8297d28f139500f6ae08bbb2c7c3"
+    },
+    {
+      "path": "formats/stage_play/scenes.py",
+      "size": 2437,
+      "sha256": "87ed1075d6468ac2a9464ed138bf8a1a3051d6063e20d3213502f63e1686ece8"
+    },
+    {
+      "path": "formats/stage_play/script_polish.py",
+      "size": 4113,
+      "sha256": "3532db8ad64c7413173d4dbf4e84d344f969f510c270f3a32e28813c23615e42"
+    },
+    {
+      "path": "formats/stage_play/script_rewrite.py",
+      "size": 22564,
+      "sha256": "84199c9c96f0907ec6e6c00e9c8f259cbbc0a642942de668e802fa620ef2eef8"
+    },
+    {
+      "path": "formats/stage_play/state.py",
+      "size": 395,
+      "sha256": "c3d8acaa28107cddca98c66372104ff7adc8cbd4b7f7ee52e0c1af2693b5273c"
+    },
+    {
+      "path": "formats/stage_play/structure.py",
+      "size": 442,
+      "sha256": "269a97a08c888070dc126886a7a1a7e4b1bb46de65eedbf3a75ed49a860c2d56"
+    },
+    {
+      "path": "formats/stage_play/theatre_editor.js",
+      "size": 6186,
+      "sha256": "ce91cf9369d6131469d3d75b38276af10bf12c716eb0d142a3f4de599aabbdd9"
+    },
+    {
+      "path": "formats/stage_play/workspace.py",
+      "size": 12188,
+      "sha256": "237920923ac4be7d8d4d6ab36e08838b9a05bc2e58490b4e9ba431ac44f23e92"
+    },
+    {
+      "path": "formats/stage_play/workspace_state.py",
+      "size": 6721,
+      "sha256": "528d9fd581fc5766e6fa738e78d0da1250c0c4a350e390f0833211099ebaa96e"
+    },
+    {
+      "path": "formats/stage_play/workspace_style.py",
+      "size": 5522,
+      "sha256": "8d4a2a97da563ff0024aad8c8fbfa03bdf51a8d1d07652af5feda19cb0bacde6"
+    },
+    {
+      "path": "formats/standard_manuscript/__init__.py",
+      "size": 874,
+      "sha256": "f58759b532e69783dec136cfcb60dc7ac58f7dc825f20b2ba1a3d6d6f5c6384c"
+    },
+    {
+      "path": "formats/standard_manuscript/concept_development.py",
+      "size": 27236,
+      "sha256": "fe07763710a1d13517b1f64124179768a7c86a54f92ac1fc5abecc60ce27da49"
+    },
+    {
+      "path": "formats/standard_manuscript/concept_paths.py",
+      "size": 12245,
+      "sha256": "6eeac272636e9843e10233ffbba5e96ac8e0a076fa1c3cb266bb9d9c30049bd9"
+    },
+    {
+      "path": "formats/standard_manuscript/drafting.py",
+      "size": 23630,
+      "sha256": "d6482c26203a8f72cc1107bc3681908555b66692cad723bd03b220605ac9d68f"
+    },
+    {
+      "path": "formats/standard_manuscript/editorial_review.py",
+      "size": 58277,
+      "sha256": "dad4031795b78d7b80b77c22a986876b9d6a71b5a84fa119c40ff45ce97fb2ec"
+    },
+    {
+      "path": "formats/standard_manuscript/exports.py",
+      "size": 493,
+      "sha256": "178b6ae163b2ac3a062c79969e8eaf211f29f81346ba1059e9d6373b9d342f6f"
+    },
+    {
+      "path": "formats/standard_manuscript/final_manuscript.py",
+      "size": 4441,
+      "sha256": "1fcf093ab8d67ff5d4bc73345c0694d90c6935d620670b34e5d7c2f05960a55c"
+    },
+    {
+      "path": "formats/standard_manuscript/helpers.py",
+      "size": 33789,
+      "sha256": "0a9e8dbb67b2a28b116a06003272652f74a725a3799a23e85c417ab61887130d"
+    },
+    {
+      "path": "formats/standard_manuscript/plot_architecture.py",
+      "size": 14081,
+      "sha256": "e25fdec9b28933a03fa9128480731b19be6cf9969f5fff50817509c28423d5be"
+    },
+    {
+      "path": "formats/standard_manuscript/publication.py",
+      "size": 302,
+      "sha256": "ca92815598771ef164a8d654aa0c20264e28a8da198ebbb5a0f3faa3acb9187f"
+    },
+    {
+      "path": "formats/standard_manuscript/publisher_assessment.py",
+      "size": 1488,
+      "sha256": "a469ffa1db27c922560bb81eac0e43526c2d218acb4b1da51d2131fc37c07d32"
+    },
+    {
+      "path": "formats/standard_manuscript/scene_scripting.py",
+      "size": 31993,
+      "sha256": "38aaa10c990249726ab3cf3dadc745966ed72719c1693d95823dda831fd590c6"
+    },
+    {
+      "path": "formats/standard_manuscript/scenes.py",
+      "size": 1725,
+      "sha256": "f22e641d6058efe4764ed1da1ce21c64e4ea201fc12a25b88f018f0c7b8cb098"
+    },
+    {
+      "path": "formats/standard_manuscript/script_polish.py",
+      "size": 4122,
+      "sha256": "bd2a1a0892dbc1b5ee43df4abd42ec096cf29a398c291b64e68e4f29308b45bb"
+    },
+    {
+      "path": "formats/standard_manuscript/script_rewrite.py",
+      "size": 22573,
+      "sha256": "908f031fbf0300e43e59c15c5022e26b8432e4b2fe1da2f0ea27a25dbfdc2452"
+    },
+    {
+      "path": "formats/standard_manuscript/state.py",
+      "size": 404,
+      "sha256": "d5849137d67f794a18fe4ed7fe01c9deb96ef259dad89123fe17b7c46ac68bd4"
+    },
+    {
+      "path": "formats/standard_manuscript/structure.py",
+      "size": 315,
+      "sha256": "98ad9b2aa531afac6bfc8672a1abba4ca990fb3fc200722547aedaf5fc37b9a2"
+    },
+    {
+      "path": "formats/workflow_manifest.json",
+      "size": 12537,
+      "sha256": "2cd563b94479a72f2e7f547928603f135d24f80728baa6ffbbaeccec9683e66c"
+    },
+    {
+      "path": "formats/youtube_shorts/__init__.py",
+      "size": 794,
+      "sha256": "86b8ad5c711a3179eaee482484bd063e0eaf36f5ef58cae7e9bd7e09cc0e5c32"
+    },
+    {
+      "path": "formats/youtube_shorts/concept_development.py",
+      "size": 27282,
+      "sha256": "67b7ea46afae5c244ac04f99267b9f03d8ed7f35eb6754988d94b72c8d3428b6"
+    },
+    {
+      "path": "formats/youtube_shorts/concept_paths.py",
+      "size": 12225,
+      "sha256": "1008a789c84e09646c26035bcaf4f62c2f49778a62de45da8a1b5cd739519098"
+    },
+    {
+      "path": "formats/youtube_shorts/drafting.py",
+      "size": 23625,
+      "sha256": "f55e6d439a62e8f38ee56659d8819e680da17c907f59d2267036f15337c765ba"
+    },
+    {
+      "path": "formats/youtube_shorts/editorial_review.py",
+      "size": 58385,
+      "sha256": "7b408f13f1a656b4dc7c5251c5096769128364f94094071b487990641447c771"
+    },
+    {
+      "path": "formats/youtube_shorts/exports.py",
+      "size": 493,
+      "sha256": "178b6ae163b2ac3a062c79969e8eaf211f29f81346ba1059e9d6373b9d342f6f"
+    },
+    {
+      "path": "formats/youtube_shorts/final_manuscript.py",
+      "size": 4549,
+      "sha256": "e705db70a2ae88dacc077d217e87653ccf26a32bccf463cca3162471cd894ae1"
+    },
+    {
+      "path": "formats/youtube_shorts/helpers.py",
+      "size": 33769,
+      "sha256": "60c9074722293f1949c1d597425732bcec2bc4fe34272817cfc5678053a891e3"
+    },
+    {
+      "path": "formats/youtube_shorts/layout_selection.py",
+      "size": 1863,
+      "sha256": "5d2eb3bc3caeb879934bbb1c9874fd49d8f36b3541d9bdcc714551bf59857d1a"
+    },
+    {
+      "path": "formats/youtube_shorts/plot_architecture.py",
+      "size": 14180,
+      "sha256": "0738a5708316499861ab9ce50182bd26ed8d1706d8ae3433f3b7ef37dadc40ba"
+    },
+    {
+      "path": "formats/youtube_shorts/presentation.py",
+      "size": 13119,
+      "sha256": "14cf2acea14cf0eee4f3ccaf4e648539e9e3d7ec248a6ccc56faee69a7701b59"
+    },
+    {
+      "path": "formats/youtube_shorts/publication.py",
+      "size": 408,
+      "sha256": "5f9b5b7b43617a5409ce552bb694275b6298fa726ff0194da5c50534f2b5a1cf"
+    },
+    {
+      "path": "formats/youtube_shorts/publisher_assessment.py",
+      "size": 1595,
+      "sha256": "5b8c2ceed8db7bde1d263b841e34d7fdf075bdf278b6082807b393d9673ec864"
+    },
+    {
+      "path": "formats/youtube_shorts/scene_scripting.py",
+      "size": 32100,
+      "sha256": "ac7d002647420149510bf49b4e2f3fd8152fa6de8604c8df812a7b2d31b85005"
+    },
+    {
+      "path": "formats/youtube_shorts/scene_workspace.py",
+      "size": 8549,
+      "sha256": "c50747d9681f3ab165773ac2fd00c7f80b19a5ec6eb234691bdb24b8940b5ef2"
+    },
+    {
+      "path": "formats/youtube_shorts/scenes.py",
+      "size": 1725,
+      "sha256": "f22e641d6058efe4764ed1da1ce21c64e4ea201fc12a25b88f018f0c7b8cb098"
+    },
+    {
+      "path": "formats/youtube_shorts/script_editor.py",
+      "size": 1770,
+      "sha256": "bb337f2b462ca80ab16d5969e6c8dbcd158e9230b9e7095008633e13329141d6"
+    },
+    {
+      "path": "formats/youtube_shorts/script_polish.py",
+      "size": 4117,
+      "sha256": "686858e613fb257d10b63aa1173411ff4e0e458ca0c89c701fa74cc75ff3a478"
+    },
+    {
+      "path": "formats/youtube_shorts/script_rewrite.py",
+      "size": 22568,
+      "sha256": "6c6986539ec649fd7d09091e7749d9fe7fedcddcee6b5fee977d38ce0f3f54d3"
+    },
+    {
+      "path": "formats/youtube_shorts/state.py",
+      "size": 399,
+      "sha256": "cb0f1e869de8e7a4b5795814ca3765d1f0f3f4bab0e75a867c90759228c32bf0"
+    },
+    {
+      "path": "formats/youtube_shorts/structure.py",
+      "size": 309,
+      "sha256": "767a8fb19c16483c387f15f572a94aadb8f317a60c2cc88d0425a6a97479f41b"
+    },
+    {
+      "path": "gemini_backend.py",
+      "size": 2762,
+      "sha256": "5bd7f909a1d9a492d5df3cd57cc03a3fe1129c2d040addb5bd22c8dd3ea316ee"
+    },
+    {
+      "path": "packages.txt",
+      "size": 100,
+      "sha256": "4e0d1f54b3c759261260d2a80bf6f40cd0555b944083647225e7e4df27d4548b"
+    },
+    {
+      "path": "quill/__init__.py",
+      "size": 668,
+      "sha256": "7c20597f5c3db4af8f47da2da329fd282086ae39d69ad0ea5473f55f72704462"
+    },
+    {
+      "path": "quill/kokoro_compat.py",
+      "size": 783,
+      "sha256": "f8836da640fdc787179c93597d2ff48b5cb2a2f5ef1cc84176f8da6bcd2709a2"
+    },
+    {
+      "path": "quill/modular_context.py",
+      "size": 7938,
+      "sha256": "c6a551e016a166fd27ce57eac3db08b7c3fcabb249b8b813b0b7f90cb5981c69"
+    },
+    {
+      "path": "quill/modular_controller.py",
+      "size": 3458,
+      "sha256": "042c6222358146e2e03cfdb77d2e78e7a9ee6c7f6a40772a6f25e7f03a903bac"
+    },
+    {
+      "path": "quill/operations.py",
+      "size": 14898,
+      "sha256": "b301c1fc2a14fb99444b8e089159813fab4fcb5dfce40bae8b1509800c65c6ca"
+    },
+    {
+      "path": "quill/proposal_controls.py",
+      "size": 4023,
+      "sha256": "3722b2293013b635efec8450c033bfab09b121edc63a6f230cd92322237a37dd"
+    },
+    {
+      "path": "quill/provider.py",
+      "size": 6257,
+      "sha256": "6d567712aa634ff0115268815bca88318ec660dcecce02917a619fbdc811a8ce"
+    },
+    {
+      "path": "quill/provider_errors.py",
+      "size": 3796,
+      "sha256": "d269d90c1a17e7ab09b66ba6dfd2d6818d156410afa0fd6bd3ac463d97a8900e"
+    },
+    {
+      "path": "quill/quill_logo.png",
+      "size": 894970,
+      "sha256": "d165b8241abe000623492fe047bdad7f26ec35a7fee96151fcac41f6b6573f2a"
+    },
+    {
+      "path": "quill/README.md",
+      "size": 2,
+      "sha256": "7eb70257593da06f682a3ddda54a9d260d4fc514f645237f5ca74b08f8da61a6"
+    },
+    {
+      "path": "quill/voice_playback.py",
+      "size": 2758,
+      "sha256": "a0d0cee08591aea00eea180a9027cfec9671494a05bf8caa96f9a446c602b752"
+    },
+    {
+      "path": "quill/wbs_quill_app_hook.py",
+      "size": 3799,
+      "sha256": "c685e3f2d8bf74bd4adb94eb460c5830471a1aaced72ff23201459cbe914ceaa"
+    },
+    {
+      "path": "quill/wbs_quill_project_context.py",
+      "size": 24028,
+      "sha256": "9a812bd36585840888360c2482872027e73e238af4c8a833687a3e5163ff8c54"
+    },
+    {
+      "path": "quill/wbs_quill_runtime_bridge.py",
+      "size": 6363,
+      "sha256": "f2f23b55e066d5216339ab7729527269820d1187f6c9b8199d794a255ce2e42a"
+    },
+    {
+      "path": "quill/wbs_quill_streamlit_ui.py",
+      "size": 60920,
+      "sha256": "c733008d60157e182611bee351e8bf11af50a8ad107381712b39d7b5bc783c7a"
+    },
+    {
+      "path": "quill/wbs_quill_studio_coach.py",
+      "size": 13184,
+      "sha256": "ff7befafde8b924988a7f7f1ef3ba743eb39a4656df862144a1abc52f9235c6b"
+    },
+    {
+      "path": "quill/windows_voice.py",
+      "size": 1835,
+      "sha256": "1f6d4eb7761f71fcbc88430f0b1d59625481bb7306b1f8c6a6be05a3b3e4e62e"
+    },
+    {
+      "path": "README.md",
+      "size": 18,
+      "sha256": "3c8682f36f2c74802022d5c94fe716acbf6d8694ff9724256fec91c0c33057a3"
+    },
+    {
+      "path": "requirements.txt",
+      "size": 298,
+      "sha256": "a38d7209560d9de77b8eaa63cf4479097b0b53f4c87b75f303cc8db3dbe66291"
+    },
+    {
+      "path": "sidebar/__init__.py",
+      "size": 35,
+      "sha256": "9ebc4f7a19c45f5525580b98e75004e4437adaddc06e0fa027c9e7b105cfe92b"
+    },
+    {
+      "path": "sidebar/project_status.py",
+      "size": 7861,
+      "sha256": "0676cfb83071b02c92421afd7544f73b4a3fa3318d0cad7718daf3cbe3b8eca8"
+    },
+    {
+      "path": "sidebar/summary.py",
+      "size": 2523,
+      "sha256": "30b2262119f51c9a420954f08c442877907d9b0a26112e6395d59f045f65a02e"
+    },
+    {
+      "path": "staging_app.py",
+      "size": 20564,
+      "sha256": "952ea6825a92ad4dbbd450e83f392c609aa125c71feb69d7f95ce0e79204f093"
+    },
+    {
+      "path": "staging_commercial_acceptance.py",
+      "size": 19168,
+      "sha256": "ae0ef0068cd5bc94b8c50ca930ead2d7c51fdf234b2d1deab9cc3c02d2d1858b"
+    },
+    {
+      "path": "staging_inspection_navigation.py",
+      "size": 5171,
+      "sha256": "56bd4921e20eb3001dfd638b7d7583fe78ed4a2351854ac146bd45dd6c622e1b"
+    },
+    {
+      "path": "staging_owner_interface.py",
+      "size": 20938,
+      "sha256": "a70774f397a628ac43e21a0b125ee0233fd938afcfb656bb8f80473fdecda32d"
+    },
+    {
+      "path": "template_registry.py",
+      "size": 4764,
+      "sha256": "ff8c9edce31d4f6df7126eb6802e8010f3fd5c71da0291d43274efb4eec893b8"
+    },
+    {
+      "path": "templates/__init__.py",
+      "size": 27,
+      "sha256": "a2089a77b977461d7788ebda4cbc7141e3e437aec563be3d9bde79f68547bf46"
+    },
+    {
+      "path": "templates/README.md",
+      "size": 25,
+      "sha256": "7495177840a12b40c8833166f37fe6913e058297fc465300c22b152c0c05fea9"
+    },
+    {
+      "path": "templates/template_audiobook.py",
+      "size": 9433,
+      "sha256": "948256255eaf99d59602a9dc4efcc14a36ff177cef7efdc01cd25c3c553c75b9"
+    },
+    {
+      "path": "templates/template_biography_memoir.py",
+      "size": 1781,
+      "sha256": "aa0f3726b3c289007e86d470f35d9ba261d451f341b42226396941faa1274c57"
+    },
+    {
+      "path": "templates/template_childrens_interactive_educational.py",
+      "size": 1767,
+      "sha256": "873e7bf970124b664fba85235d30dcad13079dab558410baf7ee7c4b9645f13f"
+    },
+    {
+      "path": "templates/template_childrens_picture_book.py",
+      "size": 8913,
+      "sha256": "62e132c2ac6c8070856876086c0e8805582746cc94c14ca9ca455e6651db712e"
+    },
+    {
+      "path": "templates/template_full_novel_blueprint.py",
+      "size": 9734,
+      "sha256": "337fe2d19b0052422d7fb73829baf143fc1bc2a9ad01171ef72ef7ebd839e818"
+    },
+    {
+      "path": "templates/template_novel_prose_novella.py",
+      "size": 10648,
+      "sha256": "25164f55b8ac2d6325567d9161f23a3b167ce7d3bf07d3b84425cdef5d97f4df"
+    },
+    {
+      "path": "templates/template_podcast_script.py",
+      "size": 8790,
+      "sha256": "4324a84fd76368a551304e1e250379f83fc86c73ce7cd42c9663f85216de4ef7"
+    },
+    {
+      "path": "templates/template_poetry.py",
+      "size": 788,
+      "sha256": "92c83070d2fec614dd53d1a5ffa5e11f5a2a90c8d66e2d41a59f0d8ebceccf1a"
+    },
+    {
+      "path": "templates/template_screenplay.py",
+      "size": 10831,
+      "sha256": "9845de881223a513f94c8be5a387a1b132c6e530ce2cef31ff8fa0a0da0a169a"
+    },
+    {
+      "path": "templates/template_short_story.py",
+      "size": 10294,
+      "sha256": "9c70ffa457927dc433a710674b0a9e9d447115e8bf5d9447099c76f656f47493"
+    },
+    {
+      "path": "templates/template_stage_play.py",
+      "size": 10504,
+      "sha256": "db1b17682f00bfd7d9fcb99e225bf2eb39d80e647478b301ce332b2f74b4a4af"
+    },
+    {
+      "path": "templates/template_standard_manuscript.py",
+      "size": 4988,
+      "sha256": "9014fb51712353c24eda20bdeffd10b1acdd59c9b9d8e3b614f6ab0d37f5d979"
+    },
+    {
+      "path": "templates/template_youtube_shorts.py",
+      "size": 7956,
+      "sha256": "1c54841940eb2c1d263b674052a57b98be06f01f88025e8cf12020ba7f1c0322"
+    },
+    {
+      "path": "wbs_decision_engine.py",
+      "size": 30123,
+      "sha256": "c319a0953c9166791d20c8ce5a7359e6bb40d9849482ed75a854af2f707e8480"
+    },
+    {
+      "path": "wbs_execution_bridge.py",
+      "size": 26616,
+      "sha256": "bbab2fd20523549b8b114be0056a9ecfb51199abc1bcd7c18e5fecfe4943e941"
+    },
+    {
+      "path": "wbs_format_guard.py",
+      "size": 7863,
+      "sha256": "b3dd3cd0aca6086f6418190fde08239726de8ad529b536edd143eefce8a352fc"
+    },
+    {
+      "path": "wbs_program_intelligence.py",
+      "size": 13868,
+      "sha256": "384ec9df9c6248d268458b98508d3f67fd75b1c54d6dce3ebd5986940da4103d"
+    },
+    {
+      "path": "wbs_quill_project_context.py",
+      "size": 21776,
+      "sha256": "13e39fba20216b303f3b752d0a131a40f01d61e8f0e7b0db6bb01ec94d7622e2"
+    },
+    {
+      "path": "wbs_quill_streamlit_ui.py",
+      "size": 59236,
+      "sha256": "b3b10d280b5afc6caa3af07955a6a178a017f15792982906f39da0c2c40207b2"
+    },
+    {
+      "path": "wbs_streamlit_adapter.py",
+      "size": 13512,
+      "sha256": "c0d0fded095e36e46a6356df3a7c68709179dfd4eb33921f8eab000a1fe02208"
+    },
+    {
+      "path": "workflows/__init__.py",
+      "size": 75,
+      "sha256": "9d8a6616e8a74a64c400e6452319b6d524d4a78b06ba3977062da6fc705221fc"
+    },
+    {
+      "path": "workflows/concept_development.py",
+      "size": 194,
+      "sha256": "1847fda5610810ac7a75d9895fa2fc80b3b98e639e35c8e54f102818a5658dca"
+    },
+    {
+      "path": "workflows/drafting.py",
+      "size": 183,
+      "sha256": "9ef25dfb21c0f806880146b50df98339c6422d2da56bf44cd0fc1a4216dd2d96"
+    },
+    {
+      "path": "workflows/editorial_review.py",
+      "size": 191,
+      "sha256": "634140b0d49730ba7eb9d7f84eb3b4e874aafc00c18ab311718c0959298f8a44"
+    },
+    {
+      "path": "workflows/extraction_manifest.json",
+      "size": 3652,
+      "sha256": "f4d2668482e4a5da56a4c5aa77c38a7fe3b8dbead5cb23dd3e696be2269716d3"
+    },
+    {
+      "path": "workflows/final_manuscript.py",
+      "size": 191,
+      "sha256": "5257feedd2913a71bc428b79f20f155a3fa17c3f9523823b8c59b5bfb1b22d3a"
+    },
+    {
+      "path": "workflows/plot_architecture.py",
+      "size": 192,
+      "sha256": "5b91540a2c538fd04b32ac3aa81f3b28bf8a88676d570d3449783a7d9b17bc08"
+    },
+    {
+      "path": "workflows/publisher_assessment.py",
+      "size": 195,
+      "sha256": "8f590412a38dc8a2ff72d91ac5efb8c3e0726a6d99c9042a0f6e48b98789c9b2"
+    },
+    {
+      "path": "workflows/scene_scripting.py",
+      "size": 190,
+      "sha256": "69783b2186beec7538c5f384aea6f463db1ffe12f780d62035d1c320d0bbe5b3"
+    },
+    {
+      "path": "workflows/script_polish.py",
+      "size": 188,
+      "sha256": "cb9e3086b47e2d5c128fe70cb1ddc3a9282fc7525d2d66b53f4a068ab50f22b4"
+    },
+    {
+      "path": "workflows/script_rewrite.py",
+      "size": 189,
+      "sha256": "1ce2810a48679d931e9bb6c57af72b73f51888c9f38c2dd270273844395a491a"
+    }
+  ],
+  "correction_manifest": "E:\\1) A.I. Projects\\WBS Modular Commercial\\Test\\release-preparation\\WBS_FEATURE_PARITY_CORRECTIONS_20261123\\CHANGE_MANIFEST.json",
+  "correction_manifest_sha256": "eae8ef3a75b8673c20afb96dd1d9d7b67f714748ab63ca54148abb85fea896ab",
+  "overlay_manifest": "E:\\1) A.I. Projects\\WBS Modular Commercial\\Test\\release-preparation\\WBS_FEATURE_PARITY_CORRECTIONS_20261123\\review-package\\INSTALL_MANIFEST.json",
+  "all_243_correction_files_match": true,
+  "selectable_formats": [
+    [
+      "short_story",
+      "Short Story"
+    ],
+    [
+      "novel_prose_novella",
+      "Novel / Novella"
+    ],
+    [
+      "poetry",
+      "Poetry"
+    ],
+    [
+      "screenplay",
+      "Screenplay"
+    ],
+    [
+      "stage_play",
+      "Stage Play / Theatre Script"
+    ],
+    [
+      "youtube_shorts",
+      "YouTube Shorts"
+    ],
+    [
+      "audiobook",
+      "Audiobook"
+    ],
+    [
+      "childrens_picture_book",
+      "Children\u2019s Picture Book"
+    ],
+    [
+      "podcast_script",
+      "Podcast Script"
+    ],
+    [
+      "biography_memoir",
+      "Biography / Autobiography / Memoir"
+    ],
+    [
+      "childrens_interactive_educational",
+      "Children's Interactive Educational Books"
+    ]
+  ],
+  "legacy_only_formats": [
+    "full_novel_blueprint",
+    "standard_manuscript"
+  ],
+  "deployment_allowed": false,
+  "database_changes_allowed": false
+}
