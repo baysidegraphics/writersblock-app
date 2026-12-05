@@ -36,4 +36,14 @@ try:
         st.text(f'{name}: ROOT={present}; NONEMPTY={nonempty}; NESTED={nested}; NAME_LOOKALIKE={similar}; EMBEDDED_IN_OTHER_STRING={embedded}; ENV_PRESENT={environment}')
 except Exception:
     st.text('STRUCTURE_CHECK_UNAVAILABLE')
+for alias in ('SUPABASE_ANON_KEY', 'SUPABASE_SERVICE_ROLE_KEY', 'SUPABASE_PUBLISHABLE_KEY'):
+    try:
+        present = alias in st.secrets
+        value = st.secrets[alias] if present else None
+        publishable = isinstance(value, str) and value.strip().startswith('sb_publishable_')
+        del value
+        st.text(f'{alias}: ROOT_PRESENT={present}; CONTAINS_PUBLISHABLE_KEY={publishable}')
+    except Exception:
+        st.text(f'{alias}: METADATA_UNAVAILABLE')
 st.stop()
+
