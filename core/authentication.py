@@ -163,6 +163,27 @@ class AuthController:
             self._disabled=True
             raise AuthenticationError('Sign-in failed. Check your credentials and confirmed email.') from None
 
+    def request_email_code(self,email):
+        """Passwordless Auth identity only; never claims or issues a paid license."""
+        email=self._registration_email(email)
+        self.sign_out()
+        try:
+            self._client.auth.sign_in_with_otp({
+                'email':email,'options':{'should_create_user':True}})
+        except Exception:
+            raise AuthenticationError('The verification email could not be sent. Please try again later.') from None
+
+    def verify_email_code(self,email,code):
+        email=self._registration_email(email)
+        self.sign_out()
+        try:
+            response=self._client.auth.verify_otp({
+                'email':email,'token':str(code or '').strip(),'type':'email'})
+            self._accept_signin(response,email)
+        except Exception:
+            self.sign_out()
+            raise AuthenticationError('The verification code is invalid or expired.') from None
+
     def register_password(self,email,password):
         email=self._registration_email(email)
         password=self._new_password(password)

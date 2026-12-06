@@ -48,7 +48,7 @@ from docx.oxml import OxmlElement
 from docx.oxml.ns import qn
 from gemini_backend import GeminiWriterBackend
 from core.authentication import session_controller, AuthenticationError
-from core.auth_ui import sync_access_state, render_auth_access
+from core.auth_ui import sync_access_state, render_auth_access, ACCESS_STYLE
 from quill import render_quill_for_current_stage
 from core.workflow_runtime import active_scene_functions
 
@@ -7163,8 +7163,10 @@ if not _startup_access_active:
 # SIDEBAR STATUS / NAVIGATION / ACCESS
 # =====================================
 
+st.markdown(ACCESS_STYLE, unsafe_allow_html=True)
 with st.sidebar.expander(
     "License / Trial",
+    key="wbs_license_trial",
     expanded=not bool(
         st.session_state.get("licensed_mode")
         or st.session_state.get("demo_mode")
@@ -7181,7 +7183,7 @@ with st.sidebar.expander(
             st.markdown(
                 f"""
                 <a href="{purchase_url}" target="_blank" style="text-decoration:none;">
-                    <div style="
+                    <div class="wbs-upgrade-card" style="
                         border:1px solid rgba(255,255,255,0.28);
                         border-radius:9px;
                         padding:0.85rem 0.55rem 0.72rem 0.55rem;
@@ -7204,7 +7206,7 @@ with st.sidebar.expander(
         else:
             st.markdown(
                 """
-                <div style="
+                <div class="wbs-upgrade-card" style="
                     border:1px solid rgba(255,255,255,0.22);
                     border-radius:9px;
                     padding:0.85rem 0.55rem 0.72rem 0.55rem;
