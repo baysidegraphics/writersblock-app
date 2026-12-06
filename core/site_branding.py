@@ -34,3 +34,8 @@ body [data-testid="stSidebar"] .st-key-wbs_license_trial.st-key-wbs_license_tria
 </style>"""
 
 CSS += '<style>\nbody [data-testid="stSidebar"] .st-key-sidebar_saved_projects_versions_selector [data-baseweb="select"] > div{background:#21864d!important;border:1px solid #21864d!important;}\nbody [data-testid="stSidebar"] .st-key-sidebar_saved_projects_versions_selector [data-baseweb="select"] *{color:#ffffff!important;-webkit-text-fill-color:#ffffff!important;}\nbody [data-testid="stSidebar"] .st-key-sidebar_load_saved_item button[kind][data-testid],\nbody [data-testid="stSidebar"] .st-key-sidebar_load_saved_item button[kind][data-testid]:hover{background:#71685d!important;border:2px solid #21864d!important;color:#ffffff!important;}\nbody [data-testid="stSidebar"] .st-key-sidebar_load_saved_item button *{color:#ffffff!important;-webkit-text-fill-color:#ffffff!important;}\n</style>'
+
+CSS += """<style>
+body [data-testid="stSidebar"] .st-key-wbs_license_trial .wbs-access-notice{display:block!important;box-sizing:border-box!important;background:#fff0c2!important;color:#171717!important;-webkit-text-fill-color:#171717!important;border:1px solid #9a6700!important;border-radius:8px!important;padding:10px!important;margin:0!important;height:auto!important;min-height:44px!important;max-height:none!important;overflow:visible!important;white-space:normal!important;overflow-wrap:anywhere!important;font-size:0.85rem!important;line-height:1.45!important;}
+body [data-testid="stSidebar"] .st-key-wbs_license_trial [data-testid="stMarkdownContainer"]:has(> .wbs-access-notice){margin:0!important;height:auto!important;max-height:none!important;overflow:visible!important;}
+</style>"""

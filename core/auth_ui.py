@@ -57,7 +57,9 @@ def render_auth_access(st,auth,context):
         st.session_state.pop('wbs_auth_email_code',None)
     notice=st.session_state.pop('_wbs_email_notice',None)
     if notice:
-        (st.error if notice[0] else st.info)(notice[1])
+        from html import escape
+        role='alert' if notice[0] else 'status'
+        st.markdown('<div class="wbs-access-notice" role="'+role+'">'+escape(str(notice[1]))+'</div>',unsafe_allow_html=True)
     panel=st.empty()
     with panel.container():
         mode=st.radio('Access Type',['7-Day Limited Free Trial','Licensed User Email'],key='access_mode')
