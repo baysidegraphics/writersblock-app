@@ -161,8 +161,10 @@ def uploader(context,key='project_library_upload'):
 
 def navigation(context):
     st=context['st'];state=st.session_state
-    st.sidebar.markdown('<style>.st-key-wbs_project_image_library_navigation summary,.st-key-wbs_project_image_library_navigation summary *,.st-key-wbs_project_image_library_navigation button,.st-key-wbs_project_image_library_navigation button * {background:#71685D!important;color:white!important;-webkit-text-fill-color:white!important;}</style>',unsafe_allow_html=True)
-    with st.sidebar.container(key='wbs_project_image_library_navigation'):
+    parent=context.get('_wbs_reference_status_group')
+    if parent is None:parent=st.sidebar
+    parent.markdown('<style>.st-key-wbs_project_image_library_navigation summary,.st-key-wbs_project_image_library_navigation summary *,.st-key-wbs_project_image_library_navigation button,.st-key-wbs_project_image_library_navigation button * {background:#71685D!important;color:white!important;-webkit-text-fill-color:white!important;}</style>',unsafe_allow_html=True)
+    with parent.container(key='wbs_project_image_library_navigation'):
         with st.expander('Project Image Library',expanded=False):
             if st.button('Open Image Library',key='wbs_open_image_library'):
                 if context.get('_wbs_image_library_navigate'):context['_wbs_image_library_navigate'](True)

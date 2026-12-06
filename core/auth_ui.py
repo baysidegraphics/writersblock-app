@@ -72,7 +72,7 @@ def render_auth_access(st,auth,context):
             code=st.text_input('Email verification code',type='default',autocomplete='one-time-code',key='wbs_auth_email_code') if pending else ''
             if trial:
                 st.caption('Trial includes the complete writing path from Concept Development through Manuscript Review. Manuscript Printout, Saved Projects, and Saved Versions are full-version features.')
-            activate=st.form_submit_button('Start / Resume 7-Day Trial' if trial else 'Activate License',use_container_width=True)
+            activate=st.form_submit_button('Start / Resume 7-Day Trial' if trial else 'Activate License',use_container_width=True,key='wbs_reference_activate_license')
             resend=st.form_submit_button('Resend email code',use_container_width=True) if pending else False
         if activate or resend:
             try:

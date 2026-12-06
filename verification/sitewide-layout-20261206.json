@@ -1,0 +1,64 @@
+{
+  "date": "2026-12-06",
+  "formats": 11,
+  "stages": 66,
+  "browser_render_exceptions": 0,
+  "stage_banners_verified": 66,
+  "shared_logo_and_sidebar_verified": 66,
+  "top_margin_px": 12,
+  "access_checks": [
+    {
+      "check": "fresh startup without exceptions",
+      "pass": true
+    },
+    {
+      "check": "Short Story opening default",
+      "pass": true
+    },
+    {
+      "check": "no upgrade before authentication",
+      "pass": true
+    },
+    {
+      "check": "license option without exception",
+      "pass": true
+    },
+    {
+      "check": "license activation button available",
+      "pass": true
+    },
+    {
+      "check": "email-code field appears",
+      "pass": true
+    },
+    {
+      "check": "synthetic license activates",
+      "pass": true
+    },
+    {
+      "check": "paid account has no upgrade promotion",
+      "pass": true
+    },
+    {
+      "check": "logout removes license access",
+      "pass": true
+    },
+    {
+      "check": "synthetic trial activates",
+      "pass": true
+    },
+    {
+      "check": "upgrade shown only after trial activation",
+      "pass": true
+    }
+  ],
+  "application_function_bodies_unchanged": true,
+  "live_calls": 0,
+  "production_changes": false,
+  "deployment_performed": false,
+  "saved_project_fixtures": "Synthetic only; no legitimate records loaded or modified.",
+  "help_icon": "Verified dark green in rendered Short Story master",
+  "help_popup": "Verified white text and text-fill on light green",
+  "branch": "correction/sitewide-approved-layout-20261206",
+  "legacy_entry_test_fixture": "Old fixture AST lookup failed after sidebar grouping; replaced for this change by 11 passing targeted access checks. No authentication implementation was weakened."
+}

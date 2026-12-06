@@ -130,7 +130,9 @@ def refresh_project_status(namespace):
 
 
 def render_project_status(st,namespace):
-    with st.sidebar.container(border=True,key='wbs_sidebar_project_status'):
+    parent=namespace.get('_wbs_reference_status_group')
+    if parent is None:parent=st.sidebar
+    with parent.container(key='wbs_sidebar_project_status'):
         view=st.empty()
     namespace.setdefault('_wbs_project_status_views',[]).append(view)
     return refresh_project_status(namespace)

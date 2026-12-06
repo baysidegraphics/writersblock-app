@@ -145,7 +145,7 @@ def _starting_source(context,fmt,template):
     current=state.get('version_source_mode') or state.get('starting_source_mode') or 'Custom Plot Line'
     if current=='Existing Draft / Manuscript':current='Replacement Draft / Manuscript'
     index=SOURCE_MODES.index(current) if current in SOURCE_MODES else 1
-    selected=st.radio('Starting Source:',SOURCE_OPTIONS,index=index,key=key(context,fmt,'starting_source'))
+    selected=st.radio('Starting Source:',SOURCE_OPTIONS,index=index,key=key(context,fmt,'starting_source'),format_func=lambda value: '— Enter Your Own Story Premise —' if value==SOURCE_OPTIONS[1] else value)
     mode=SOURCE_MODES[SOURCE_OPTIONS.index(selected)]
     state['version_source_mode']=mode;state['starting_source_mode']=mode
     if mode=='Saved Manuscript':
