@@ -7350,6 +7350,8 @@ with st.sidebar.container(key="wbs_sidebar_action_group"):
         st.session_state.rewrite_target_length = "Keep Current Length"
         st.rerun()
 
+    render_sidebar_api_notice(st)
+
     # Preserve the existing center-title revision hint using the exact active row.
     from sidebar.project_status import active_revision
     _saved_status_items = get_saved_projects_versions_dropdown_items() if st.session_state.get("licensed_mode") else []

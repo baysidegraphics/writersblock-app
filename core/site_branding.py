@@ -6,7 +6,7 @@ OPENING_NOTICE = '<div style="width:100%;text-align:center;color:#ff4b4b;font-si
 SIDEBAR_API_NOTICE = '<div class="wbs-sidebar-api-note" style="font-size:0.80rem;line-height:1.45;text-align:center;margin:0;color:#f2f2f2;">\n    <strong style="color:#ff5a5a;">GOOGLE GEMINI API KEY REQUIRED.</strong><br>\n    <span style="font-size:0.60rem;white-space:nowrap;">Google Free tier may be suitable for light/small projects.</span><br>\n    View information at: <a href="https://writersblockstudios.com/google-api-usage.html" target="_blank" style="color:#ff7777;text-decoration:underline;white-space:nowrap;">Google API setup</a>\n    </div>'
 
 def render_site_header(st, *, show_opening=False):
-    st.markdown(CSS, unsafe_allow_html=True)
+    st.markdown('<style>'+CSS.replace('<style>','').replace('</style>','')+'</style>', unsafe_allow_html=True)
     logo=base64.b64encode((Path(__file__).resolve().parents[1]/'assets'/'writersblock-studios-header.png').read_bytes()).decode('ascii')
     center, = st.columns([1], gap='small')
     with center:
@@ -18,3 +18,17 @@ def render_sidebar_api_notice(st):
     st.markdown(SIDEBAR_API_NOTICE, unsafe_allow_html=True)
 
 CSS += '<style>\nbody [data-testid="stMainBlockContainer"] button[aria-label^="Help for"]:not(div[data-testid="stColumn"]:has(.wbs-quill-v18-marker) *),\nbody [data-testid="stMainBlockContainer"] button[aria-label^="Help for"]:not(div[data-testid="stColumn"]:has(.wbs-quill-v18-marker) *) svg{color:#185c32!important;stroke:#185c32!important;opacity:1!important;}\n</style>'
+
+CSS += """<style>
+body [data-testid="stSidebar"] .st-key-wbs_license_trial [data-testid="stAlertContainer"],
+body [data-testid="stSidebar"] .st-key-wbs_license_trial [role="alert"]{background:#fff0c2!important;border:1px solid #9a6700!important;border-radius:8px!important;}
+body [data-testid="stSidebar"] .st-key-wbs_license_trial [data-testid="stAlert"]{background:transparent!important;padding:0!important;}
+body [data-testid="stSidebar"] .st-key-wbs_license_trial :is([data-testid="stAlertContainer"],[role="alert"]) *{color:#171717!important;-webkit-text-fill-color:#171717!important;background:transparent!important;opacity:1!important;}
+body [data-testid="stSidebar"] .st-key-wbs_license_trial :is([data-testid="stAlertContainer"],[role="alert"]) a{text-decoration:underline!important;font-weight:600!important;}
+</style>"""
+
+CSS += """<style>
+body [data-testid="stSidebar"] .st-key-wbs_license_trial.st-key-wbs_license_trial.st-key-wbs_license_trial.st-key-wbs_license_trial.st-key-wbs_license_trial [data-testid="stAlert"]{background:#fff0c2!important;padding:0!important;border:0!important;border-radius:8px!important;}
+body [data-testid="stSidebar"] .st-key-wbs_license_trial.st-key-wbs_license_trial.st-key-wbs_license_trial.st-key-wbs_license_trial.st-key-wbs_license_trial [data-testid="stAlertContainer"]{background:#fff0c2!important;border:1px solid #9a6700!important;padding:10px!important;height:auto!important;min-height:0!important;max-height:none!important;}
+body [data-testid="stSidebar"] .st-key-wbs_license_trial.st-key-wbs_license_trial.st-key-wbs_license_trial.st-key-wbs_license_trial.st-key-wbs_license_trial :is([data-testid="stAlertContainer"],[role="alert"]) *{color:#171717!important;-webkit-text-fill-color:#171717!important;background:transparent!important;opacity:1!important;}
+</style>"""
