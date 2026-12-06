@@ -7412,7 +7412,7 @@ with st.sidebar.container(key="wbs_sidebar_action_group"):
                     live_project_id = str(get_active_project_id() or "")
                     live_title = get_project_title()
                     if (chosen_project_id != live_project_id or (selected_title and selected_title != live_title)):
-                        st.caption("Selected saved item is not the active story. Click **Load Selected Saved Item** to open it.")
+                        st.caption("Selected saved item is not the active story. Click **Load Saved Project** to open it.")
 
                 # Detect a legacy cross-linked project BEFORE the writer tries to
                 # load it. This check is read-only and never changes series,
@@ -7432,7 +7432,7 @@ with st.sidebar.container(key="wbs_sidebar_action_group"):
                             'mixing projects. No data was saved or changed.'
                         )
 
-                if st.button("Load Selected Saved Item", key="sidebar_load_saved_item", use_container_width=True):
+                if st.button("Load Saved Project", key="sidebar_load_saved_item", use_container_width=True):
                     if selected_saved_item and selected_saved_item["type"] == "project_session":
                         _identity_ok, _identity_message = wbs_saved_project_identity_preflight(
                             selected_saved_item["row"]
