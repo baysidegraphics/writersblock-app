@@ -69,7 +69,7 @@ def render_auth_access(st,auth,context):
         with st.form('wbs_access_signin',clear_on_submit=False):
             email=st.text_input('Email for 7-Day Limited Free Trial' if trial else 'Email Used for Writer Edition Purchase',
                 key='trial_email_input' if trial else 'licensed_email_input',placeholder='you@example.com' if trial else None)
-            code=st.text_input('Email verification code',type='password',key='wbs_auth_email_code') if pending else ''
+            code=st.text_input('Email verification code',type='default',autocomplete='one-time-code',key='wbs_auth_email_code') if pending else ''
             if trial:
                 st.caption('Trial includes the complete writing path from Concept Development through Manuscript Review. Manuscript Printout, Saved Projects, and Saved Versions are full-version features.')
             activate=st.form_submit_button('Start / Resume 7-Day Trial' if trial else 'Activate License',use_container_width=True)
