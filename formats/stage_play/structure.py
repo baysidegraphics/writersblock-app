@@ -1,2 +1,0 @@
-"""Format-owned manuscript organization; saved text IDs remain unchanged."""
-PROFILE = {'format_id': 'stage_play', 'unit': 'Scene', 'plural': 'Scenes', 'group': 'Act', 'detail': 'Beat', 'description': 'Live theatre: review dialogue and character consistency, act and scene continuity, entrances and exits, stage directions, lighting, sound and prop cue consistency, and practical live-performance requirements.', 'structured_editor': True}
