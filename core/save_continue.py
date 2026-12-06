@@ -72,7 +72,11 @@ class WorkingUI:
                 clicked=self.ui.button(label,*a,**kw)
                 return bool(clicked and not blocked)
         if key in REPLACED or key.startswith('wbs_save_edited_source_'):return False
-        if key=='generate_sandbox_paths' and str(label).startswith('Continue'):return False
+        if key=='generate_sandbox_paths':
+            # No unusable writing action above SAVE before account activation.
+            # Authenticated writing/generation and its approval gates stay intact.
+            if not (self.session_state.get('licensed') or self.session_state.get('demo_mode')):return False
+            if str(label).startswith('Continue'):return False
         approval=key.startswith('wbs_stage4_accept_') or key=='wbs_ss_save_stage' or key.endswith('_accept_review')
         blocked=bool(approval and self.can_approve and not self.can_approve())
         if blocked:

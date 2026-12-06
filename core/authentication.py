@@ -170,8 +170,18 @@ class AuthController:
         try:
             self._client.auth.sign_in_with_otp({
                 'email':email,'options':{'should_create_user':True}})
-        except Exception:
-            raise AuthenticationError('The verification email could not be sent. Please try again later.') from None
+        except Exception as error:
+            # Only inspect structured metadata. Never surface provider payloads,
+            # email addresses, credentials or raw exception messages.
+            code=getattr(error,'code',None)
+            status=str(getattr(error,'status',None) or getattr(error,'status_code',None) or '')
+            if code=='over_email_send_rate_limit':
+                message='The email service has reached its sending limit. Please wait before requesting another code. Repeated attempts will not send an email.'
+            elif status=='429' or code=='over_request_rate_limit':
+                message='Too many verification requests. Please wait before requesting another code.'
+            else:
+                message='The verification email could not be sent. Please try again later.'
+            raise AuthenticationError(message) from None
 
     def verify_email_code(self,email,code):
         email=self._registration_email(email)
