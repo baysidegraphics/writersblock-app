@@ -7873,7 +7873,7 @@ def wbs_apply_layout_refresh_css():
         }
 
         [data-testid="stAppViewContainer"] {
-            background: #0f1318 !important;
+            background: var(--wbs-sidebar-bg, #191d24) !important;
         }
 
         section[data-testid="stSidebar"] {
