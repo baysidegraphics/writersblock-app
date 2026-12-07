@@ -8,5 +8,5 @@ def render(st, stage):
     asset=Path(__file__).resolve().parents[2]/'assets'/'short_story'/( 'stage-1-compact.png' if compact else f'stage-{stage}.svg')
     mime='image/png' if compact else 'image/svg+xml'
     data=base64.b64encode(asset.read_bytes()).decode('ascii')
-    size='width:66%;max-width:720px' if compact else 'width:88%;max-width:960px'
+    size='width:100%;max-width:1100px' if compact else 'width:88%;max-width:960px'
     st.markdown(f'<img class="wbs-short-story-stage-banner" alt="Stage {stage}" src="data:{mime};base64,{data}" style="display:block;{size};height:auto;margin:0 auto 1.25rem;">',unsafe_allow_html=True)
