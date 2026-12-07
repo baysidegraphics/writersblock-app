@@ -44,7 +44,9 @@ CSS += '<style>\nbody [data-testid="stMainBlockContainer"] [data-testid="stHoriz
 
 CSS += """<style>
 body [data-testid="stSidebar"] .st-key-sidebar_load_saved_item.st-key-sidebar_load_saved_item button,
-body [data-testid="stSidebar"] .st-key-sidebar_load_saved_item.st-key-sidebar_load_saved_item button:is(:hover,:focus,:focus-visible,:active,:disabled){background:#168cff!important;background-image:none!important;border:2px solid #168cff!important;color:#fff!important;opacity:1!important;}
+body [data-testid="stSidebar"] .st-key-sidebar_load_saved_item.st-key-sidebar_load_saved_item button:is(:hover,:focus,:focus-visible,:active,:disabled){background:#c94141!important;background-image:none!important;border:2px solid #c94141!important;color:#fff!important;opacity:1!important;}
+body [data-testid="stSidebar"] .st-key-sidebar_load_saved_item.st-key-sidebar_load_saved_item button[kind="secondary"],
+body [data-testid="stSidebar"] .st-key-sidebar_load_saved_item.st-key-sidebar_load_saved_item button[kind="secondary"]:is(:hover,:focus,:focus-visible,:active,:disabled){background:#168cff!important;border-color:#168cff!important;}
 body [data-testid="stSidebar"] .st-key-sidebar_load_saved_item.st-key-sidebar_load_saved_item button *{color:#fff!important;-webkit-text-fill-color:#fff!important;}
 body [data-testid="stSidebar"] .st-key-sidebar_download_selected_version button[kind][data-testid],
 body [data-testid="stSidebar"] .st-key-sidebar_download_selected_version button[kind][data-testid]:hover{background:#514539!important;border:2px solid #21864d!important;color:#fff!important;}
