@@ -41,3 +41,11 @@ body [data-testid="stSidebar"] .st-key-wbs_license_trial [data-testid="stMarkdow
 </style>"""
 
 CSS += '<style>\nbody [data-testid="stMainBlockContainer"] [data-testid="stHorizontalBlock"]:has(img[alt="WritersBlock Studios"]){background:#081d34!important;box-shadow:0 -12px 0 #081d34,0 20px 0 #081d34!important;isolation:isolate;}\nbody [data-testid="stMainBlockContainer"] [data-testid="stHorizontalBlock"]:has(img[alt="WritersBlock Studios"]) > [data-testid="stColumn"]{background:transparent!important;}\n</style>'
+
+CSS += """<style>
+body [data-testid="stSidebar"] .st-key-sidebar_load_saved_item button[kind][data-testid],
+body [data-testid="stSidebar"] .st-key-sidebar_load_saved_item button[kind][data-testid]:hover{background:#168cff!important;border:2px solid #168cff!important;color:#fff!important;}
+body [data-testid="stSidebar"] .st-key-sidebar_download_selected_version button[kind][data-testid],
+body [data-testid="stSidebar"] .st-key-sidebar_download_selected_version button[kind][data-testid]:hover{background:#514539!important;border:2px solid #21864d!important;color:#fff!important;}
+body [data-testid="stSidebar"] .st-key-sidebar_download_selected_version button *{color:#fff!important;-webkit-text-fill-color:#fff!important;}
+</style>"""

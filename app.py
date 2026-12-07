@@ -7432,7 +7432,16 @@ with st.sidebar.container(key="wbs_sidebar_action_group"):
                             'mixing projects. No data was saved or changed.'
                         )
 
-                if st.button("Load Saved Project", key="sidebar_load_saved_item", use_container_width=True):
+                _selected_row = (selected_saved_item or {}).get("row") or {}
+                _selected_kind = (selected_saved_item or {}).get("type")
+                _loaded_row_key = "_wbs_loaded_manuscript_version_id" if _selected_kind == "manuscript_version" else "_wbs_loaded_saved_session_id"
+                _selected_is_loaded = bool(
+                    _selected_row.get("id")
+                    and str(_selected_row.get("id")) == str(st.session_state.get(_loaded_row_key) or "")
+                    and str(_selected_row.get("project_id") or "") == str(get_active_project_id() or "")
+                    and str(st.session_state.get("_wbs_loaded_project_title") or "") == get_project_title()
+                )
+                if st.button("Selected Project Loaded" if _selected_is_loaded else "Load Saved Project", key="sidebar_load_saved_item", use_container_width=True):
                     if selected_saved_item and selected_saved_item["type"] == "project_session":
                         _identity_ok, _identity_message = wbs_saved_project_identity_preflight(
                             selected_saved_item["row"]
@@ -7564,13 +7573,17 @@ with st.sidebar.container(key="wbs_sidebar_action_group"):
                         saved_docx_buffer = BytesIO()
                         saved_doc.save(saved_docx_buffer)
 
-                        st.download_button(
-                            label="Download Selected Version (.docx)",
-                            data=saved_docx_buffer.getvalue(),
-                            file_name="saved_manuscript_version.docx",
-                            mime="application/vnd.openxmlformats-officedocument.wordprocessingml.document",
-                            use_container_width=True,
-                        )
+                        _download_scope = (str(get_current_user_id()), str(selected_version.get("project_id")), str(selected_version.get("id")))
+                        if st.session_state.get("_wbs_sidebar_download_clicked") != _download_scope:
+                            st.download_button(
+                                label="Download Selected Version (.docx)",
+                                data=saved_docx_buffer.getvalue(),
+                                file_name="saved_manuscript_version.docx",
+                                mime="application/vnd.openxmlformats-officedocument.wordprocessingml.document",
+                                key="sidebar_download_selected_version",
+                                on_click=lambda scope=_download_scope: st.session_state.__setitem__("_wbs_sidebar_download_clicked", scope),
+                                use_container_width=True,
+                            )
                     except Exception as e:
                         st.caption(f"Download unavailable: {e}")
 

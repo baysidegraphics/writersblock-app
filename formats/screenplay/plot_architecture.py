@@ -89,7 +89,7 @@ def render(context):
                     pass
             _wbs_is_plot_change = bool(_wbs_saved_path in ('Option A', 'Option B', 'Option C'))
             if _wbs_pending and _wbs_is_plot_change and (_wbs_pending != _wbs_saved_path):
-                st.info(f'This revision currently has {_wbs_saved_path}. Save Current Version replaces its selected path only when you click Save; Save Version As creates a separate revision only when requested.')
+                st.info(f'The original version currently has {_wbs_saved_path} selected. To save with a new plot, select the plot option and then Save below')
             elif _wbs_pending and (not _wbs_saved_path_check_ok):
                 st.warning('Saved revision could not be verified. Saving to the current revision is disabled.')
             if _wbs_pending:
