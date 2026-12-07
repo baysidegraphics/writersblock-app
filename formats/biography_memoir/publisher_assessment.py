@@ -1,3 +1,4 @@
+from core.stage_navigation import saved_project_review
 from core.stage_navigation import after_approval
 from core.publisher_assessment import render_stage5
 from core.format_services import coach
@@ -7,7 +8,7 @@ from . import FORMAT_ID,TEMPLATE
 
 def render(context):
     st=context['st']
-    if not is_approved(st.session_state):
+    if not (saved_project_review(st.session_state) or is_approved(st.session_state)):
         st.warning('Accept and save the current editorial revision before publisher assessment.');return
     state=st.session_state
     passport=(str(state.get('current_project_id') or ''),str(state.get('_wbs_active_saved_session_row_id') or ''),get_text_signature(state.get('current_draft_output') or ''))

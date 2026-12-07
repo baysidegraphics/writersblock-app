@@ -60,3 +60,18 @@ def short_story_review_destinations(context, ui=None):
         final=ui.button('Skip Assessment — Continue to Final Manuscript — Stage 6',key='wbs_ss_stage4_to_final',use_container_width=True)
     if (assessment or final) and short_story_review_ready(context):
         context['wbs_request_stage_change']('Publisher Assessment' if assessment else 'Isolation Guardrail',export_view=False if assessment else True)
+
+
+def saved_project_review(state):
+    """Reopen late stages only for the exact owner-bound loaded saved script."""
+    if state.get('demo_mode') or not state.get('_wbs_loaded_project_id'):
+        return False
+    from core.saved_scene_state import saved_snapshot_for_session,session_owner
+    if not session_owner(state):return False
+    saved = saved_snapshot_for_session(state)
+    return bool(saved.get('current_project_id')
+                and str(state.get('_wbs_loaded_project_id')) == str(state.get('current_project_id'))
+                and str(saved.get('current_draft_output') or '').strip())
+
+def publisher_review_access(context):
+    return saved_project_review(context['st'].session_state) or context['wbs_editorial_ready_for_assessment']()

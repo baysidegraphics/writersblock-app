@@ -1,4 +1,5 @@
 """Poetry-only optional assessment; generation and explicit saving are separate."""
+from core.stage_navigation import saved_project_review
 import hashlib,json
 from html import escape
 from core.format_services import approved_saved
@@ -55,7 +56,7 @@ def render(context):
     render_publisher_submission_checklist(ChecklistUI(st),project_id=s.get('current_project_id'),format_id=FMT,format_name='Poetry')
     if st.button('Skip Optional Assessment → Final Manuscript',key='poetry_skip_assessment',disabled=not approved_saved(s,FMT)):
         context['wbs_request_stage_change']('Isolation Guardrail',export_view=True)
-    if not approved_saved(s,FMT):st.warning('Approve the saved poetry and formatting in Editorial Review before assessment.');return
+    if not (saved_project_review(s) or approved_saved(s,FMT)):st.warning('Approve the saved poetry and formatting in Editorial Review before assessment.');return
     from core.publisher_assessment import read_saved_revision
     from core.publisher_history import report_history,render_history
     from core.publisher_evaluation import planned_api_calls

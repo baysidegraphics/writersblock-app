@@ -1,4 +1,5 @@
 """Universal explicit save/navigation UI over existing owned checkpoint services."""
+from core.stage_navigation import saved_project_review
 from copy import deepcopy
 from contextlib import nullcontext, contextmanager
 
@@ -357,6 +358,10 @@ def save(context,stage,mode):
 
 
 def continue_stage(context,stage):
+    from core.stage_navigation import saved_project_review
+    if stage in {'editorial_review','publisher_assessment'} and saved_project_review(context['st'].session_state):
+        context['wbs_request_stage_change']('Publisher Assessment' if stage=='editorial_review' else 'Isolation Guardrail',export_view=stage=='publisher_assessment')
+        return True
     if stage=='final_manuscript' or not continuation_ready(context,stage):return False
     if stage in {'concept_development','plot_architecture','scene_scripting'}:
         state=context['st'].session_state
@@ -408,14 +413,14 @@ def render(context,stage,*,footer_outside_content=False):
             with columns[1]:clicked=raw.button('SAVE',key=ident+'_save',type='primary',use_container_width=True,disabled=bool(state.get('demo_mode')))
             if clicked and save(context,stage,mode):raw.rerun()
             if stage!='final_manuscript' and not (stage=='editorial_review' and state.get('active_format_id')=='short_story'):
-                ready=continuation_ready(context,stage)
+                ready=continuation_ready(context,stage) or (stage in {'editorial_review','publisher_assessment'} and saved_project_review(state))
                 with columns[2]:go=raw.button('Continue To Final Manuscript' if stage=='publisher_assessment' and state.get('active_format_id')=='short_story' else 'Continue to Next Stage →',key=ident+'_continue',use_container_width=True,disabled=not ready)
                 if go:continue_stage(context,stage)
             elif stage=='editorial_review' and state.get('active_format_id')=='short_story':
                 from core.stage_navigation import short_story_review_ready
                 with columns[2]:
-                    go=raw.button('Continue to Publisher & Market Readiness',key=ident+'_ss_publisher_continue',use_container_width=True,disabled=not short_story_review_ready(context))
-                if go and short_story_review_ready(context):
+                    go=raw.button('Continue to Publisher & Market Readiness',key=ident+'_ss_publisher_continue',use_container_width=True,disabled=not (short_story_review_ready(context) or saved_project_review(state)))
+                if go and (short_story_review_ready(context) or saved_project_review(state)):
                     context['wbs_request_stage_change']('Publisher Assessment',export_view=False)
             elif stage=='final_manuscript' and state.get('active_format_id')!='novel_prose_novella' and raw.button('Save Final Manuscript',key=ident+'_final_checkpoint',disabled=not(clean(context,stage) and requirements(context,stage))):
                 try:

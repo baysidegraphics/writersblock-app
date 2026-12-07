@@ -23,6 +23,9 @@ def render(context):
     if units:illustration_controls(context,'education-unit',[int(u['unit_number']) for u in units])
     saved=saved_snapshot_for_session(st.session_state)
 
+    from core.stage_navigation import saved_project_review
+    if saved_project_review(st.session_state) and not is_approved(st.session_state):
+        render_educational(st,saved)
     if not is_approved(st.session_state):
 
         st.warning('Final output requires editorial acceptance of the exact saved revision.');return

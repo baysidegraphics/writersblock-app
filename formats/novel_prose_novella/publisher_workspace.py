@@ -1,4 +1,5 @@
 """Novel Stage 5: review generated assessments before explicit persistence."""
+from core.stage_navigation import publisher_review_access
 from copy import deepcopy
 from html import escape
 import hashlib,json
@@ -61,7 +62,7 @@ def render(context):
     st.header('5. Publisher & Market Readiness')
     revision=context.get('_wbs_display_revision');label='V-'+str(revision) if revision is not None else 'Revision unverified'
     st.markdown('<div class="wbs-novel-publisher-title">'+escape(str(context['get_project_title']() or 'Untitled Project'))+' — '+escape(label)+'</div>',unsafe_allow_html=True)
-    if not context['wbs_editorial_ready_for_assessment']():st.warning('Complete and save Stage 4 Editorial Review and Integrity before opening Stage 5.');return
+    if not publisher_review_access(context):st.warning('Complete and save Stage 4 Editorial Review and Integrity before opening Stage 5.');return
     try:
         from core.publisher_assessment import read_saved_revision
         from core.publisher_history import report_history,render_history

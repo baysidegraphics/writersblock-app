@@ -7726,6 +7726,7 @@ def wbs_request_stage_change(destination, export_view=None):
     """
     if st.session_state.get('show_saved_version_manager'):
         st.session_state.show_saved_version_manager=False
+    from core.stage_navigation import saved_project_review
     current = st.session_state.get("project_stage", "Intake")
     current_export = bool(st.session_state.get("export_view", False))
     target_export = (current_export if export_view is None else bool(export_view)) if destination == "Isolation Guardrail" else False
@@ -7759,16 +7760,18 @@ def wbs_request_stage_change(destination, export_view=None):
                      "Revision Engine": 4, "Rewrite Engine": 4}
     target_level = 5 if destination == "Isolation Guardrail" and target_export else review_levels.get(destination, 99)
     if destination == "Publisher Assessment":
-        if not wbs_editorial_ready_for_assessment():
+        if not (saved_project_review(st.session_state) or wbs_editorial_ready_for_assessment()):
             st.warning("Approve and save the current editorial revision before Publisher Assessment.")
             return
         target_level = 4
     if (destination == "Isolation Guardrail" and target_export
-            and not wbs_stage4_final_access_ready()):
+            and not (saved_project_review(st.session_state) or wbs_stage4_final_access_ready())):
         st.warning("Review and accept the complete story in Stage 4 before Final Manuscript.")
         return
     if destination == "Isolation Guardrail" and target_export and wbs_editorial_ready_for_assessment():
         target_level = 4  # Optional Stage 5 is not an additional approval gate.
+    if saved_project_review(st.session_state) and (destination == "Publisher Assessment" or (destination == "Isolation Guardrail" and target_export)):
+        target_level = 1
     if target_level > wbs_reached_review_level(st.session_state):
         st.warning("This stage has not been developed yet.")
         return
@@ -8197,10 +8200,12 @@ with st.sidebar.container(key="wbs_reference_stage_navigation"):
     # The original saved internal stage IDs remain unchanged for project/session restoration.
     # New sequence: Stage 4 editorial approval -> Stage 5 optional publisher assessment
     # -> Stage 6 existing final save/print/export engine.
+    from core.stage_navigation import saved_project_review
+    _wbs_saved_review_access = saved_project_review(st.session_state)
     _wbs_stage5_ready = (
         not st.session_state.get("demo_mode")
         and bool(get_active_project_id())
-        and wbs_editorial_ready_for_assessment()
+        and (_wbs_saved_review_access or wbs_editorial_ready_for_assessment())
     )
     _wbs_stage5_passport = (
         str(get_active_project_id() or ""),

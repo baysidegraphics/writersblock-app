@@ -1,3 +1,4 @@
+from core.stage_navigation import publisher_review_access
 class _PublisherNotes:
     def __init__(self,ui):self.ui=ui
     def __getattr__(self,name):return getattr(self.ui,name)
@@ -26,7 +27,7 @@ def _render_content(context):
     _wbs_publisher_format = 'short_story'
     if _wbs_publisher_format not in WBS_FORMAT_IDS:
         st.error('Saved writing format is unavailable. Reload the original project.')
-    elif not wbs_editorial_ready_for_assessment():
+    elif not publisher_review_access(context):
         st.warning('Complete and save Stage 4 Editorial Review and Integrity before opening Stage 5.')
     else:
         render_stage5(_PublisherNotes(st), show_banner=False, show_revision_caption=False, on_save_ready=lambda callback:context.__setitem__('_wbs_stage5_save_assessment',callback), approval_check=wbs_editorial_ready_for_assessment, on_saved=lambda: after_approval(context,5), supabase=supabase, backend=st.session_state.get('backend'), project_id=get_active_project_id(), user_id=get_current_user_id(), title=get_project_title(), revision_id=st.session_state.get('_wbs_active_saved_session_row_id'), format_id=_wbs_publisher_format, format_name=get_wbs_format_display_name(_wbs_publisher_format))

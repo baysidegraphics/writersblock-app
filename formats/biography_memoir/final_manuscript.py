@@ -12,6 +12,9 @@ def render(context):
     with st.expander('Manuscript layout settings',expanded=False):
         controls(context,anchors(st.session_state))
     saved=saved_snapshot_for_session(st.session_state)
+    from core.stage_navigation import saved_project_review
+    if saved_project_review(st.session_state) and not is_approved(st.session_state):
+        render_preview(st,st.session_state)
     if not is_approved(st.session_state):
         st.warning('Final output requires editorial acceptance of the exact saved revision.');return
     errors=validate(saved,for_export=True)
