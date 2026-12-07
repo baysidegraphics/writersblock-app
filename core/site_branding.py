@@ -8,11 +8,11 @@ SIDEBAR_API_NOTICE = '<div class="wbs-sidebar-api-note" style="font-size:0.80rem
 def render_site_header(st, *, show_opening=False):
     st.markdown('<style>'+CSS.replace('<style>','').replace('</style>','')+'</style>', unsafe_allow_html=True)
     assets=Path(__file__).resolve().parents[1]/'assets'
-    asset=assets/'writersblock-studios-header.png'
+    asset=assets/'writersblock-studios-header-blended.svg'
     logo=base64.b64encode(asset.read_bytes()).decode('ascii')
     center, = st.columns([1], gap='small')
     with center:
-        st.markdown(f'<img alt="WritersBlock Studios" src="data:image/png;base64,{logo}" style="display:block;width:560px;max-width:calc(100% - 28px);height:auto;margin:0 0 8px 28px;">', unsafe_allow_html=True)
+        st.markdown(f'<img alt="WritersBlock Studios" src="data:image/svg+xml;base64,{logo}" style="display:block;width:560px;max-width:calc(100% - 28px);height:auto;margin:0 0 8px 28px;">', unsafe_allow_html=True)
         if show_opening:
             st.markdown(OPENING_NOTICE, unsafe_allow_html=True)
 
