@@ -7852,7 +7852,7 @@ def wbs_apply_layout_refresh_css():
         """
         <style>
         :root {
-            --wbs-sidebar-bg: #191d24;
+            --wbs-sidebar-bg: #081d34;
             --wbs-sidebar-border: #2d3440;
             --wbs-main-bg: #303741;
             --wbs-main-border: #424b59;
@@ -7873,7 +7873,7 @@ def wbs_apply_layout_refresh_css():
         }
 
         [data-testid="stAppViewContainer"] {
-            background: #191d24 !important;
+            background: #081d34 !important;
         }
 
         section[data-testid="stSidebar"] {
@@ -7907,15 +7907,6 @@ def wbs_apply_layout_refresh_css():
             box-sizing: border-box !important;
         }
 
-        /* Keep the full reserved Quill lane charcoal, including its outer margins.
-           The remaining center canvas supplies the navy gutters around tan pages. */
-        @media (min-width: 1101px) {
-            body div[data-testid="stMainBlockContainer"] {
-                background: linear-gradient(to left,
-                    #191d24 0, #191d24 365px,
-                    #081d34 365px, #081d34 100%) !important;
-            }
-        }
 
         /* Reference styling scoped to center workspace; sidebar and Quill retained. */
         div[data-testid="stMainBlockContainer"] {
