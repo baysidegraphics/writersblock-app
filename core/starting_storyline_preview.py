@@ -75,3 +75,12 @@ div[data-testid="stColumn"]:has(.wbs-concept-form-anchor):not(:has(.wbs-quill-v1
     gap:.5rem !important;
 }
 </style>"""
+
+
+def source_option_label(value, saved_option, concept_option):
+    """Display labels only; retain persisted source values and widget keys."""
+    if value == saved_option:
+        return '— Use A Current Saved Project/Revision —'
+    if value == concept_option:
+        return '— Use Your Concept Development Above —'
+    return value

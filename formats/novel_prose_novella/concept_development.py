@@ -1,4 +1,5 @@
 """novel_prose_novella: concept development. Existing engine and widget contracts retained."""
+from core.starting_storyline_preview import source_option_label
 from core.concept_sections import render_word_count
 
 def render(context):
@@ -135,7 +136,7 @@ def render(context):
         else:
             default_seed_index = seed_options.index(custom_plot_option)
         saved_version_source_text = str(st.session_state.get('saved_version_source_text') or '').strip()
-        selected_seed = st.radio(str(concept_ui.get('source_label') or 'Starting Source:'), seed_options, index=default_seed_index, key=f"starting_source_{'novel_prose_novella'}", format_func=lambda value: "— Enter Your Own Story Premise —" if value == custom_plot_option else value)
+        selected_seed = st.radio(str(concept_ui.get('source_label') or 'Starting Source:'), seed_options, index=default_seed_index, key=f"starting_source_{'novel_prose_novella'}", format_func=lambda value: source_option_label(value, current_saved_option, custom_plot_option))
         if selected_seed == current_saved_option:
             st.session_state.version_source_mode = 'Saved Manuscript'
             st.session_state.starting_source_mode = 'Saved Manuscript'

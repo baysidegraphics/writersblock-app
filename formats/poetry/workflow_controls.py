@@ -1,4 +1,5 @@
 """Poetry adaptations of the established source, planning and proposal workflow."""
+from core.starting_storyline_preview import source_option_label
 from copy import deepcopy
 from hashlib import sha256
 import json
@@ -26,7 +27,7 @@ def sources(context):
         options=['Use Current Saved Manuscript / Storyline','Enter Your Own Poetry Concept','Quill-Assisted Starting Point','Upload / Replace with Different Draft / Manuscript']
         modes=['Saved Manuscript','Custom Plot Line','Quill Assisted','Replacement Draft / Manuscript']
         current=s.get('version_source_mode','Custom Plot Line');index=modes.index(current) if current in modes else 1
-        chosen=st.radio('Starting Source',options,index=index,key=key(context,'poetry','source_choice'),format_func=lambda value: '— Enter Your Own Story Premise —' if value==options[1] else value)
+        chosen=st.radio('Starting Source',options,index=index,key=key(context,'poetry','source_choice'),format_func=lambda value: source_option_label(value, options[0], options[1]))
         mode=modes[options.index(chosen)];s['version_source_mode']=mode;s['starting_source_mode']=mode
         source=None
         if mode=='Saved Manuscript':
