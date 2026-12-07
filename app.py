@@ -125,6 +125,8 @@ try:
 except AuthenticationError as _wbs_auth_configuration_error:
     st.error(str(_wbs_auth_configuration_error))
     st.stop()
+from core.browser_activation import restore_browser_activation
+restore_browser_activation(st, _wbs_auth)
 supabase = _wbs_auth.owned_client(_observe_saved_project_rows, checkpoint_state=st.session_state)
 
 # ==========================================
@@ -7211,6 +7213,7 @@ with st.sidebar.expander(
         if st.button("Switch User / Logout", key="switch_user_logout", use_container_width=True):
             _wbs_auth.sign_out()
             st.session_state.clear()
+            st.session_state["_wbs_browser_clear"] = True
             st.session_state.demo_mode = False
             st.session_state.licensed_mode = False
             st.session_state.demo_access_code = ""

@@ -49,3 +49,5 @@ body [data-testid="stSidebar"] .st-key-sidebar_download_selected_version button[
 body [data-testid="stSidebar"] .st-key-sidebar_download_selected_version button[kind][data-testid]:hover{background:#514539!important;border:2px solid #21864d!important;color:#fff!important;}
 body [data-testid="stSidebar"] .st-key-sidebar_download_selected_version button *{color:#fff!important;-webkit-text-fill-color:#fff!important;}
 </style>"""
+
+CSS += "<style>.st-key-wbs_activation_bridge{display:none!important;}</style>"

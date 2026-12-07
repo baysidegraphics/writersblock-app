@@ -1,4 +1,4 @@
-"""Per-browser-session Supabase Auth boundary. Never trusts licensed-email state.
+"""Supabase Auth boundary with optional fixed-duration browser activation. Never trusts licensed-email state.
 
 Existing writing user_id values are deliberately preserved. A protected database
 mapping links a verified Auth UUID to the existing account id.
@@ -54,6 +54,10 @@ class AuthController:
         self._account=None
         self._email=None
         self.access_check=None
+        self._activation_store=None
+        self._activation_handle=None
+        self._activation_expires_at=None
+        self._activation_tokens=None
         self._disabled=False
         self._recovery_subject=None
         self._recovery_email=None
@@ -91,31 +95,42 @@ class AuthController:
         return password  # Never trim, log or store a customer's password.
 
     def verify(self):
-        """Refresh through the SDK, then validate the bearer at the Auth server.
-
-        get_session's locally stored user/claims are NEVER used as identity.
-        """
+        """Validate the bearer at Auth, including the fixed activation deadline."""
         try:
-            if self._disabled: raise AuthenticationError()
-            session=self._client.auth.get_session()
-            token=field(session,'access_token')
-            if not token: raise AuthenticationError()
-            user=field(self._client.auth.get_user(token),'user')
-            subject=str(UUID(str(field(user,'id'))))
-            if not field(user,'email_confirmed_at') or not field(user,'email'):
-                raise AuthenticationError()
-            if self._subject and self._subject!=subject:
-                raise AuthenticationError()
-            # Ensure a query built after this check uses this exact user bearer,
-            # even when get_session refreshed/replaced the SDK PostgREST client.
-            self._client.postgrest.auth(token)
-            self._subject=subject
-            self._email=str(field(user,'email')).strip().lower()
-            return subject
+            if self._activation_store is not None:
+                with self._activation_store.session_for(self):
+                    return self._verify_current_session()
+            return self._verify_current_session()
         except Exception:
+            self._revoke_activation()
             self._clear_identity()
             self._disabled=True
             raise AuthenticationError('Sign in with a confirmed account to continue.') from None
+
+    def _revoke_activation(self):
+        if self._activation_store is not None:
+            self._activation_store.revoke(self._activation_handle)
+        self._activation_store=self._activation_handle=self._activation_expires_at=None
+        self._activation_tokens=None
+
+    def _verify_current_session(self):
+        # Locally cached user/claims are never accepted as identity.
+        if self._disabled: raise AuthenticationError()
+        session=self._client.auth.get_session()
+        token=field(session,'access_token')
+        if not token: raise AuthenticationError()
+        user=field(self._client.auth.get_user(token),'user')
+        subject=str(UUID(str(field(user,'id'))))
+        if not field(user,'email_confirmed_at') or not field(user,'email'):
+            raise AuthenticationError()
+        if self._subject and self._subject!=subject:
+            raise AuthenticationError()
+        # Ensure a query built after this check uses this exact user bearer,
+        # even when get_session refreshed/replaced the SDK PostgREST client.
+        self._client.postgrest.auth(token)
+        self._subject=subject
+        self._email=str(field(user,'email')).strip().lower()
+        return subject
 
     def refresh_account(self):
         subject=self.verify()
@@ -304,6 +319,7 @@ class AuthController:
             raise AuthenticationError('Trial access is unavailable. Existing accounts require their approved account link.') from None
 
     def sign_out(self):
+        self._revoke_activation()
         try:
             self._client.auth.sign_out({'scope':'local'})
         except Exception:
