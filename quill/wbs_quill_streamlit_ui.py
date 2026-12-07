@@ -165,6 +165,24 @@ def clear_quill_response(state: MutableMapping[str, Any]) -> None:
     state[LAST_RESPONSE_KEY] = ''
     state[LAST_SOURCE_KEY] = ''
 
+def _intro_name_from_message(message: str) -> str:
+    """Accept a short name in the main chat during the name introduction."""
+    text = _clean(message).strip(' .!')
+    explicit = re.fullmatch(r"(?:my name is|call me|I am|I'm)\s+(.+)", text, re.IGNORECASE)
+    candidate = _clean(explicit.group(1) if explicit else text).strip(' .!')
+    if not candidate or len(candidate) > 60 or len(candidate.split()) > 4:
+        return ''
+    if not re.fullmatch(r"[^\W\d_]+(?:[ .'-]+[^\W\d_]+)*", candidate, re.UNICODE):
+        return ''
+    if not explicit and candidate.split()[0].casefold() in {
+        'hello', 'hi', 'hey', 'help', 'quill', 'test', 'testing', 'what', 'why',
+        'how', 'where', 'when', 'can', 'could', 'please', 'write', 'tell',
+        'are', 'is', 'you', 'do', 'does', 'will', 'would', 'thanks', 'thank',
+    }:
+        return ''
+    return candidate
+
+
 def _startup_welcome_text(active_name: str) -> str:
     clean_name = _clean(active_name)
     return f'Welcome, {clean_name}.\n\nStart by giving your story a working title. It does not have to be permanent — you can rename it later.'
@@ -668,10 +686,29 @@ def render_quill_studio_coach(*, agent: Any=None, bridge: Optional[QuillRuntimeB
                     state[DISPLAY_NAME_KEY] = existing_name
                 state[NAME_CONFIRMED_KEY] = True
             if not bool(state.get(NAME_CONFIRMED_KEY, False)):
+                if submitted and _clean(question):
+                    chosen_name = _intro_name_from_message(question)
+                    if chosen_name:
+                        state[DISPLAY_NAME_KEY] = chosen_name
+                        state[NAME_CONFIRMED_KEY] = True
+                        state[CHAT_HISTORY_KEY] = []
+                        state.pop('_wbs_quill_intro_notice', None)
+                        _set_personal_startup_welcome(state, chosen_name)
+                        state[LAST_SPOKEN_KEY] = ''
+                        st.rerun()
+                    state['_wbs_quill_intro_notice'] = (
+                        'First, enter your name below and click CONTINUE, or send your name '
+                        'in Message Quill. Then send your question.'
+                    )
+                    state[LAST_RESPONSE_KEY] = state['_wbs_quill_intro_notice']
+                    state[LAST_SOURCE_KEY] = 'identity'
+                    state[LAST_SPOKEN_KEY] = ''
+                if state.get('_wbs_quill_intro_notice'):
+                    st.info(state['_wbs_quill_intro_notice'])
                 intro_message = 'Welcome to WritersBlock Studios! I’m Quill. What name would you like me to use?'
                 st.markdown('<div class="wbs-quill-v11-chat"><div class="wbs-quill-v11-quill"><div class="wbs-quill-v11-label">QUILL</div>' + html.escape(intro_message) + '</div></div>', unsafe_allow_html=True)
                 with st.form(key=f'{QUILL_STATE_PREFIX}name_intro_form', clear_on_submit=False):
-                    entered_name = st.text_input('Your name', value='', placeholder='First name, full name, or pen name', max_chars=60, label_visibility='collapsed')
+                    entered_name = st.text_input('Your name', value='', placeholder='First name, full name, or pen name', max_chars=60, label_visibility='visible')
                     name_submitted = st.form_submit_button('CONTINUE')
                 if name_submitted:
                     chosen_name = _clean(entered_name)
@@ -681,9 +718,13 @@ def render_quill_studio_coach(*, agent: Any=None, bridge: Optional[QuillRuntimeB
                         state[DISPLAY_NAME_KEY] = chosen_name
                         state[NAME_CONFIRMED_KEY] = True
                         state[CHAT_HISTORY_KEY] = []
+                        state.pop('_wbs_quill_intro_notice', None)
                         _set_personal_startup_welcome(state, chosen_name)
                         state[LAST_SPOKEN_KEY] = ''
                         st.rerun()
+                if state.get('_wbs_quill_intro_notice'):
+                    from quill.voice_playback import render as render_voice
+                    render_voice(st, state, _generate_quill_voice)
                 return None
             active_name = _clean(state.get(DISPLAY_NAME_KEY, '')) or _clean(display_name)
             if not active_name:
