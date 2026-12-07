@@ -80,9 +80,35 @@ def read_saved_content(namespace):
             or str(row.get('user_id'))!=owner or row.get('draft_type')!='project_session'):
         raise PermissionError('Saved word-count record identity differs from the active revision.')
     snapshot=json.loads(row.get('draft_content') or '{}')
-    if (not isinstance(snapshot,dict) or snapshot.get('active_format_id')!=state.get('active_format_id')
-            or str(snapshot.get('current_project_id') or project)!=project):
+    if not isinstance(snapshot,dict) or str(snapshot.get('current_project_id') or project)!=project:
         raise ValueError('Saved word-count content belongs to another project or format.')
+    # Older sessions recorded the recognized format_type label, without the
+    # newer active_format_id. Normalize that stored evidence, never UI defaults.
+    from wbs_format_guard import resolve_saved_format
+    snapshot = dict(snapshot, active_format_id=resolve_saved_format(snapshot))
+    if snapshot['active_format_id'] != state.get('active_format_id'):
+        raise ValueError('Saved word-count content belongs to another project or format.')
+    checkpoint = str(state.get('_wbs_loaded_manuscript_version_id') or '')
+    if checkpoint:
+        versions=(namespace['supabase'].table('writersblock_manuscript_versions')
+                  .select('id,project_id,user_id,version_number,manuscript_content')
+                  .eq('id',checkpoint).eq('project_id',project).eq('user_id',owner)
+                  .limit(1).execute()).data or []
+        if len(versions)!=1:
+            raise ValueError('The selected saved manuscript is unavailable.')
+        version=versions[0]
+        if (str(version.get('id'))!=checkpoint or str(version.get('project_id'))!=project
+                or str(version.get('user_id'))!=owner):
+            raise PermissionError('Saved manuscript identity differs from the active revision.')
+        number=version.get('version_number')
+        if type(number) is not int or number<1:
+            raise ValueError('Saved manuscript revision number is invalid.')
+        # A selected manuscript checkpoint is the exact count source, even
+        # when its older concept/session snapshot predates the accepted rewrite.
+        text=text_field(version,'manuscript_content')
+        if not text.strip():raise ValueError('The selected saved manuscript is empty.')
+        record=dict(version,_wbs_content_record_type='manuscript_version')
+        return record,snapshot,Content(text,'selected saved manuscript checkpoint')
     number=row.get('version_number')
     if type(number) is not int or number<1:raise ValueError('Saved revision number is invalid.')
     return row,snapshot,authoritative_content(snapshot)

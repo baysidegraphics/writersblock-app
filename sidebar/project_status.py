@@ -5,12 +5,20 @@ from html import escape
 def active_revision(namespace):
     state=namespace['st'].session_state
     project=str(state.get('current_project_id') or '')
-    revision=str(state.get('_wbs_active_saved_session_row_id') or state.get('_wbs_loaded_saved_session_id') or '')
+    manuscript=str(state.get('_wbs_loaded_manuscript_version_id') or '')
+    revision=manuscript or str(state.get('_wbs_active_saved_session_row_id') or state.get('_wbs_loaded_saved_session_id') or '')
+    kind='manuscript_version' if manuscript else 'project_session'
     if not project or not revision:return None
     for item in namespace['get_saved_projects_versions_dropdown_items']():
         row=item.get('row') or {}
-        if (item.get('type')=='project_session' and str(row.get('id') or '')==revision
+        if (item.get('type')==kind and str(row.get('id') or '')==revision
                 and str(row.get('project_id') or '')==project):
+            # Match the writer-facing V-number shown in the shared saved list.
+            import re
+            tag=re.search(r' — (V-\d+[A-Z]*)(?: —|$)',str(item.get('label') or ''))
+            if tag:
+                value=tag.group(1)[2:]
+                return int(value) if value.isdigit() else value
             number=row.get('version_number')
             if type(number) is int and number>0:return number
     return None
@@ -85,11 +93,11 @@ def project_status(namespace):
     state=namespace['st'].session_state
     from sidebar.summary import from_snapshot
     from core.word_count import read_saved_content
-    verified=False;word_text='0';source='No saved revision'
+    row=None;verified=False;word_text='0';source='No saved revision'
     try:
         row,snapshot,content=read_saved_content(namespace)
         if row is not None:
-            number=row['version_number'];word_text=f'{content.words:,}';source=content.source;verified=True
+            number=active_revision(namespace) or row['version_number'];word_text=f'{content.words:,}';source=content.source;verified=True
         else:
             number=None;snapshot={'active_format_id':state['active_format_id'],'scene_blocks':{}}
     except Exception:
@@ -99,7 +107,12 @@ def project_status(namespace):
     namespace['_wbs_saved_count_source']=source
     try:
         signature=namespace['wbs_save_state_signature']
-        clean=(signature(dict(state))==signature(snapshot) and not pending_editor_changes(namespace))
+        if row is not None and row.get('_wbs_content_record_type')=='manuscript_version':
+            clean=(signature(dict(state))==state.get('_wbs_last_saved_work_signature')
+                   and str(state.get('current_draft_output') or '')==content.text
+                   and not pending_editor_changes(namespace))
+        else:
+            clean=(signature(dict(state))==signature(snapshot) and not pending_editor_changes(namespace))
     except (ValueError,TypeError,KeyError):clean=False
     saved=bool(verified and number and clean and str(snapshot.get('current_project_id') or state.get('current_project_id'))==str(state.get('current_project_id')))
     title=namespace['get_project_title_for_display']()

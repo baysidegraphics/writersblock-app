@@ -54,3 +54,5 @@ body [data-testid="stSidebar"] .st-key-sidebar_download_selected_version button 
 </style>"""
 
 CSS += "<style>.st-key-wbs_activation_bridge{display:none!important;}</style>"
+
+CSS += '<style>body [data-testid="stSidebar"] .st-key-wbs_reference_status_group .st-key-wbs_sidebar_project_status{margin-bottom:16px!important;}</style>'
