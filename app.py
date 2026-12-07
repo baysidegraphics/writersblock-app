@@ -7444,7 +7444,7 @@ with st.sidebar.container(key="wbs_sidebar_action_group"):
                     and str(_selected_row.get("project_id") or "") == str(get_active_project_id() or "")
                     and str(st.session_state.get("_wbs_loaded_project_title") or "") == get_project_title()
                 )
-                if st.button("Selected Project Loaded" if _selected_is_loaded else "Load Saved Project", key="sidebar_load_saved_item", use_container_width=True):
+                if st.button("Saved Project Loaded" if _selected_is_loaded else "Load Saved Project", key="sidebar_load_saved_item", use_container_width=True):
                     if selected_saved_item and selected_saved_item["type"] == "project_session":
                         _identity_ok, _identity_message = wbs_saved_project_identity_preflight(
                             selected_saved_item["row"]
