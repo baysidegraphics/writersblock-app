@@ -12,7 +12,7 @@ def render_site_header(st, *, show_opening=False):
     logo=base64.b64encode(asset.read_bytes()).decode('ascii')
     center, = st.columns([1], gap='small')
     with center:
-        st.markdown(f'<img alt="WritersBlock Studios" src="data:image/png;base64,{logo}" style="display:block;width:560px;max-width:100%;height:auto;margin:0 0 8px 0;">', unsafe_allow_html=True)
+        st.markdown(f'<img alt="WritersBlock Studios" src="data:image/png;base64,{logo}" style="display:block;width:560px;max-width:calc(100% - 28px);height:auto;margin:0 0 8px 28px;">', unsafe_allow_html=True)
         if show_opening:
             st.markdown(OPENING_NOTICE, unsafe_allow_html=True)
 
