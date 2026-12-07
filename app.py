@@ -1151,7 +1151,14 @@ def get_manuscript_branch_name(version):
         "Working Draft", "Manuscript Output",
     }
     first = parts[0]
-    if first in generic_first_parts or first.startswith("DRAFT ") or first.startswith("FINAL "):
+    # Historical checkpoints used a status plus V-number without a named
+    # branch. Treat only those complete legacy labels as Original; otherwise
+    # the lookup asks for a nonexistent branch and leaves the old story open.
+    legacy_checkpoint = len(parts) == 1 and re.fullmatch(
+        r"(?:Accepted (?:Script )?Rewrite|Review Checkpoint)(?:\s+[vV]\d+)?",
+        first, re.IGNORECASE,
+    )
+    if legacy_checkpoint or first in generic_first_parts or first.startswith("DRAFT ") or first.startswith("FINAL "):
         return "Original"
 
     return clean_project_version_name(first) or "Original"
