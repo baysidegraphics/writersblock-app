@@ -52,7 +52,7 @@ from docx.oxml import OxmlElement
 from docx.oxml.ns import qn
 from gemini_backend import GeminiWriterBackend
 from core.authentication import session_controller, AuthenticationError
-from core.auth_ui import sync_access_state, render_auth_access, ACCESS_STYLE
+from core.auth_ui import sync_access_state, render_auth_access, render_trial_notice, ACCESS_STYLE
 from quill import render_quill_for_current_stage
 from core.workflow_runtime import active_scene_functions
 
@@ -7216,7 +7216,7 @@ with st.sidebar.expander(
                     "Concept → Scripting → Plot Architecture → Creative Draft → Script Lock → "
                     "Script Polish → Script Rewrite → Manuscript Review"
                 )
-                st.caption("Not included: Manuscript Printout • Saved Projects • Saved Versions")
+                render_trial_notice(st, globals(), active=True)
             else:
                 st.error(trial_msg)
 

@@ -50,6 +50,19 @@ ACCESS_STYLE='''<style>
 .st-key-wbs_license_trial [data-testid="stAlert"] p {color:#000!important;font-size:0.8rem!important;}
 </style>'''
 
+def render_trial_notice(st,context,*,active=False):
+    """Trial-only explanation; no activation or account changes."""
+    text=('Full Registration unlocks manuscript print/download, Saved Projects and Saved Versions.' if active else
+          'Explore the complete writing workflow for 7 days. Manuscript print/download, Saved Projects and Saved Versions require Full Registration.')
+    message='**7-Day Trial — Limited Access**\n\n'+text
+    url=str(context.get('PURCHASE_URL') or '')
+    if url.startswith(('https://buy.stripe.com/','https://checkout.stripe.com/')):
+        builder=context.get('build_affitor_purchase_url')
+        if callable(builder):url=builder(url)
+        message+='\n\n[Upgrade to Full Registration]('+url+')'
+    st.warning(message)
+
+
 def render_auth_access(st,auth,context):
     """Original entry controls; email possession is verified inline before access."""
     import time
@@ -65,6 +78,7 @@ def render_auth_access(st,auth,context):
     with panel.container():
         mode=st.radio('Access Type',['7-Day Limited Free Trial','Licensed User Email'],key='access_mode')
         trial=mode=='7-Day Limited Free Trial'
+        if trial:render_trial_notice(st,context)
         pending=st.session_state.get('_wbs_email_access_pending')
         if pending and (pending['mode']!=mode or time.monotonic()-pending['sent_at']>600):
             st.session_state.pop('_wbs_email_access_pending',None)
@@ -73,8 +87,6 @@ def render_auth_access(st,auth,context):
             email=st.text_input('Email for 7-Day Limited Free Trial' if trial else 'Email Used for Writer Edition Purchase',
                 key='trial_email_input' if trial else 'licensed_email_input',placeholder='you@example.com' if trial else None)
             code=st.text_input('Email verification code',type='default',autocomplete='one-time-code',key='wbs_auth_email_code') if pending else ''
-            if trial:
-                st.caption('Trial includes the complete writing path from Concept Development through Manuscript Review. Manuscript Printout, Saved Projects, and Saved Versions are full-version features.')
             activate=st.form_submit_button('Start / Resume 7-Day Trial' if trial else 'Activate License',use_container_width=True,key='wbs_reference_activate_license')
             resend=st.form_submit_button('Resend email code',use_container_width=True) if pending else False
         if activate or resend:
