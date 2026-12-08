@@ -7123,6 +7123,7 @@ _startup_access_active = bool(
 )
 
 render_site_header(st, show_opening=(not _startup_access_active and st.session_state.get("project_stage")=="Intake"))
+# Keep native sidebar controls visible without restoring Streamlit sharing chrome.
 from core.sidebar_controls import render as render_sidebar_controls
 render_sidebar_controls(st)
 
