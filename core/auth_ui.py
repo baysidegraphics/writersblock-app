@@ -73,16 +73,21 @@ def render_auth_access(st,auth,context):
         from html import escape
         role='alert' if notice[0] else 'status'
         st.markdown('<div class="wbs-access-notice" role="'+role+'">'+escape(str(notice[1]))+'</div>',unsafe_allow_html=True)
-    st.warning("Your current account stays signed in in this browser for up to 24 hours. **Switch User / Logout ends this login immediately.** Returning to an account after switching requires email verification again.")
     panel=st.empty()
     with panel.container():
-        mode=st.radio('Access Type',['7-Day Limited Free Trial','Licensed User Email'],key='access_mode')
-        trial=mode=='7-Day Limited Free Trial'
-        if trial:render_trial_notice(st,context)
+        mode=st.radio('Access Type',['7-Day Limited Free Trial','Licensed User Email'],index=None,key='access_mode_choice')
         pending=st.session_state.get('_wbs_email_access_pending')
         if pending and (pending['mode']!=mode or time.monotonic()-pending['sent_at']>600):
             st.session_state.pop('_wbs_email_access_pending',None)
             pending=None
+        if mode is None:
+            st.caption('Select an access type to continue.')
+            return
+        trial=mode=='7-Day Limited Free Trial'
+        if trial:
+            render_trial_notice(st,context)
+        else:
+            st.warning("Your current account stays signed in in this browser for up to 24 hours. **Switch User / Logout ends this login immediately.** Returning to an account after switching requires email verification again.")
         with st.form('wbs_access_signin',clear_on_submit=False):
             email=st.text_input('Email for 7-Day Limited Free Trial' if trial else 'Email Used for Writer Edition Purchase',
                 key='trial_email_input' if trial else 'licensed_email_input',placeholder='you@example.com' if trial else None)
