@@ -92,9 +92,16 @@ def writing_format(context,fmt):
     saved=bool(context['get_active_project_id']())
     if 'wbs_format_template_selector' not in state:state['wbs_format_template_selector']=fmt
     selected=st.selectbox('Writing Format',options,index=options.index(fmt),format_func=get_format_display_name,
-        key=context['get_active_format_widget_key']('writing_format_display') if saved else 'wbs_format_template_selector',disabled=saved)
-    if saved:return  # Existing save-layer format lock remains authoritative.
+        key=context['get_active_format_widget_key']('writing_format_display') if saved else 'wbs_format_template_selector')
     if selected!=fmt:
+        if saved:
+            from core.format_adaptation import begin_adaptation
+            try:
+                begin_adaptation(context,selected)
+            except ValueError as exc:
+                st.warning(str(exc));return
+            st.rerun()
+            return
         # Preserve optional draft metadata while choosing a format before save.
         current=data(state,fmt);all_values=dict(state.get('format_template_values') or {})
         destination=dict(all_values.get(selected) or {})

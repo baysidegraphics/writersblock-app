@@ -777,7 +777,7 @@ def render_save_as_named_version_control(location_key):
 
 
 def save_current_project_session_to_supabase(version_name=None, save_as_new_version=False):
-    """First save creates V-1; routine stage saves remain on the active V-n.
+    """First save creates V-1; changed story saves create the next V-n.
 
     Never edit an existing snapshot and never silently rename the parent project.
     Stage checkpoint callers use this same protection in ALL formats.
@@ -866,60 +866,8 @@ def save_current_project_session_to_supabase(version_name=None, save_as_new_vers
             st.error("Saved-version baseline is unavailable. Reload this project before saving; nothing was written.")
             return None
 
-    # SHARED BACKEND RULE: only explicit Save as New Version increments V-n.
-    if master_saved and not save_as_new_version:
-        row_id = str(st.session_state.get("_wbs_active_saved_session_row_id") or "").strip()
-        if not row_id:
-            st.error("Exact active revision cannot be verified. Reload the saved project; nothing was changed.")
-            return None
-        try:
-            from core.save_conflicts import expected_checkpoint, verify_checkpoint
-            expected_content = expected_checkpoint(st.session_state, project_id, row_id)
-            rows = (supabase.table("writersblock_project_drafts")
-                    .select("id, project_id, user_id, version_number, draft_content")
-                    .eq("id", row_id).eq("project_id", project_id)
-                    .eq("user_id", user_id).eq("draft_type", "project_session")
-                    .limit(1).execute()).data or []
-            if len(rows) != 1:
-                raise ValueError("The selected revision was not found")
-            verify_checkpoint(expected_content, rows[0]['draft_content'])
-            previous = json.loads(rows[0].get("draft_content") or "{}")
-            if not isinstance(previous, dict):
-                raise ValueError("Saved revision is invalid")
-            previous_format = str(previous.get("active_format_id") or "")
-            if previous_format != snapshot.get("active_format_id"):
-                raise ValueError("Saved format does not match the active writing format")
-            previous_id = str(previous.get("current_project_id") or project_id)
-            if previous_id != str(project_id):
-                raise ValueError("Saved project identity mismatch")
-            # Keep the revision's existing identity, and retain separately
-            # persisted review metadata if it isn't in the live snapshot.
-            snapshot["project_version_name"] = previous.get("project_version_name") or "Original"
-            snapshot["concept_change_areas"] = previous.get("concept_change_areas") or []
-            _structure_now = ((snapshot.get("format_template_values") or {}).get(snapshot["active_format_id"]) or {}).get("manuscript_structure")
-            _structure_before = ((previous.get("format_template_values") or {}).get(snapshot["active_format_id"]) or {}).get("manuscript_structure")
-            _structure_invalidates_report = (snapshot["active_format_id"] != "short_story" and bool(_structure_now)
-                and (_structure_now != _structure_before or snapshot.get("current_draft_output") != previous.get("current_draft_output")))
-            for review_key in ("project_integrity_report", "project_integrity_source_signature",
-                               "project_integrity_status"):
-                if not _structure_invalidates_report and not snapshot.get(review_key) and previous.get(review_key):
-                    snapshot[review_key] = previous[review_key]
-            updated = supabase.save_project_checkpoint(
-                project_id, row_id, rows[0]['draft_content'], json.dumps(snapshot))
-            if not getattr(updated, "data", None):
-                raise RuntimeError("Save not confirmed by database")
-        except Exception as exc:
-            st.error(f"Current revision was not saved: {exc}")
-            return None
-        st.session_state.last_saved_project_at = snapshot.get("saved_at")
-        from core.save_conflicts import remember_checkpoint
-        remember_checkpoint(st.session_state, project_id, updated.data[0])
-        st.session_state["_wbs_last_saved_work_signature"] = wbs_save_state_signature(snapshot)
-        st.session_state["_wbs_last_saved_project_id"] = str(project_id)
-        st.session_state["_wbs_active_saved_session_row_id"] = row_id
-        st.session_state["_wbs_loaded_saved_session_id"] = row_id
-        set_loaded_concept_version_baseline(snapshot)
-        return SimpleNamespace(unchanged=False, updated_current=True, data=updated.data)
+    # Changed saved stories become new revisions only on explicit Save.
+    # Unchanged saves above remain no-ops; never overwrite the old revision.
 
     changed_areas = get_changed_concept_version_areas()
     requested_version_name = clean_project_version_name(
