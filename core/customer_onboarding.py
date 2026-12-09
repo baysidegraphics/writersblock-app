@@ -43,12 +43,16 @@ STYLE='''<style>
 body:has(.wbs-onboarding-marker) [data-testid="stSidebar"],
 body:has(.wbs-onboarding-marker) [data-testid="stSidebarCollapsedControl"]{display:none!important;}
 body:has(.wbs-onboarding-marker) [data-testid="stMain"]{margin-left:0!important;}
+body:has(.wbs-onboarding-marker) [data-testid="stAppViewContainer"]{background:#081d34!important;}
 .st-key-wbs_customer_setup{background:#f0e9df!important;color:#10263f!important;border:1px solid #cbbfae!important;border-radius:20px!important;padding:30px!important;max-width:760px;margin:20px auto!important;box-shadow:0 14px 38px #0003;}
 .st-key-wbs_customer_setup h2,.st-key-wbs_customer_setup h3,.st-key-wbs_customer_setup p,.st-key-wbs_customer_setup label p{color:#10263f!important;}
 .st-key-wbs_customer_setup [data-testid="stCaptionContainer"] p{color:#425568!important;}
 .st-key-wbs_customer_setup [data-testid="stTextInput"] input{background:#fff!important;color:#10263f!important;-webkit-text-fill-color:#10263f!important;border-radius:8px!important;}
 .st-key-wbs_customer_setup button,.st-key-wbs_customer_setup [data-testid="stLinkButton"] a{border-radius:10px!important;min-height:44px;}
 .st-key-wbs_customer_setup [data-testid="stForm"]{border:0!important;padding:0!important;}
+.st-key-wbs_customer_setup button,.st-key-wbs_customer_setup [data-testid="stLinkButton"] a{background:#123454!important;color:#fff!important;border:1px solid #247ab8!important;}
+.st-key-wbs_customer_setup button p,.st-key-wbs_customer_setup [data-testid="stLinkButton"] a p{color:#fff!important;-webkit-text-fill-color:#fff!important;}
+.st-key-wbs_customer_setup button[kind="primaryFormSubmit"]{background:#117dd3!important;}
 .wbs-setup-steps{display:flex;gap:12px;margin:6px 0 26px;}
 .wbs-setup-step{flex:1;padding:12px 14px;border:1px solid #b3c3d3;border-radius:10px;background:#e1e9f0;font-size:14px;font-weight:600;color:#243f5a;}
 .wbs-setup-step.current{background:#123454;color:#fff;border-color:#168cff;}
