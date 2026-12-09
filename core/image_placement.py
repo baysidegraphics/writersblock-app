@@ -1,3 +1,4 @@
+from core.trial_access import work_restricted
 """Image-ready positions. No image generation, asset fetching or prose changes."""
 from copy import deepcopy
 from importlib import import_module
@@ -92,6 +93,6 @@ def controls(context,anchors):
         if pos!=old:
             raw=settings(state);raw['positions'][anchor]=pos;state[KEY]=raw
         if st.button('Save Image Layout to Current Revision',key=widget_key(state,'save_image_layout')):
-            if not state.get('_wbs_active_saved_session_row_id') or state.get('demo_mode'):st.warning('Load a saved Writer Edition revision before saving layout.')
+            if not state.get('_wbs_active_saved_session_row_id') or work_restricted(state):st.warning('Load a saved Writer Edition revision before saving layout.')
             elif context['save_current_project_session_to_supabase']():st.success('Image layout saved without changing writing or V-number.');st.rerun()
             else:st.error('Image layout save failed. Working changes are retained.')

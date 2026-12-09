@@ -1,3 +1,4 @@
+from core.trial_access import work_restricted
 """childrens_picture_book: scene scripting. Existing engine and widget contracts retained."""
 
 def render(context):
@@ -292,7 +293,7 @@ def render(context):
         _original_full_draft = str(st.session_state.get('current_draft_output') or '').strip()
         if _original_full_draft != _preview_complete_text:
             st.warning('The working manuscript and scene list do not match. Saving is blocked to avoid losing accepted edits.')
-        elif st.button('💾 Save Working Manuscript to Current Revision', key='_wbs_stage3_save_existing_revision', use_container_width=True, disabled=bool(st.session_state.get('demo_mode'))):
+        elif st.button('💾 Save Working Manuscript to Current Revision', key='_wbs_stage3_save_existing_revision', use_container_width=True, disabled=bool(work_restricted(st.session_state))):
             _row_id = str(st.session_state.get('_wbs_active_saved_session_row_id') or '').strip()
             _project_id = get_active_project_id()
             _user_id = get_current_user_id()
@@ -333,7 +334,7 @@ def render(context):
     st.markdown('---')
     st.caption('Save and continue. Unchanged storylines retain their existing version number.')
     if st.button('💾 Save Plot Architecture & Continue', key='_wbs_stage3_save_plot_architecture', type='primary', use_container_width=True):
-        if st.session_state.get('demo_mode'):
+        if work_restricted(st.session_state):
             full_version_only_notice('Save Plot Architecture')
         else:
             _current_outline = str(st.session_state.get('plot_outline') or '').strip()

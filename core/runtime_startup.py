@@ -23,10 +23,45 @@ def customer_backend(state,secrets,environ=None,client_factory=None):
     for key in list(state):
         if str(key).startswith('_wbs_quill_test_') or key in ('_wbs_quill_force_test_ai','_staging_context','_staging_db','_staging_original'):
             state.pop(key,None)
-    value=configured_key(secrets,environ)
-    fingerprint=hashlib.sha256(value.encode()).hexdigest()
+    from core.trial_access import trial_account, require_trial, TrialAccessBlocked
+    auth=state.get('_wbs_auth_controller')
+    from core.authentication import AuthenticationError
+    try:row=auth.refresh_account() if auth and getattr(auth,'subject',None) else None
+    except AuthenticationError:
+        # An unverifiable identity gets no provider credential, never a fallback.
+        state.pop('backend',None);row={'id':'unverified','demo_expires_at':'invalid','demo_active':False}
+    trial=trial_account(row)
+    if trial:
+        # Explicit session credential only: never read server env/secrets/files.
+        value=str(state.get('_wbs_trial_gemini_key') or '') if state.get('_wbs_trial_key_owner')==str(row['id']) else ''
+        try:require_trial(row)
+        except TrialAccessBlocked:value=''
+    else:
+        value=configured_key(secrets,environ)
+    fingerprint=hashlib.sha256((str((row or {}).get('id',''))+':'+str(trial)+':'+value).encode()).hexdigest()
     if not isinstance(state.get('backend'),GeminiWriterBackend) or state.get('_wbs_gemini_configuration')!=fingerprint:
         state['backend']=GeminiWriterBackend(api_key=value,client_factory=client_factory)
         state['_wbs_gemini_configuration']=fingerprint
+    if trial and state['backend'].client is not None and not isinstance(state['backend'].client, TrialProviderClient):
+        state['backend'].client=TrialProviderClient(state['backend'].client,auth)
     state['backend'].require_live_generation=True
     return state['backend']
+
+
+class TrialProviderClient:
+    """Recheck real account expiry immediately before every provider request."""
+    def __init__(self,client,auth):self._client=client;self._auth=auth
+    @property
+    def models(self):return TrialProviderModels(self._client.models,self._auth)
+    def __getattr__(self,name):
+        # No alternate provider endpoints can bypass the trial request guard.
+        raise AttributeError('Trial writing uses the guarded models endpoint only.')
+
+
+class TrialProviderModels:
+    def __init__(self,models,auth):self._models=models;self._auth=auth
+    def generate_content(self,*args,**kwargs):
+        from core.trial_access import require_trial,paid_account
+        row=self._auth.refresh_account()
+        if not paid_account(row):require_trial(row)
+        return self._models.generate_content(*args,**kwargs)

@@ -1,3 +1,4 @@
+from core.trial_access import work_restricted
 """short_story: scene scripting. Existing engine and widget contracts retained."""
 
 def _render_content(context):
@@ -244,7 +245,7 @@ def _render_content(context):
             with st.expander('Edit Scene Text Manually', expanded=False):
                 _ss_manual_edit = st.text_area(f'Compare final revisions in Scene {_ss_selected}: {_ss_title}', height=220, key=_ss_widget_key)
                 st.caption(f'Working words: {count_words(_ss_manual_edit):,}')
-                if st.button(f'Save Scene {_ss_selected} to Current Revision', key=f'wbs_ss_save_{_ss_selected}', use_container_width=True, disabled=bool(st.session_state.get('demo_mode'))):
+                if st.button(f'Save Scene {_ss_selected} to Current Revision', key=f'wbs_ss_save_{_ss_selected}', use_container_width=True, disabled=bool(work_restricted(st.session_state))):
                     try:
                         wbs_ss_save_scene_to_current_revision(_ss_selected, _ss_manual_edit)
                     except Exception as exc:
@@ -261,7 +262,7 @@ def _render_content(context):
                             wbs_request_stage_change('Isolation Guardrail', export_view=False)
                         st.rerun()
     _ss_next_missing = next((n for n in range(2, 5) if n not in _ss_blocks), None)
-    if set(_ss_blocks) == {1, 2, 3, 4} and st.button('Approve And Save Completed Scenes',key='wbs_ss_save_stage',type='primary',use_container_width=True,disabled=bool(st.session_state.get('demo_mode'))):
+    if set(_ss_blocks) == {1, 2, 3, 4} and st.button('Approve And Save Completed Scenes',key='wbs_ss_save_stage',type='primary',use_container_width=True,disabled=bool(work_restricted(st.session_state))):
         _stage_buffers=st.session_state.get('_wbs_ss_edit_buffers') or {}
         if _ss_changed or any(str(value)!=str(_ss_blocks.get(int(number),'')) for number,value in _stage_buffers.items() if str(number) in ('1','2','3','4')):
             st.warning('Save each edited scene before approving the completed manuscript.')
@@ -287,12 +288,12 @@ def _render_content(context):
     from core.save_continue import scene_bottom_columns
     _ss_continue_col, _ss_integrity_col = scene_bottom_columns(st)
     with _ss_continue_col:
-        with st.popover(f'Save Scene {_ss_selected} And Continue To:', type='primary', use_container_width=True, disabled=bool(st.session_state.get('demo_mode')), help='Save this scene to the current revision, then open the chosen scene or Editorial Review.'):
+        with st.popover(f'Save Scene {_ss_selected} And Continue To:', type='primary', use_container_width=True, disabled=bool(work_restricted(st.session_state)), help='Save this scene to the current revision, then open the chosen scene or Editorial Review.'):
             for _ss_kind, _ss_number in _ss_destinations:
-                if st.button(_ss_destination_label((_ss_kind, _ss_number)), key=f'wbs_ss_go_{_ss_selected}_{_ss_kind}_{_ss_number}', use_container_width=True, disabled=bool(st.session_state.get('demo_mode'))):
+                if st.button(_ss_destination_label((_ss_kind, _ss_number)), key=f'wbs_ss_go_{_ss_selected}_{_ss_kind}_{_ss_number}', use_container_width=True, disabled=bool(work_restricted(st.session_state))):
                     _ss_destination = (_ss_kind, _ss_number)
     with _ss_integrity_col:
-        _ss_integrity_clicked = st.button(f'Save Scene {_ss_selected} And Return To Integrity Report', key=f'wbs_ss_save_return_integrity_{_ss_selected}', type='primary', use_container_width=True, disabled=bool(st.session_state.get('demo_mode')))
+        _ss_integrity_clicked = st.button(f'Save Scene {_ss_selected} And Return To Integrity Report', key=f'wbs_ss_save_return_integrity_{_ss_selected}', type='primary', use_container_width=True, disabled=bool(work_restricted(st.session_state)))
     if _ss_destination is not None or _ss_integrity_clicked:
         _ss_final_text = wbs_ss_safe_scene_draft(st.session_state.get(_ss_widget_key), _ss_blocks.get(_ss_selected, _ss_seed_one if _ss_selected == 1 else ''))
         if not str(_ss_final_text or '').strip():
