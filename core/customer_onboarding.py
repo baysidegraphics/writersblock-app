@@ -1,5 +1,6 @@
 """Shared customer-owned AI setup, before any writing stage is rendered."""
 import re
+from html import escape
 
 KEY='_wbs_customer_gemini_key'
 OWNER='_wbs_customer_key_owner'
@@ -53,6 +54,8 @@ body:has(.wbs-onboarding-marker) [data-testid="stAppViewContainer"]{background:#
 .st-key-wbs_customer_setup button,.st-key-wbs_customer_setup [data-testid="stLinkButton"] a{background:#123454!important;color:#fff!important;border:1px solid #247ab8!important;}
 .st-key-wbs_customer_setup button p,.st-key-wbs_customer_setup [data-testid="stLinkButton"] a p{color:#fff!important;-webkit-text-fill-color:#fff!important;}
 .st-key-wbs_customer_setup button[kind="primaryFormSubmit"]{background:#117dd3!important;}
+.st-key-wbs_customer_setup .wbs-verified-email{font-size:16px!important;color:#10263f!important;line-height:1.5;padding:12px 14px;background:#e0eee5;border:1px solid #8ab89a;border-radius:10px;overflow-wrap:anywhere;}
+.st-key-wbs_customer_setup [data-testid="stCaptionContainer"],.st-key-wbs_customer_setup [data-testid="stCaptionContainer"] p{color:#425568!important;opacity:1!important;}
 .wbs-setup-steps{display:flex;gap:12px;margin:6px 0 26px;}
 .wbs-setup-step{flex:1;padding:12px 14px;border:1px solid #b3c3d3;border-radius:10px;background:#e1e9f0;font-size:14px;font-weight:600;color:#243f5a;}
 .wbs-setup-step.current{background:#123454;color:#fff;border-color:#168cff;}
@@ -72,17 +75,17 @@ def require_setup(st, auth, context):
         st.write('Complete these two steps to open your workspace.')
         first='complete' if active else 'current'
         second='current' if active else ''
-        st.markdown(f'<div class="wbs-setup-steps"><div class="wbs-setup-step {first}">1 · Verify your email</div><div class="wbs-setup-step {second}">2 · Connect Gemini</div></div>',unsafe_allow_html=True)
+        st.markdown(f'<div class="wbs-setup-steps"><div class="wbs-setup-step {first}">1 · Verify your email</div><div class="wbs-setup-step {second}">2 · Gemini setup{ " — current step" if active else ""}</div></div>',unsafe_allow_html=True)
         if not active:
             st.markdown('### Verify your email')
             st.write('Choose Trial or Paid access. Enter your email, then enter the verification number sent to your inbox.')
             from core.auth_ui import render_auth_access
             render_auth_access(st,auth,context)
         else:
-            st.caption('Email verified · '+str(auth.email))
-            st.markdown('### Connect your Gemini account')
+            st.markdown('<div class="wbs-verified-email"><strong>Email verified:</strong> '+escape(str(auth.email))+'</div>',unsafe_allow_html=True)
+            st.markdown('### Step 2: Add your Gemini API key')
             st.write('Both Trial and Paid users use their own Google Gemini API key for Quill and story generation.')
-            st.link_button('Open Gemini API Setup ↗','https://aistudio.google.com/app/apikey',use_container_width=True)
+            st.link_button('Open Google AI Studio — Get Your API Key ↗','https://aistudio.google.com/app/apikey',use_container_width=True)
             st.write('1. Sign in to Google AI Studio with your Google account.\n2. Create or copy your Gemini API key.\n3. Return here and paste it below.')
             st.caption('AI usage applies to your Google project and allowance. The key stays in this app session and is not saved with your story. A new session may require reconnecting it.')
             with st.form('wbs_customer_gemini_setup'):
