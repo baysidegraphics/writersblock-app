@@ -7103,7 +7103,9 @@ _startup_access_active = bool(
     or st.session_state.get("demo_mode")
 )
 
-render_site_header(st, show_opening=(not _startup_access_active and st.session_state.get("project_stage")=="Intake"))
+render_site_header(st, show_opening=False)
+from core.customer_onboarding import require_setup
+require_setup(st, _wbs_auth, globals())
 # Keep native sidebar controls visible without restoring Streamlit sharing chrome.
 from core.sidebar_controls import render as render_sidebar_controls
 render_sidebar_controls(st)
@@ -7198,8 +7200,6 @@ with st.sidebar.expander(
                     "Script Polish → Script Rewrite → Manuscript Review"
                 )
                 render_trial_notice(st, globals(), active=True)
-                from core.trial_workspace import key_control
-                key_control(st)
             else:
                 st.error(trial_msg)
 
@@ -7218,7 +7218,7 @@ with st.sidebar.expander(
             st.rerun()
 
     else:
-        render_auth_access(st, _wbs_auth, globals())
+        st.caption("Complete account setup in the center panel.")
 
 # WBS 2026-10-24: Quill and new-story state must not leak into another project.
 def wbs_clear_new_project_ui_state():
@@ -7351,7 +7351,6 @@ with st.sidebar.container(key="wbs_sidebar_action_group"):
         st.session_state.rewrite_target_length = "Keep Current Length"
         st.rerun()
 
-    render_sidebar_api_notice(st)
 
     # Preserve the existing center-title revision hint using the exact active row.
     from sidebar.project_status import active_revision
