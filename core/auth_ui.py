@@ -10,6 +10,7 @@ def sync_access_state(state, auth, license_valid, trial_valid):
         row=None
     licensed=bool(row and license_valid(row)[0])
     trial=bool(row and not licensed and trial_valid(row)[0])
+    state['_wbs_access_row']=row
     state['licensed_mode']=licensed
     state['demo_mode']=trial
     state['licensed_user_row']=row if licensed else None
@@ -52,8 +53,8 @@ ACCESS_STYLE='''<style>
 
 def render_trial_notice(st,context,*,active=False):
     """Trial-only explanation; no activation or account changes."""
-    text=('Full Registration unlocks manuscript print/download, Saved Projects and Saved Versions.' if active else
-          'Explore the complete writing workflow for 7 days. Manuscript print/download, Saved Projects and Saved Versions require Full Registration.')
+    text=('Your trial includes Stages 1–4, Quill and one saved project. Full Registration unlocks additional projects and revisions, importing manuscripts, Stages 5–6, print and export.' if active else
+          'Explore Stages 1–4 for 7 days with full Quill assistance and one saved project. Use your own Gemini API key. Upgrade for additional projects and revisions, importing manuscripts, Stages 5–6, print and export.')
     message='**7-Day Trial — Limited Access**\n\n'+text
     url=str(context.get('PURCHASE_URL') or '')
     if url.startswith(('https://buy.stripe.com/','https://checkout.stripe.com/')):

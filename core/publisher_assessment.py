@@ -29,6 +29,7 @@ def read_saved_revision(client, project_id, user_id, revision_id, format_id):
 
 def create_assessment(client, backend, *, project_id, user_id, revision_id,
                       format_id, format_name, expected_source):
+    if hasattr(client,'assert_feature'):client.assert_feature('Publisher & Market Readiness')
     row, snapshot, source = read_saved_revision(client, project_id, user_id, revision_id, format_id)
     if source != expected_source:
         raise ValueError('The saved manuscript changed. Reload before assessment.')

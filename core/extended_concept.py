@@ -1,3 +1,4 @@
+from core.trial_access import work_restricted
 """Universal Concept Development layout, used only by the two extension formats."""
 from core.starting_storyline_preview import source_option_label
 from core.concept_sections import render_word_count
@@ -113,7 +114,7 @@ def _quill_proposal(context,fmt,template):
     text=st.text_area('Quill-Assisted Starting Concept:',value=existing,height=260,key=concept_key)
     state['story_seed']=text;state['saved_quill_concept']=text
     st.caption('Suggestions remain proposals until you explicitly accept them. Saved chapters and approved plans are never regenerated here.')
-    if st.button('Create Starting Point From My Development Setup',key=key(context,fmt,'quill_suggest'),disabled=bool(state.get('demo_mode'))):
+    if st.button('Create Starting Point From My Development Setup',key=key(context,fmt,'quill_suggest'),disabled=bool(work_restricted(state))):
         backend=state.get('backend');client=getattr(backend,'client',None);model=getattr(backend,'model_name',None)
         if client is None or not model:st.warning("Quill's writing service is unavailable.")
         else:
@@ -188,7 +189,7 @@ def _checkpoint_controls(context,fmt):
     from core.save_continue import concept_bottom_columns
     save_col,continue_col=concept_bottom_columns(st)
     with save_col:
-        clicked=st.button('Save And/Or Continue To Next Stage',key='wbs_stage1_save_or_continue',use_container_width=True,disabled=bool(state.get('demo_mode')))
+        clicked=st.button('Save And/Or Continue To Next Stage',key='wbs_stage1_save_or_continue',use_container_width=True,disabled=bool(work_restricted(state)))
     if clicked:
         if not _can_save_source(state):st.warning('Choose an available starting source within the Concept Development limits.');return
         if save_checkpoint(context,fmt,2):

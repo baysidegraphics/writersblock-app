@@ -787,6 +787,10 @@ def save_current_project_session_to_supabase(version_name=None, save_as_new_vers
         st.error("No user found.")
         return None
 
+    if st.session_state.get('demo_mode') and save_as_new_version:
+        from core.trial_access import warning
+        warning(st,'Additional revisions');return None
+
     # Capture and verify the entire Stage 1 development configuration before
     # any Supabase INSERT, including before creation of a master project row.
     try:
@@ -836,6 +840,17 @@ def save_current_project_session_to_supabase(version_name=None, save_as_new_vers
     if not actual_title or actual_title != get_project_title():
         st.error("Project title differs from its saved master. Use Rename Project; no version was saved.")
         return None
+
+    if st.session_state.get('demo_mode'):
+        from core.trial_workspace import save as save_trial
+        try:return save_trial(globals(),snapshot,project_id)
+        except Exception as exc:
+            from core.trial_access import warning,TrialAccessBlocked
+            if isinstance(exc,TrialAccessBlocked) or 'Trial Access Blocked' in str(exc):
+                warning(st,'The selected trial operation')
+            else:
+                st.error('Trial save was not confirmed. Your working text is retained. Reload the saved project before retrying; no additional revision was created.')
+            return None
 
     master_saved = wbs_has_saved_master()
     if master_saved is None:
@@ -1606,6 +1621,8 @@ def load_saved_project_session_to_state(saved_session_row):
 
 
 def save_manuscript_version_to_supabase(manuscript_content, version_label="Accepted Rewrite", source_stage="rewrite_engine"):
+    if st.session_state.get('demo_mode'):
+        full_version_only_notice('Additional manuscript revisions');return None
     user_id = get_current_user_id()
 
     if not user_id:
@@ -2005,6 +2022,7 @@ def get_latest_series_metadata_for_project(project_id):
 
 
 def extract_uploaded_manuscript_text(uploaded_file):
+    supabase.assert_feature('Import Existing Manuscript')
     if uploaded_file is None:
         return ""
 
@@ -3199,6 +3217,7 @@ def picture_book_cues_docx_bytes(title, text):
 
 def build_picture_book_layout_docx_bytes(title, spreads, page_size_name=None):
     """Create a production/planning DOCX, not a print-ready printer file."""
+    supabase.assert_feature('Print and export')
     page_size_name = str(
         page_size_name
         or st.session_state.get("picture_book_page_size")
@@ -3287,6 +3306,7 @@ def save_picture_book_layout_to_supabase(spreads, page_size_name=None):
 
 
 def build_standard_manuscript_docx_bytes(title, manuscript_text, version_label="Current Manuscript"):
+    supabase.assert_feature('Print and export')
     doc = Document()
     doc.add_heading(str(title or "Untitled Project"), level=1)
     doc.add_paragraph(str(version_label or "Current Manuscript"))
@@ -3314,6 +3334,7 @@ def build_audiobook_production_docx_bytes(title, production_text):
     - square-bracket production tags regular
     - page numbers bottom center
     """
+    supabase.assert_feature('Print and export')
     doc = Document()
     section = doc.sections[0]
     section.page_width = Inches(8.5)
@@ -4297,6 +4318,7 @@ def _is_scene_break(text):
     return bool(re.fullmatch(r"(?:#|\*\s*\*\s*\*|#\s*#\s*#)", clean))
 
 def build_final_output_docx_bytes(title, output_text, target_format):
+    supabase.assert_feature('Print and export')
     target_format = str(target_format or "Novel / Prose")
 
     if target_format == "Audio Book":
@@ -6656,6 +6678,9 @@ def mark_demo_action_used(action_name):
 
 
 def full_version_only_notice(feature_name):
+    if st.session_state.get('demo_mode'):
+        from core.trial_access import warning
+        warning(st,feature_name);return 'Trial Access Blocked'
     message = (
         f"{feature_name} is available in the full Writer Edition and is not included in the "
         "7-Day Limited Free Trial. Purchase Writer Edition to unlock this feature."
@@ -7024,13 +7049,21 @@ def is_demo_access_valid(user_row: dict):
     except Exception:
         return False, "The trial expiration date is invalid. Start the trial again."
 
-    if datetime.now(timezone.utc) > expires_dt:
+    if expires_dt.tzinfo is None:
+        return False, "The trial expiration date is invalid."
+    if datetime.now(timezone.utc) >= expires_dt:
         return False, "Your 7-Day Limited Free Trial has expired."
 
     return True, ""
 
 # Revalidate evaluation access before the rest of the app processes this rerun.
 sync_access_state(st.session_state, _wbs_auth, is_license_access_valid, is_demo_access_valid)
+from core.trial_access import trial_account as _is_trial_account,warning as _trial_warning
+if _is_trial_account(st.session_state.get('_wbs_access_row') or {}) and not st.session_state.get('demo_mode'):
+    _trial_warning(st,'The seven-day trial has expired. Further development')
+    if st.button('Switch User / Logout',key='expired_trial_logout'):
+        _wbs_auth.sign_out();st.session_state.clear();st.rerun()
+    st.stop()
 enforce_evaluation_session()
 
 # ==========================================
@@ -7070,7 +7103,9 @@ _startup_access_active = bool(
     or st.session_state.get("demo_mode")
 )
 
-render_site_header(st, show_opening=(not _startup_access_active and st.session_state.get("project_stage")=="Intake"))
+render_site_header(st, show_opening=False)
+from core.customer_onboarding import require_setup
+require_setup(st, _wbs_auth, globals())
 # Keep native sidebar controls visible without restoring Streamlit sharing chrome.
 from core.sidebar_controls import render as render_sidebar_controls
 render_sidebar_controls(st)
@@ -7183,7 +7218,7 @@ with st.sidebar.expander(
             st.rerun()
 
     else:
-        render_auth_access(st, _wbs_auth, globals())
+        st.caption("Complete account setup in the center panel.")
 
 # WBS 2026-10-24: Quill and new-story state must not leak into another project.
 def wbs_clear_new_project_ui_state():
@@ -7214,6 +7249,11 @@ def wbs_clear_new_project_ui_state():
 
 with st.sidebar.container(key="wbs_sidebar_action_group"):
     if st.button("⚠️ Start New Project", key="global_reset", use_container_width=True, type="secondary"):
+        if st.session_state.get('demo_mode'):
+            from core.trial_workspace import projects
+            if projects(globals()):
+                from core.trial_access import warning
+                warning(st,'Additional projects');st.stop()
         wbs_clear_new_project_ui_state()
         st.session_state.pop("_wbs_unlocked_saved_stage", None)
         st.session_state.project_stage = "Intake"
@@ -7311,7 +7351,6 @@ with st.sidebar.container(key="wbs_sidebar_action_group"):
         st.session_state.rewrite_target_length = "Keep Current Length"
         st.rerun()
 
-    render_sidebar_api_notice(st)
 
     # Preserve the existing center-title revision hint using the exact active row.
     from sidebar.project_status import active_revision
@@ -7322,13 +7361,8 @@ with st.sidebar.container(key="wbs_sidebar_action_group"):
         if st.session_state.get("active_format_id")=="poetry":
             render_save_as_named_version_control("poetry_sidebar_versions")
         if st.session_state.get("demo_mode"):
-            st.caption("These features remain visible during the 7-Day Limited Free Trial but unlock with the full Writer Edition.")
-
-            if st.button("💾 Saved Projects 🔒", key="trial_saved_projects_notice", use_container_width=True):
-                full_version_only_notice("Saved Projects")
-
-            if st.button("🗂️ Saved Versions 🔒", key="trial_saved_versions_notice", use_container_width=True):
-                full_version_only_notice("Saved Versions")
+            from core.trial_workspace import open_project
+            open_project(globals())
         else:
             saved_items = _saved_status_items
 
@@ -7675,6 +7709,9 @@ def wbs_request_stage_change(destination, export_view=None):
 
     Project saving is a master-first action; later edits create new versions.
     """
+    if st.session_state.get('demo_mode') and (destination=='Publisher Assessment' or bool(export_view)):
+        from core.trial_access import warning
+        warning(st,'Stages 5–6');return
     if st.session_state.get('show_saved_version_manager'):
         st.session_state.show_saved_version_manager=False
     from core.stage_navigation import saved_project_review
@@ -8175,11 +8212,11 @@ with st.sidebar.container(key="wbs_reference_stage_navigation"):
             st.session_state.export_view = False
             st.rerun()
     else:
-        st.button("5. Publisher & Market Readiness",
-                          key="nav_publisher_assessment_locked", disabled=True,
-                          use_container_width=True)
+        if st.button("5. Publisher & Market Readiness",
+                          key="nav_publisher_assessment_locked", disabled=not bool(st.session_state.get("demo_mode")),
+                          use_container_width=True):full_version_only_notice('Stage 5 — Publisher & Market Readiness')
 
-    stage_8_label = "Final Manuscript Save/Print/Export" if st.session_state.get("active_format_id")=="poetry" else ("Manuscript Review" if st.session_state.get("demo_mode") else "Final Manuscript")
+    stage_8_label = "Final Manuscript Save/Print/Export" if st.session_state.get("active_format_id")=="poetry" else "Final Manuscript"
     # A Publisher assessment is optional. The exact saved editorial approval is
     # sufficient; merely visiting the optional screen is not an approval gate.
     _wbs_stage6_ready = _wbs_stage5_ready
@@ -8196,7 +8233,7 @@ with st.sidebar.container(key="wbs_reference_stage_navigation"):
         if st.button(f"6. {stage_8_label}", key="nav_export", use_container_width=True):
             wbs_request_stage_change("Isolation Guardrail", export_view=True)
     else:
-        st.button(f"6. {stage_8_label}", key="nav_export_locked", disabled=True, use_container_width=True)
+        if st.button(f"6. {stage_8_label}", key="nav_export_locked", disabled=not bool(st.session_state.get('demo_mode')), use_container_width=True):full_version_only_notice('Stage 6 — Final Manuscript')
 
 
 _wbs_reference_status_group=st.sidebar.container(key="wbs_reference_status_group")
