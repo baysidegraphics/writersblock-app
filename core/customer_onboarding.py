@@ -1,5 +1,5 @@
 """Shared customer-owned AI setup, before any writing stage is rendered."""
-import re
+from core.trial_workspace import valid_gemini_api_key
 from html import escape
 
 KEY='_wbs_customer_gemini_key'
@@ -15,7 +15,7 @@ def ready(state, owner):
 def validate_key(key, client_factory=None):
     """Check access with model metadata only; never generate customer content."""
     key=str(key or '').strip()
-    if not re.fullmatch(r'AIza[0-9A-Za-z_\-]{20,}',key):
+    if not valid_gemini_api_key(key):
         raise ValueError('Paste the complete Gemini API key from Google AI Studio.')
     from google import genai
     from google.genai import types

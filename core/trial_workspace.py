@@ -53,14 +53,23 @@ def save(context,snapshot,project_id):
     return result
 
 
+def valid_gemini_api_key(value):
+    """Check key syntax without assuming Google's legacy AIza prefix.
+
+    Current authorization keys and legacy keys are opaque URL-safe tokens.
+    This is input validation only; Google remains the authentication authority.
+    """
+    import re
+    return isinstance(value, str) and re.fullmatch(r'[A-Za-z0-9_-]{24,512}', value.strip()) is not None
+
+
 def key_control(st):
     row=st.session_state.get('demo_user_row') or {}
     with st.form('trial_gemini_key_form'):
         key=st.text_input('Your Gemini API key',type='password',key='trial_gemini_key_input',
             help='Trial AI requests use your key only. It is held in this app session and is not saved with your story.')
         if st.form_submit_button('Use My Gemini Key'):
-            import re
-            if not re.fullmatch(r'AIza[0-9A-Za-z_\-]{20,}',key.strip()):
+            if not valid_gemini_api_key(key):
                 st.error('Enter a valid Gemini API key.');return
             st.session_state['_wbs_trial_gemini_key']=key.strip()
             st.session_state['_wbs_trial_key_owner']=str(row['id'])
