@@ -56,11 +56,11 @@ def save(context,snapshot,project_id):
 def valid_gemini_api_key(value):
     """Check key syntax without assuming Google's legacy AIza prefix.
 
-    Current authorization keys and legacy keys are opaque URL-safe tokens.
+    Current authorization keys and legacy keys are opaque tokens; authorization keys can contain dots.
     This is input validation only; Google remains the authentication authority.
     """
     import re
-    return isinstance(value, str) and re.fullmatch(r'[A-Za-z0-9_-]{24,512}', value.strip()) is not None
+    return isinstance(value, str) and re.fullmatch(r'[A-Za-z0-9_.-]{24,512}', value.strip()) is not None
 
 
 def key_control(st):

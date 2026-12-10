@@ -6,11 +6,8 @@ from streamlit.testing.v1 import AppTest
 class TrialKeyValidation(unittest.TestCase):
     def test_current_and_legacy_formats(self):
         for key in ('AIza'+'a'*35, 'AQ.'+'a'*50, 'AQ'+'a'*51):
-            if '.' in key:
-                self.assertFalse(valid_gemini_api_key(key))
-            else:
-                self.assertTrue(valid_gemini_api_key(key))
-                self.assertTrue(valid_gemini_api_key('  '+key+'\n'))
+            self.assertTrue(valid_gemini_api_key(key))
+            self.assertTrue(valid_gemini_api_key('  '+key+'\n'))
     def test_malformed_input_rejected(self):
         for key in ('',None,'short','a'*513,'a'*25+' b','https://example.com/key','a'*24+'\nX','a'*24+'"'):
             self.assertFalse(valid_gemini_api_key(key))
@@ -20,7 +17,7 @@ from core.trial_workspace import key_control
 st.session_state['demo_user_row']={'id':'trial-owner'}
 key_control(st)
 """
-        for key in ('AIza'+'a'*35,'AQ'+'a'*51):
+        for key in ('AIza'+'a'*35,'AQ.'+'a'*50,'AQ'+'a'*51):
             app=AppTest.from_string(source).run()
             app.text_input[0].input(key)
             app.button[0].click().run()
@@ -44,7 +41,7 @@ class CustomerOnboardingValidation(unittest.TestCase):
     def test_google_confirms_current_and_legacy_keys(self):
         from core.customer_onboarding import validate_key
         from types import SimpleNamespace
-        for key in ('AIza'+'a'*35,'AQ'+'a'*51):
+        for key in ('AIza'+'a'*35,'AQ.'+'a'*50,'AQ'+'a'*51):
             seen={}
             def factory(**kwargs):
                 seen.update(kwargs)
