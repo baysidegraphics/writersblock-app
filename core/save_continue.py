@@ -252,6 +252,12 @@ def continuation_ready(context,stage):
 
 def requirements(context,stage):
     state=context['st'].session_state;fmt=state['active_format_id']
+    if state.get('demo_mode') and fmt=='poetry':
+        from formats.poetry.state import values,validate
+        if stage=='plot_architecture':
+            raw=values(state)
+            return bool(str(raw.get('architecture') or '').strip())
+        if stage=='scene_scripting':return not validate(state,complete=True)
     if stage=='concept_development':
         from core.extended_concept import _can_save_source
         from core.starting_storyline_preview import starting_storyline_text
@@ -308,7 +314,10 @@ def save(context,stage,mode):
         if callback is None:
             st.warning('Load the verified publisher assessment page before saving.');return False
         return callback()
-    if mode not in MODES or state.get('demo_mode'):return False
+    if mode not in MODES:return False
+    if state.get('demo_mode') and (mode==MODES[1] or stage in {'publisher_assessment','final_manuscript'}):
+        from core.trial_access import warning
+        warning(st,'Additional revisions and Stages 5–6');return False
     if stage=='editorial_review' and state.get('active_format_id')=='novel_prose_novella':
         try:
             from formats.novel_prose_novella.review_controls import save_approval
@@ -362,6 +371,9 @@ def continue_stage(context,stage):
     if stage in {'editorial_review','publisher_assessment'} and saved_project_review(context['st'].session_state):
         context['wbs_request_stage_change']('Publisher Assessment' if stage=='editorial_review' else 'Isolation Guardrail',export_view=stage=='publisher_assessment')
         return True
+    if context['st'].session_state.get('demo_mode') and stage in {'editorial_review','publisher_assessment','final_manuscript'}:
+        from core.trial_access import warning
+        warning(context['st'],'Stages 5–6');return False
     if stage=='final_manuscript' or not continuation_ready(context,stage):return False
     if stage in {'concept_development','plot_architecture','scene_scripting'}:
         state=context['st'].session_state
@@ -410,17 +422,20 @@ def render(context,stage,*,footer_outside_content=False):
             columns=raw.columns([1.5,.65,1.7]) if stage!='final_manuscript' else raw.columns([1.5,.65])
             ident=scope(state,stage)
             mode=MODES[0]  # Default save action; retain the existing SAVE/Continue columns.
-            with columns[1]:clicked=raw.button('SAVE',key=ident+'_save',type='primary',use_container_width=True,disabled=bool(state.get('demo_mode')))
+            with columns[1]:clicked=raw.button('SAVE',key=ident+'_save',type='primary',use_container_width=True,disabled=False)
             if clicked and save(context,stage,mode):raw.rerun()
             if stage!='final_manuscript' and not (stage=='editorial_review' and state.get('active_format_id')=='short_story'):
                 ready=continuation_ready(context,stage) or (stage in {'editorial_review','publisher_assessment'} and saved_project_review(state))
-                with columns[2]:go=raw.button('Continue To Final Manuscript' if stage=='publisher_assessment' and state.get('active_format_id')=='short_story' else 'Continue to Next Stage →',key=ident+'_continue',use_container_width=True,disabled=not ready)
+                with columns[2]:go=raw.button('Continue To Final Manuscript' if stage=='publisher_assessment' and state.get('active_format_id')=='short_story' else 'Continue to Next Stage →',key=ident+'_continue',use_container_width=True,disabled=not ready and not (state.get('demo_mode') and stage=='editorial_review'))
                 if go:continue_stage(context,stage)
             elif stage=='editorial_review' and state.get('active_format_id')=='short_story':
                 from core.stage_navigation import short_story_review_ready
                 with columns[2]:
-                    go=raw.button('Continue to Publisher & Market Readiness',key=ident+'_ss_publisher_continue',use_container_width=True,disabled=not (short_story_review_ready(context) or saved_project_review(state)))
-                if go and (short_story_review_ready(context) or saved_project_review(state)):
+                    go=raw.button('Continue to Publisher & Market Readiness',key=ident+'_ss_publisher_continue',use_container_width=True,disabled=not (state.get('demo_mode') or short_story_review_ready(context) or saved_project_review(state)))
+                if go and state.get('demo_mode'):
+                    from core.trial_access import warning
+                    warning(raw,'Stage 5 — Publisher & Market Readiness')
+                elif go and (short_story_review_ready(context) or saved_project_review(state)):
                     context['wbs_request_stage_change']('Publisher Assessment',export_view=False)
             elif stage=='final_manuscript' and state.get('active_format_id')!='novel_prose_novella' and raw.button('Save Final Manuscript',key=ident+'_final_checkpoint',disabled=not(clean(context,stage) and requirements(context,stage))):
                 try:

@@ -1,3 +1,4 @@
+from core.trial_access import work_restricted
 """Neutral services for new format workspaces; no sibling format implementations."""
 from copy import deepcopy
 from importlib import import_module
@@ -76,7 +77,7 @@ def coach(context):
 def save_checkpoint(context,fmt,unlock=None):
     from core.registry import get_format
     st=context['st'];snapshot=dict(st.session_state)
-    if st.session_state.get('demo_mode'):
+    if work_restricted(st.session_state):
         st.warning('Project saving is available in the full Writer Edition.');return False
     errors=get_format(fmt).validate_snapshot(snapshot)
     if errors:

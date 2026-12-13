@@ -332,7 +332,7 @@ class AuthController:
 
     def owned_client(self, observer=None, checkpoint_state=None):
         from core.persistence import OwnedClient
-        return OwnedClient(self._client,lambda:self.owner_id,observer,authorize=self.require_owner,checkpoint_state=checkpoint_state)
+        return OwnedClient(self._client,lambda:self.owner_id,observer,authorize=self.require_owner,checkpoint_state=checkpoint_state,account_provider=lambda:self.account)
 
 
 def session_controller(state,url,key,factory=None):

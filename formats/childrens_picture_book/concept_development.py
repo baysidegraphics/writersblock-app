@@ -1,3 +1,4 @@
+from core.trial_access import work_restricted
 """childrens_picture_book: concept development. Existing engine and widget contracts retained."""
 from core.starting_storyline_preview import source_option_label
 from core.concept_sections import render_word_count
@@ -147,7 +148,7 @@ def _render_page(context):
                 _edit_key = f"wbs_saved_source_edit_{'childrens_picture_book'}_{_src_id}"
                 st.markdown("**Editable Saved Manuscript — paste Quill's revised text here:**")
                 _revised_source = st.text_area('Editable Saved Manuscript:', value=saved_source, height=330, key=_edit_key, label_visibility='collapsed')
-                if st.button('💾 Save Edited Manuscript As New Version', key=f'wbs_save_edited_source_{_src_id}', type='primary', use_container_width=True, disabled=bool(st.session_state.get('demo_mode'))):
+                if st.button('💾 Save Edited Manuscript As New Version', key=f'wbs_save_edited_source_{_src_id}', type='primary', use_container_width=True, disabled=bool(work_restricted(st.session_state))):
                     if not _revised_source.strip():
                         st.error('The manuscript cannot be empty.')
                     elif _revised_source == saved_source:
@@ -398,7 +399,7 @@ def _render_page(context):
                 st.session_state.project_saved_notice = True
                 wbs_request_stage_change('Sandbox')
     with writer_quill_col:
-        if st.session_state.get('licensed_mode') or st.session_state.get('demo_mode'):
+        if st.session_state.get('licensed_mode') or work_restricted(st.session_state):
             st.markdown('<div class="wbs-writer-quill-sticky-anchor"></div>', unsafe_allow_html=True)
             render_quill_for_current_stage(st_module=st, show_prelude=True)
 

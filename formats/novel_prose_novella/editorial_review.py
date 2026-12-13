@@ -1,3 +1,4 @@
+from core.trial_access import work_restricted
 """novel_prose_novella: editorial review. Existing engine and widget contracts retained."""
 
 def render(context):
@@ -59,7 +60,7 @@ def render(context):
         from core.workflow_runtime import run_workflow
         run_workflow('final_manuscript', context)
     if st.session_state.get('export_view', False):
-        if st.session_state.get('demo_mode'):
+        if work_restricted(st.session_state):
             st.header('📤 Stage 6: Manuscript Review')
             st.markdown('##### Review the completed manuscript. Final manuscript saving and printout are available in the full Writer Edition.')
         else:
@@ -85,8 +86,8 @@ def render(context):
                 _novel_changed = {}
                 for _n in sorted(_wbs_review_blocks):
                     st.markdown(f'#### Chapter {_n}')
-                    _novel_changed[_n] = st.text_area(f'Chapter {_n} text', value=_wbs_review_blocks[_n], height=350, key=f'wbs_novel_review_{_n}_{_wbs_chapter_scope}', disabled=bool(st.session_state.get('demo_mode')))
-                _novel_submit = st.form_submit_button('Save Manuscript Corrections', type='primary', disabled=bool(st.session_state.get('demo_mode')), use_container_width=True)
+                    _novel_changed[_n] = st.text_area(f'Chapter {_n} text', value=_wbs_review_blocks[_n], height=350, key=f'wbs_novel_review_{_n}_{_wbs_chapter_scope}', disabled=bool(work_restricted(st.session_state)))
+                _novel_submit = st.form_submit_button('Save Manuscript Corrections', type='primary', disabled=bool(work_restricted(st.session_state)), use_container_width=True)
             if _novel_submit:
                 try:
                     changed = wbs_novel_save_chapters(_novel_changed, current_source)
@@ -200,7 +201,7 @@ def render(context):
                 st.info(notice_text)
             elif notice_type == 'error':
                 st.error(notice_text)
-    if st.session_state.get('export_view', False) and (not st.session_state.get('demo_mode')):
+    if st.session_state.get('export_view', False) and (not work_restricted(st.session_state)):
         st.markdown('## ✅ FINAL OUTPUT')
         if st.button('💾 SAVE FINAL OUTPUT MANUSCRIPT', key='save_final_output_manuscript_step8', type='primary', use_container_width=True):
             final_result = save_manuscript_checkpoint(status='FINAL', stage_label='Manuscript Output', source_stage='final_output')
@@ -214,7 +215,7 @@ def render(context):
     col_left, col_right = st.columns([2, 1])
     with col_left:
         automatic_output_label = get_automatic_output_label()
-        if st.session_state.get('demo_mode'):
+        if work_restricted(st.session_state):
             st.subheader(f'📋 {automatic_output_label} Review')
         elif st.session_state.get('export_view', False):
             st.subheader(f'📋 FINAL OUTPUT — {automatic_output_label}')
@@ -230,7 +231,7 @@ def render(context):
             st.session_state.current_draft_output = str(st.session_state.get(draft_editor_key) or '')
         st.text_area('Review Manuscript:', height=500, key=draft_editor_key, on_change=_wbs_sync_stage5_manuscript)
         if not st.session_state.get('export_view', False):
-            if st.session_state.get('demo_mode'):
+            if work_restricted(st.session_state):
                 if st.button('💾 Save This Version 🔒', key='wbs_stage5_revision_trial', use_container_width=True):
                     full_version_only_notice('Saved Versions')
             elif st.button('💾 Save This Version', key='wbs_stage5_revision_save', use_container_width=True):
@@ -274,7 +275,7 @@ def render(context):
             output_status_stem = 'final' if st.session_state.get('export_view', False) else 'draft'
             safe_filename = f'{project_stem}_{format_stem}_{output_status_stem}'
             if not st.session_state.get('export_view', False):
-                if st.session_state.get('demo_mode'):
+                if work_restricted(st.session_state):
                     if st.button('💾 SAVE CURRENT DRAFT 🔒', key='save_current_draft_step5_trial', use_container_width=True):
                         full_version_only_notice('Saved Versions')
                 elif st.button('💾 SAVE CURRENT DRAFT', key='save_current_draft_step5', type='primary', use_container_width=True):
@@ -287,7 +288,7 @@ def render(context):
                     else:
                         st.session_state.draft_save_notice_step5 = {'type': 'error', 'text': 'Current draft could not be saved to version history.'}
                     st.rerun()
-            if st.session_state.get('demo_mode'):
+            if work_restricted(st.session_state):
                 if st.button(f'Download {automatic_output_label} (.docx) 🔒', key='trial_manuscript_printout_notice', type='primary', use_container_width=True):
                     full_version_only_notice('Manuscript Printout')
             else:
@@ -300,7 +301,7 @@ def render(context):
                 include_picture_book_cues = st.checkbox('Include [ILLUSTRATION] and [PAGE TURN] planning markers', value=True, key='wbs_picture_book_export_cues')
                 prepared_picture_book_script = build_picture_book_cue_script(st.session_state.current_draft_output, include_picture_book_cues)
                 st.caption('Markers are planning suggestions, not a finished page design. Turn them off for a clean text-only manuscript. Neither choice changes saved versions.')
-                if not st.session_state.get('demo_mode'):
+                if not work_restricted(st.session_state):
                     st.download_button('Download Picture Book Manuscript (.docx)', data=picture_book_cues_docx_bytes(get_project_title_for_display(), prepared_picture_book_script), file_name=f"{safe_download_stem(get_project_title_for_display(), 'picture_book')}_manuscript.docx", mime='application/vnd.openxmlformats-officedocument.wordprocessingml.document', key='wbs_picture_book_cues_download', use_container_width=True)
                 st.caption('The project type selected in Concept Development automatically controls this output. Create the 32-page / 16-spread layout draft, edit story text, and add illustration direction. Layout creation is local and does not call Gemini.')
                 page_size_options = list(PICTURE_BOOK_PAGE_SIZES.keys())
@@ -325,7 +326,7 @@ def render(context):
                     st.session_state.picture_book_layout_spreads = normalized_layout
                     st.session_state.picture_book_layout_source_signature = current_picture_book_signature
                     st.session_state.picture_book_layout_preview_id += 1
-                    if not st.session_state.get('demo_mode'):
+                    if not work_restricted(st.session_state):
                         save_picture_book_layout_to_supabase(normalized_layout, selected_picture_book_page_size)
                         save_current_project_session_to_supabase()
                     st.rerun()
@@ -342,7 +343,7 @@ def render(context):
                             edited_spreads.append({'spread_number': spread_number, 'pages': spread['pages'], 'template': template, 'story_text': story_text.strip(), 'illustration_direction': illustration_direction.strip()})
                     st.session_state.picture_book_layout_spreads = edited_spreads
                     if st.button('Save Picture Book Layout Draft 💾', key='save_picture_book_layout_edits', use_container_width=True):
-                        if st.session_state.get('demo_mode'):
+                        if work_restricted(st.session_state):
                             full_version_only_notice('Saved Projects')
                         else:
                             result = save_picture_book_layout_to_supabase(edited_spreads, selected_picture_book_page_size)
@@ -353,7 +354,7 @@ def render(context):
                                 st.rerun()
                     picture_book_docx_bytes = build_picture_book_layout_docx_bytes(get_project_title_for_display(), edited_spreads, selected_picture_book_page_size)
                     picture_book_stem = safe_download_stem(get_project_title_for_display(), 'children_picture_book')
-                    if st.session_state.get('demo_mode'):
+                    if work_restricted(st.session_state):
                         if st.button('Download Picture Book Layout Draft (.docx) 🔒', key='trial_picture_book_layout_download_notice', type='primary', use_container_width=True):
                             full_version_only_notice('Manuscript Printout')
                     else:
@@ -404,7 +405,7 @@ def render(context):
                         st.success('Production script edits saved.')
                     project_stem = safe_download_stem(get_project_title_for_display(), 'audiobook')
                     production_docx_bytes = build_audiobook_production_docx_bytes(get_project_title_for_display(), st.session_state.audiobook_production_script)
-                    if st.session_state.get('demo_mode'):
+                    if work_restricted(st.session_state):
                         if st.button('Download Audiobook Theatre Production Script (.docx) 🔒', key='trial_audiobook_printout_notice', type='primary', use_container_width=True):
                             full_version_only_notice('Manuscript Printout')
                     else:
@@ -426,7 +427,7 @@ def render(context):
         st.text_area('Saved Project Memory:', value=st.session_state.rolling_lore_book, height=200, key='final_lore_view', disabled=True)
         st.write('---')
         st.subheader('🗂️ Saved Versions')
-        if st.session_state.get('demo_mode'):
+        if work_restricted(st.session_state):
             st.caption('Saved Versions are available in the full Writer Edition.')
             if st.button('Open Saved Versions 🔒', key='trial_output_saved_versions_notice', use_container_width=True):
                 full_version_only_notice('Saved Versions')
@@ -480,7 +481,7 @@ def render(context):
             st.session_state.show_saved_version_manager = False
             st.rerun()
     if st.session_state.get('export_view', False) and st.session_state.get('show_saved_version_manager', False):
-        if st.session_state.get('demo_mode'):
+        if work_restricted(st.session_state):
             st.markdown('---')
             st.subheader('🗂️ Saved Version Manager')
             st.caption('Saved Versions remain visible during the trial and unlock with the full Writer Edition.')

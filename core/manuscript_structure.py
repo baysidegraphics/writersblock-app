@@ -1,3 +1,4 @@
+from core.trial_access import work_restricted
 """Format-owned organization over existing saved text IDs. Never generate prose."""
 from copy import deepcopy
 from importlib import import_module
@@ -144,7 +145,7 @@ def approved_payload(snapshot):
 def commit(context,rows,edit=None,accept=False):
     """Use the existing owned/CAS checkpoint save; never insert a new version."""
     st=context['st'];state=st.session_state;fmt=state['active_format_id']
-    if state.get('demo_mode'):raise ValueError('Saving requires the full Writer Edition.')
+    if work_restricted(state):raise ValueError('Saving requires the full Writer Edition.')
     if not state.get('_wbs_active_saved_session_row_id'):raise ValueError('Load an identified saved revision first.')
     if accept and pending_edits(state):raise ValueError('Save every edited text unit before editorial approval; working edits are preserved.')
     original={k:deepcopy(state.get(k)) for k in ('scene_blocks','current_draft_output','format_template_values',

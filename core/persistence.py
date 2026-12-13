@@ -42,7 +42,8 @@ class OwnedClient:
     TABLES = {"writersblock_projects", "writersblock_project_drafts",
               "writersblock_manuscript_versions"}
 
-    def __init__(self, client, owner_provider, observer=None, authorize=None, checkpoint_state=None):
+    def __init__(self, client, owner_provider, observer=None, authorize=None, checkpoint_state=None, account_provider=None):
+        self._account_provider=account_provider
         self._client = client
         self._owner_provider = owner_provider
         self._observer = observer
@@ -56,14 +57,50 @@ class OwnedClient:
                 raise OwnershipError("Authenticated account binding changed")
         return require_owner_id(self._owner_provider())
 
+    def assert_feature(self, feature):
+        self._checked_owner()
+        if self._account_provider is not None:
+            from core.trial_access import trial_account,require_trial,TrialAccessBlocked
+            account=self._account_provider()
+            if trial_account(account):
+                require_trial(account)
+                if feature not in {'writing','save_trial','open_trial','integrity'}:
+                    raise TrialAccessBlocked('Trial Access Blocked — '+feature+' requires full registration.')
+        return True
+
     def table(self, name):
         if name not in self.TABLES | {"writersblock_users"}:
             raise OwnershipError("Unapproved database table")
         return OwnedQuery(self, name, self._checked_owner())
 
+    def save_trial_checkpoint(self, project_id, row_id, snapshot):
+        import json
+        from core.save_conflicts import expected_checkpoint,remember_checkpoint
+        owner=self._checked_owner()
+        expected=expected_checkpoint(self._checkpoint_state,project_id,row_id) if row_id else None
+        result=self._client.rpc('wbs_trial_save_checkpoint',{
+            'target_project':str(project_id),'target_revision':str(row_id) if row_id else None,
+            'expected_content':expected,'new_content':json.dumps(snapshot)}).execute()
+        if not getattr(result,'data',None):
+            raise OwnershipError('Trial checkpoint was not confirmed.')
+        if self._observer:self._observer('writersblock_project_drafts','insert' if not row_id else 'update',result.data,owner)
+        if self._checkpoint_state is not None:remember_checkpoint(self._checkpoint_state,project_id,result.data[0])
+        return result
+
     def save_project_checkpoint(self, project_id, row_id, expected_content, new_content):
         """POST the exact expected text; avoid large manuscript filters in URLs."""
         owner = self._checked_owner()
+        if self._account_provider is not None and self._checkpoint_state is not None:
+            from core.trial_access import trial_account,validate_snapshot
+            if trial_account(self._account_provider()):
+                import json
+                snapshot=json.loads(new_content)
+                # Scene saves, Integrity and approval callbacks also remember
+                # their actual permitted room without creating a revision.
+                stage=self._checkpoint_state.get('project_stage','Intake')
+                validate_snapshot(dict(snapshot,project_stage=stage,export_view=bool(self._checkpoint_state.get('export_view'))))
+                snapshot['trial_resume_stage']=stage
+                new_content=json.dumps(snapshot)
         result = self._client.rpc('wbs_save_project_checkpoint', {
             'target_project': str(project_id), 'target_revision': str(row_id),
             'expected_owner': owner, 'expected_content': expected_content,

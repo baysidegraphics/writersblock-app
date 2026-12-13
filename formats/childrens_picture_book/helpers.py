@@ -1,3 +1,4 @@
+from core.trial_access import work_restricted
 """Format-owned save, review and callback functions; no sibling imports."""
 
 def wbs_stage4_title_input_key(context):
@@ -197,7 +198,7 @@ def wbs_stage4_confirm_and_save_from_checkbox(context, component, widget_key):
         report = str(st.session_state.get('project_integrity_report') or '')
         if not manuscript.strip() or not report.strip() or st.session_state.get('project_integrity_source_signature') != get_text_signature(manuscript):
             raise ValueError('Run Integrity for the current saved manuscript first.')
-        if st.session_state.get('demo_mode'):
+        if work_restricted(st.session_state):
             raise ValueError('Saving approvals requires the full edition.')
         if component == 'manuscript':
             approved = wbs_stage4_accept_and_save()
@@ -497,7 +498,7 @@ def render_format_template_save_reminder(context):
     wbs_has_saved_master = context['wbs_has_saved_master']
     st.markdown('---')
     with st.container(border=True):
-        if st.session_state.get('demo_mode'):
+        if work_restricted(st.session_state):
             st.caption('Project saving is available in the full Writer Edition.')
             if st.button('💾 Save Project 🔒', key='template_save_project_trial', use_container_width=True):
                 full_version_only_notice('Saved Projects')

@@ -1,3 +1,4 @@
+from core.trial_access import work_restricted
 """youtube_shorts: drafting. Existing engine and widget contracts retained."""
 
 def render(context):
@@ -106,7 +107,7 @@ def render(context):
                 _old_text = str(st.session_state.get('current_draft_output') or '') if _beat_no is None else str(_existing_blocks.get(_beat_no, _existing_blocks.get(str(_beat_no), '')))
                 _sig = get_text_signature(_old_text)[:12]
                 _edited = st.text_area("Editable scene text — paste Quill's revision here", value=_old_text, height=320, key=f'wbs_scene_edit_{_beat_no}_{_sig}')
-                if st.button('💾 Save This Version', key='wbs_scene_save_revision', type='primary', disabled=bool(st.session_state.get('demo_mode'))):
+                if st.button('💾 Save This Version', key='wbs_scene_save_revision', type='primary', disabled=bool(work_restricted(st.session_state))):
                     if not _edited.strip():
                         st.error('Empty text cannot be saved.')
                     elif _edited == _old_text:

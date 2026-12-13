@@ -7,6 +7,8 @@ from wbs_format_guard import FORMAT_LEGACY
 
 def begin_adaptation(context, destination):
     state=context['st'].session_state
+    if state.get('demo_mode'):
+        raise ValueError('Trial Access Blocked — additional format revisions require full registration.')
     original=state.get('active_format_id')
     if destination not in {fmt for fmt,_ in selectable_formats(original)}:
         raise ValueError('Choose an available writing format.')

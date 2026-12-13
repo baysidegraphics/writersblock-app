@@ -1,3 +1,4 @@
+from core.trial_access import work_restricted
 """Project-owned original images embedded in existing persisted project snapshots.
 
 No bucket, schema, temporary files, network image URLs, or format layout rules.
@@ -65,7 +66,7 @@ def resolve(state,ident,original=True):
 
 def _scope(context):
     state=context['st'].session_state
-    if state.get('demo_mode') or state.get('_reference_story_preview'):
+    if work_restricted(state) or state.get('_reference_story_preview'):
         raise ValueError('Permanent image changes are unavailable in this preview.')
     project=state.get('current_project_id');revision=state.get('_wbs_active_saved_session_row_id');owner=context['get_current_user_id']()
     if not project or not revision or not owner:raise ValueError('Load a saved project before saving images.')

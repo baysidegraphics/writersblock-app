@@ -1,3 +1,4 @@
+from core.trial_access import work_restricted
 """stage_play: script rewrite. Existing engine and widget contracts retained."""
 
 def render(context):
@@ -115,7 +116,7 @@ def render(context):
             edited_source_text = st.text_area('Edit selected source text before script rewrite:', value=selected_source_text, height=500, key=f"editable_rewrite_source_{scene_choice.replace(' ', '_')}_{st.session_state.manuscript_version}")
             st.caption(f'Selected Source Words: {count_words(edited_source_text)}')
             st.caption('Save a manual change as a new draft version, or run an optional AI rewrite below.')
-            if st.session_state.get('demo_mode'):
+            if work_restricted(st.session_state):
                 st.button('💾 Save This Version 🔒', key='rewrite_manual_save_locked', disabled=True, use_container_width=True)
             elif st.button('💾 Save This Version', key='rewrite_manual_save', use_container_width=True):
                 if not str(edited_source_text or '').strip():
@@ -227,7 +228,7 @@ def render(context):
         st.markdown('---')
         st.markdown('## 📝 DRAFT OUTPUT')
         st.caption('The current manuscript remains a draft until it is saved at Step 8 as the FINAL OUTPUT MANUSCRIPT.')
-        if st.session_state.get('demo_mode'):
+        if work_restricted(st.session_state):
             if st.button('💾 SAVE CURRENT DRAFT 🔒', key='save_current_draft_rewrite_trial', use_container_width=True):
                 full_version_only_notice('Saved Versions')
         elif st.button('💾 SAVE CURRENT DRAFT', key='save_current_draft_rewrite', type='primary', use_container_width=True):
@@ -262,7 +263,7 @@ def render(context):
             final_buffer = BytesIO()
             final_doc.save(final_buffer)
             final_docx_bytes = final_buffer.getvalue()
-            if st.session_state.get('demo_mode'):
+            if work_restricted(st.session_state):
                 if st.button('Download Current Draft (.docx) 📥 🔒', key='trial_rewrite_manuscript_printout_notice', type='primary', use_container_width=True):
                     full_version_only_notice('Manuscript Printout')
             else:

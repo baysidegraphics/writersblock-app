@@ -1,3 +1,4 @@
+from core.trial_access import work_restricted
 """Children's print dimensions and image-ready slots, separate from author prose."""
 from copy import deepcopy
 import html
@@ -61,7 +62,7 @@ def set_size(state,name):
 
 def save(context):
     state=context['st'].session_state
-    if state.get('demo_mode') or not state.get('_wbs_active_saved_session_row_id'):raise ValueError('Load a saved Writer Edition project before saving layout.')
+    if work_restricted(state) or not state.get('_wbs_active_saved_session_row_id'):raise ValueError('Load a saved Writer Edition project before saving layout.')
     spec(state)
     raw=settings(state)
     from core.children_arrangements import pages

@@ -80,6 +80,17 @@ def _call_owned_helper(format_id, function, context, *args, **kwargs):
 
 def execute_format_workflow(format_id, name, namespace):
     context = format_context(format_id, namespace)
+    from core.trial_access import trial_account,require_trial,TrialAccessBlocked,warning
+    account=context['st'].session_state.get('_wbs_access_row') or {}
+    if trial_account(account):
+        try:require_trial(account)
+        except TrialAccessBlocked as exc:
+            warning(context['st'],str(exc));return
+    if context['st'].session_state.get('demo_mode'):
+        from core.trial_access import TrialUI,warning
+        if name in {'publisher_assessment','final_manuscript'} or context['st'].session_state.get('export_view') or context['st'].session_state.get('show_saved_version_manager'):
+            warning(context['st'],'Stages 5–6 and Saved Version Manager');return
+        context['st']=TrialUI(context['st'])
     if context['st'].session_state.get('show_saved_version_manager'):
         from core.saved_version_manager import render as render_version_manager
         return render_version_manager(context)
@@ -151,6 +162,9 @@ def call_format_helper(name, namespace, *args, **kwargs):
     from core.project_state import active_format_id
     fmt = active_format_id(namespace["st"].session_state)
     context = format_context(fmt, namespace)
+    if context['st'].session_state.get('demo_mode'):
+        from core.trial_access import TrialUI
+        context['st']=TrialUI(context['st'])
     helpers = import_module(f"formats.{fmt}.helpers")
     function = getattr(helpers, name, None)
     if not inspect.isfunction(function) or function.__module__ != helpers.__name__:
