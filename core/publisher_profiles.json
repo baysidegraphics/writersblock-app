@@ -1,0 +1,2057 @@
+{
+  "short_story": {
+    "id": "wbs.publisher.short_story",
+    "version": "1.1.0",
+    "format_id": "short_story",
+    "name": "Short Story",
+    "criteria": [
+      {
+        "id": "originality_and_premise_effectiveness",
+        "label": "Originality and premise effectiveness",
+        "weight": 15,
+        "assessment_guidance": "Evaluate freshness and effective use of the chosen premise, including intentionally familiar premises handled distinctively.",
+        "source_ids": [
+          "ciep"
+        ],
+        "source_relationship": "WBS editorial operationalization informed by scoped professional guidance; exact weights are not prescribed by these sources."
+      },
+      {
+        "id": "plot_structure_and_narrative_progression",
+        "label": "Plot structure and narrative progression",
+        "weight": 20,
+        "assessment_guidance": "Evaluate narrative progression and coherence appropriate to the chosen literary or genre form; do not require a fixed beat sheet.",
+        "source_ids": [
+          "ciep"
+        ],
+        "source_relationship": "WBS editorial operationalization informed by scoped professional guidance; exact weights are not prescribed by these sources."
+      },
+      {
+        "id": "character_development",
+        "label": "Character development",
+        "weight": 15,
+        "assessment_guidance": "Evaluate economical characterization appropriate to this short work, including deliberately minimal casts.",
+        "source_ids": [
+          "ciep"
+        ],
+        "source_relationship": "WBS editorial operationalization informed by scoped professional guidance; exact weights are not prescribed by these sources."
+      },
+      {
+        "id": "prose_quality_and_narrative_voice",
+        "label": "Prose quality and narrative voice",
+        "weight": 15,
+        "assessment_guidance": "Evaluate intentional prose, viewpoint, voice, dialogue and internal consistency; distinguish purposeful style from errors.",
+        "source_ids": [
+          "ciep"
+        ],
+        "source_relationship": "WBS editorial operationalization informed by scoped professional guidance; exact weights are not prescribed by these sources."
+      },
+      {
+        "id": "conflict_and_emotional_engagement",
+        "label": "Conflict and emotional engagement",
+        "weight": 10,
+        "assessment_guidance": "Evaluate emotional or intellectual stakes appropriate to genre; physical conflict is not mandatory.",
+        "source_ids": [
+          "ciep"
+        ],
+        "source_relationship": "WBS editorial operationalization informed by scoped professional guidance; exact weights are not prescribed by these sources."
+      },
+      {
+        "id": "pacing_and_narrative_economy",
+        "label": "Pacing and narrative economy",
+        "weight": 10,
+        "assessment_guidance": "Evaluate purposeful pacing and economy against the intended short-fiction experience.",
+        "source_ids": [
+          "ciep"
+        ],
+        "source_relationship": "WBS editorial operationalization informed by scoped professional guidance; exact weights are not prescribed by these sources."
+      },
+      {
+        "id": "ending_and_thematic_resolution",
+        "label": "Ending and thematic resolution",
+        "weight": 10,
+        "assessment_guidance": "Evaluate the effect of the ending and thematic resonance; ambiguity or an open ending is not itself a defect.",
+        "source_ids": [
+          "ciep"
+        ],
+        "source_relationship": "WBS editorial operationalization informed by scoped professional guidance; exact weights are not prescribed by these sources."
+      },
+      {
+        "id": "manuscript_professionalism",
+        "label": "Manuscript professionalism",
+        "weight": 5,
+        "assessment_guidance": "Evaluate readable, internally consistent manuscript presentation. Recipient-specific length, file format and rights belong to submission review.",
+        "source_ids": [
+          "ciep"
+        ],
+        "source_relationship": "WBS editorial operationalization informed by scoped professional guidance; exact weights are not prescribed by these sources."
+      }
+    ],
+    "instructions": "Evaluate the effectiveness of a complete, concentrated fictional narrative.\n\nConsider the relationship between premise, conflict, character development and resolution.\n\nDo not penalize the manuscript for lacking novel-length development.\n\nSOURCE-GROUNDED CORRECTIONS:\nDo not require a synopsis, one universal word range, closed ending or novel-length development. Recipient examples are conditional, not universal eligibility rules.",
+    "market": [
+      "Short fiction readership.",
+      "Genre suitability.",
+      "Literary magazines and anthologies.",
+      "Digital publication opportunities.",
+      "Potential collection inclusion."
+    ],
+    "checklist": [
+      "Identify the intended publisher, agent, competition or platform and check its current eligibility and submission window.",
+      "Verify applicable rights, prior-publication, simultaneous-submission and AI-use or disclosure rules; author assertions alone are not independent clearance.",
+      "Confirm the recipient-specific length, file format, anonymity, cover letter and supporting material requirements; no universal synopsis package is assumed.",
+      "Check the selected short-fiction market and its required manuscript and cover-letter package."
+    ],
+    "professional_requirements": [
+      "Identify the intended publisher, agent, competition or platform and check its current eligibility and submission window.",
+      "Verify applicable rights, prior-publication, simultaneous-submission and AI-use or disclosure rules; author assertions alone are not independent clearance.",
+      "Confirm the recipient-specific length, file format, anonymity, cover letter and supporting material requirements; no universal synopsis package is assumed.",
+      "Check the selected short-fiction market and its required manuscript and cover-letter package."
+    ],
+    "editorial_recommendation_focus": [
+      "Originality and premise effectiveness",
+      "Plot structure and narrative progression",
+      "Character development",
+      "Prose quality and narrative voice",
+      "Conflict and emotional engagement",
+      "Pacing and narrative economy",
+      "Ending and thematic resolution",
+      "Manuscript professionalism"
+    ],
+    "weighting_basis": "WBS methodology: owner-authorized weights and score thresholds; not an independently validated industry standard.",
+    "source_ids": [
+      "ciep",
+      "one_story"
+    ],
+    "compliance_requirements": [
+      {
+        "id": "submission_readiness_1",
+        "domain": "submission_readiness",
+        "label": "Identify the intended publisher, agent, competition or platform and check its current eligibility and submission window.",
+        "source_ids": [
+          "one_story"
+        ],
+        "scope": "Applicable selected destination; external verification required",
+        "verification": "unverified_until_independent_check"
+      },
+      {
+        "id": "submission_readiness_2",
+        "domain": "submission_readiness",
+        "label": "Verify applicable rights, prior-publication, simultaneous-submission and AI-use or disclosure rules; author assertions alone are not independent clearance.",
+        "source_ids": [
+          "one_story"
+        ],
+        "scope": "Applicable selected destination; external verification required",
+        "verification": "unverified_until_independent_check"
+      },
+      {
+        "id": "submission_readiness_3",
+        "domain": "submission_readiness",
+        "label": "Confirm the recipient-specific length, file format, anonymity, cover letter and supporting material requirements; no universal synopsis package is assumed.",
+        "source_ids": [
+          "one_story"
+        ],
+        "scope": "Applicable selected destination; external verification required",
+        "verification": "unverified_until_independent_check"
+      },
+      {
+        "id": "submission_readiness_4",
+        "domain": "submission_readiness",
+        "label": "Check the selected short-fiction market and its required manuscript and cover-letter package.",
+        "source_ids": [
+          "one_story"
+        ],
+        "scope": "Applicable selected destination; external verification required",
+        "verification": "unverified_until_independent_check"
+      },
+      {
+        "id": "technical_production_1",
+        "domain": "technical_production",
+        "label": "Inspect the actual exported manuscript against the selected recipient file and formatting requirements.",
+        "source_ids": [
+          "one_story"
+        ],
+        "scope": "Applicable selected destination; external verification required",
+        "verification": "unverified_until_independent_check"
+      }
+    ]
+  },
+  "novel_prose_novella": {
+    "id": "wbs.publisher.novel_prose_novella",
+    "version": "1.1.0",
+    "format_id": "novel_prose_novella",
+    "name": "Novel / Novella",
+    "criteria": [
+      {
+        "id": "originality_and_premise_effectiveness",
+        "label": "Originality and premise effectiveness",
+        "weight": 10,
+        "assessment_guidance": "Evaluate premise and sustained narrative purpose appropriate to genre and intended length.",
+        "source_ids": [
+          "ciep"
+        ],
+        "source_relationship": "WBS editorial operationalization informed by scoped professional guidance; exact weights are not prescribed by these sources."
+      },
+      {
+        "id": "overall_plot_and_chapter_architecture",
+        "label": "Overall plot and chapter architecture",
+        "weight": 20,
+        "assessment_guidance": "Evaluate coherent overall architecture and progression; varied chapters, nonlinear structure or no chapters can be intentional.",
+        "source_ids": [
+          "ciep"
+        ],
+        "source_relationship": "WBS editorial operationalization informed by scoped professional guidance; exact weights are not prescribed by these sources."
+      },
+      {
+        "id": "character_development_and_progression",
+        "label": "Character development and progression",
+        "weight": 20,
+        "assessment_guidance": "Evaluate believable character progression, relationships and motivation appropriate to genre and length.",
+        "source_ids": [
+          "ciep"
+        ],
+        "source_relationship": "WBS editorial operationalization informed by scoped professional guidance; exact weights are not prescribed by these sources."
+      },
+      {
+        "id": "prose_quality_and_narrative_voice",
+        "label": "Prose quality and narrative voice",
+        "weight": 15,
+        "assessment_guidance": "Evaluate prose, viewpoint, distinctive voice and narrative consistency.",
+        "source_ids": [
+          "ciep"
+        ],
+        "source_relationship": "WBS editorial operationalization informed by scoped professional guidance; exact weights are not prescribed by these sources."
+      },
+      {
+        "id": "conflict_tension_and_subplot_integration",
+        "label": "Conflict, tension and subplot integration",
+        "weight": 10,
+        "assessment_guidance": "Evaluate sustained tension and any subplots that are present; a novella or focused novel need not have subplots.",
+        "source_ids": [
+          "ciep"
+        ],
+        "source_relationship": "WBS editorial operationalization informed by scoped professional guidance; exact weights are not prescribed by these sources."
+      },
+      {
+        "id": "pacing_and_sustained_reader_engagement",
+        "label": "Pacing and sustained reader engagement",
+        "weight": 10,
+        "assessment_guidance": "Evaluate sustained engagement and proportion, not an arbitrary scene quota.",
+        "source_ids": [
+          "ciep"
+        ],
+        "source_relationship": "WBS editorial operationalization informed by scoped professional guidance; exact weights are not prescribed by these sources."
+      },
+      {
+        "id": "thematic_development_and_resolution",
+        "label": "Thematic development and resolution",
+        "weight": 10,
+        "assessment_guidance": "Evaluate thematic development and the intended ending; neither every arc nor every ambiguity must close.",
+        "source_ids": [
+          "ciep"
+        ],
+        "source_relationship": "WBS editorial operationalization informed by scoped professional guidance; exact weights are not prescribed by these sources."
+      },
+      {
+        "id": "manuscript_professionalism",
+        "label": "Manuscript professionalism",
+        "weight": 5,
+        "assessment_guidance": "Evaluate manuscript readability and consistency; query, synopsis, length and file requirements depend on the recipient.",
+        "source_ids": [
+          "ciep"
+        ],
+        "source_relationship": "WBS editorial operationalization informed by scoped professional guidance; exact weights are not prescribed by these sources."
+      }
+    ],
+    "instructions": "Evaluate the complete extended narrative.\n\nConsider chapter progression, sustained character arcs, subplot integration, continuity and the effectiveness of the final resolution.\n\nRespect the selected Novel or Novella length requirements.\n\nSOURCE-GROUNDED CORRECTIONS:\nStandalone works do not require series material. Novellas are not deficient for lacking novel-scale subplots or development. Query and sample packages are recipient-specific.",
+    "market": [
+      "Genre readership.",
+      "Comparable readership positioning.",
+      "Literary agent suitability.",
+      "Traditional and independent publishing.",
+      "Series potential where applicable."
+    ],
+    "checklist": [
+      "Identify the intended publisher, agent, competition or platform and check its current eligibility and submission window.",
+      "Verify applicable rights, prior-publication, simultaneous-submission and AI-use or disclosure rules; author assertions alone are not independent clearance.",
+      "Confirm the recipient-specific length, file format, anonymity, cover letter and supporting material requirements; no universal synopsis package is assumed.",
+      "Check novel versus novella category and recipient-specific query, synopsis and sample requirements."
+    ],
+    "professional_requirements": [
+      "Identify the intended publisher, agent, competition or platform and check its current eligibility and submission window.",
+      "Verify applicable rights, prior-publication, simultaneous-submission and AI-use or disclosure rules; author assertions alone are not independent clearance.",
+      "Confirm the recipient-specific length, file format, anonymity, cover letter and supporting material requirements; no universal synopsis package is assumed.",
+      "Check novel versus novella category and recipient-specific query, synopsis and sample requirements."
+    ],
+    "editorial_recommendation_focus": [
+      "Originality and premise effectiveness",
+      "Overall plot and chapter architecture",
+      "Character development and progression",
+      "Prose quality and narrative voice",
+      "Conflict, tension and subplot integration",
+      "Pacing and sustained reader engagement",
+      "Thematic development and resolution",
+      "Manuscript professionalism"
+    ],
+    "weighting_basis": "WBS methodology: owner-authorized weights and score thresholds; not an independently validated industry standard.",
+    "source_ids": [
+      "ciep",
+      "dha"
+    ],
+    "compliance_requirements": [
+      {
+        "id": "submission_readiness_1",
+        "domain": "submission_readiness",
+        "label": "Identify the intended publisher, agent, competition or platform and check its current eligibility and submission window.",
+        "source_ids": [
+          "dha"
+        ],
+        "scope": "Applicable selected destination; external verification required",
+        "verification": "unverified_until_independent_check"
+      },
+      {
+        "id": "submission_readiness_2",
+        "domain": "submission_readiness",
+        "label": "Verify applicable rights, prior-publication, simultaneous-submission and AI-use or disclosure rules; author assertions alone are not independent clearance.",
+        "source_ids": [
+          "dha"
+        ],
+        "scope": "Applicable selected destination; external verification required",
+        "verification": "unverified_until_independent_check"
+      },
+      {
+        "id": "submission_readiness_3",
+        "domain": "submission_readiness",
+        "label": "Confirm the recipient-specific length, file format, anonymity, cover letter and supporting material requirements; no universal synopsis package is assumed.",
+        "source_ids": [
+          "dha"
+        ],
+        "scope": "Applicable selected destination; external verification required",
+        "verification": "unverified_until_independent_check"
+      },
+      {
+        "id": "submission_readiness_4",
+        "domain": "submission_readiness",
+        "label": "Check novel versus novella category and recipient-specific query, synopsis and sample requirements.",
+        "source_ids": [
+          "dha"
+        ],
+        "scope": "Applicable selected destination; external verification required",
+        "verification": "unverified_until_independent_check"
+      },
+      {
+        "id": "technical_production_1",
+        "domain": "technical_production",
+        "label": "Inspect actual exported manuscript, chapter order and selected recipient formatting requirements.",
+        "source_ids": [
+          "dha"
+        ],
+        "scope": "Applicable selected destination; external verification required",
+        "verification": "unverified_until_independent_check"
+      }
+    ]
+  },
+  "poetry": {
+    "id": "wbs.publisher.poetry",
+    "version": "1.1.0",
+    "format_id": "poetry",
+    "name": "Poetry",
+    "criteria": [
+      {
+        "id": "originality_and_poetic_expression",
+        "label": "Originality and poetic expression",
+        "weight": 20,
+        "assessment_guidance": "Evaluate distinctive poetic expression within the declared form and artistic intention.",
+        "source_ids": [
+          "poetry_policy"
+        ],
+        "source_relationship": "WBS editorial operationalization informed by scoped professional guidance; exact weights are not prescribed by these sources."
+      },
+      {
+        "id": "imagery_and_figurative_language",
+        "label": "Imagery and figurative language",
+        "weight": 15,
+        "assessment_guidance": "Evaluate the effectiveness of images or other chosen linguistic devices; metaphor and figurative density are not compulsory.",
+        "source_ids": [
+          "poetry_policy"
+        ],
+        "source_relationship": "WBS editorial operationalization informed by scoped professional guidance; exact weights are not prescribed by these sources."
+      },
+      {
+        "id": "emotional_and_intellectual_impact",
+        "label": "Emotional and intellectual impact",
+        "weight": 20,
+        "assessment_guidance": "Evaluate emotional or intellectual effect without requiring one prescribed theme or sentiment.",
+        "source_ids": [
+          "poetry_policy"
+        ],
+        "source_relationship": "WBS editorial operationalization informed by scoped professional guidance; exact weights are not prescribed by these sources."
+      },
+      {
+        "id": "rhythm_sound_and_musicality",
+        "label": "Rhythm, sound and musicality",
+        "weight": 15,
+        "assessment_guidance": "Evaluate purposeful sonic and rhythmic choices, including speech rhythm, silence, visual or prose-poem effects; rhyme and meter are optional.",
+        "source_ids": [
+          "poetry_policy"
+        ],
+        "source_relationship": "WBS editorial operationalization informed by scoped professional guidance; exact weights are not prescribed by these sources."
+      },
+      {
+        "id": "form_and_structural_effectiveness",
+        "label": "Form and structural effectiveness",
+        "weight": 10,
+        "assessment_guidance": "Evaluate intentional form and organization appropriate to free verse, formal, prose, visual or experimental poetry.",
+        "source_ids": [
+          "poetry_policy"
+        ],
+        "source_relationship": "WBS editorial operationalization informed by scoped professional guidance; exact weights are not prescribed by these sources."
+      },
+      {
+        "id": "precision_and_economy_of_language",
+        "label": "Precision and economy of language",
+        "weight": 10,
+        "assessment_guidance": "Evaluate precision and purposeful repetition; do not equate brevity alone with excellence.",
+        "source_ids": [
+          "poetry_policy"
+        ],
+        "source_relationship": "WBS editorial operationalization informed by scoped professional guidance; exact weights are not prescribed by these sources."
+      },
+      {
+        "id": "thematic_cohesion",
+        "label": "Thematic cohesion",
+        "weight": 5,
+        "assessment_guidance": "For a collection, evaluate intentional relationship or sequencing; for a single poem, evaluate its internal coherence. Thematic diversity is legitimate.",
+        "source_ids": [
+          "poetry_policy"
+        ],
+        "source_relationship": "WBS editorial operationalization informed by scoped professional guidance; exact weights are not prescribed by these sources."
+      },
+      {
+        "id": "professional_presentation",
+        "label": "Professional presentation",
+        "weight": 5,
+        "assessment_guidance": "Evaluate legible presentation faithful to poetic intention; untitled poems and deliberate irregularity are legitimate. Submission categories have different file requirements.",
+        "source_ids": [
+          "poetry_policy"
+        ],
+        "source_relationship": "WBS editorial operationalization informed by scoped professional guidance; exact weights are not prescribed by these sources."
+      }
+    ],
+    "instructions": "Evaluate poetic effectiveness rather than conventional storytelling.\n\nRespect the selected poetic form, including free verse, structured verse, narrative poetry and experimental poetry.\n\nDo not penalize deliberate unconventional grammar, absence of rhyme or nontraditional structure when artistically appropriate.\n\nSOURCE-GROUNDED CORRECTIONS:\nDo not impose conventional prose grammar, rhyme, uniform stanzas, titles or one collection-wide theme. Preserve meaningful lineation and visual arrangement.",
+    "market": [
+      "Literary journals.",
+      "Poetry collections.",
+      "Chapbooks.",
+      "Performance poetry suitability.",
+      "Thematic publication opportunities."
+    ],
+    "checklist": [
+      "Identify the intended publisher, agent, competition or platform and check its current eligibility and submission window.",
+      "Verify applicable rights, prior-publication, simultaneous-submission and AI-use or disclosure rules; author assertions alone are not independent clearance.",
+      "Confirm the recipient-specific length, file format, anonymity, cover letter and supporting material requirements; no universal synopsis package is assumed.",
+      "Select poem, collection, translation, visual or video category and verify its count, pages, file and attribution rules."
+    ],
+    "professional_requirements": [
+      "Identify the intended publisher, agent, competition or platform and check its current eligibility and submission window.",
+      "Verify applicable rights, prior-publication, simultaneous-submission and AI-use or disclosure rules; author assertions alone are not independent clearance.",
+      "Confirm the recipient-specific length, file format, anonymity, cover letter and supporting material requirements; no universal synopsis package is assumed.",
+      "Select poem, collection, translation, visual or video category and verify its count, pages, file and attribution rules."
+    ],
+    "editorial_recommendation_focus": [
+      "Originality and poetic expression",
+      "Imagery and figurative language",
+      "Emotional and intellectual impact",
+      "Rhythm, sound and musicality",
+      "Form and structural effectiveness",
+      "Precision and economy of language",
+      "Thematic cohesion",
+      "Professional presentation"
+    ],
+    "weighting_basis": "WBS methodology: owner-authorized weights and score thresholds; not an independently validated industry standard.",
+    "source_ids": [
+      "poetry_policy",
+      "poetry_submit"
+    ],
+    "compliance_requirements": [
+      {
+        "id": "submission_readiness_1",
+        "domain": "submission_readiness",
+        "label": "Identify the intended publisher, agent, competition or platform and check its current eligibility and submission window.",
+        "source_ids": [
+          "poetry_submit"
+        ],
+        "scope": "Applicable selected destination; external verification required",
+        "verification": "unverified_until_independent_check"
+      },
+      {
+        "id": "submission_readiness_2",
+        "domain": "submission_readiness",
+        "label": "Verify applicable rights, prior-publication, simultaneous-submission and AI-use or disclosure rules; author assertions alone are not independent clearance.",
+        "source_ids": [
+          "poetry_submit"
+        ],
+        "scope": "Applicable selected destination; external verification required",
+        "verification": "unverified_until_independent_check"
+      },
+      {
+        "id": "submission_readiness_3",
+        "domain": "submission_readiness",
+        "label": "Confirm the recipient-specific length, file format, anonymity, cover letter and supporting material requirements; no universal synopsis package is assumed.",
+        "source_ids": [
+          "poetry_submit"
+        ],
+        "scope": "Applicable selected destination; external verification required",
+        "verification": "unverified_until_independent_check"
+      },
+      {
+        "id": "submission_readiness_4",
+        "domain": "submission_readiness",
+        "label": "Select poem, collection, translation, visual or video category and verify its count, pages, file and attribution rules.",
+        "source_ids": [
+          "poetry_submit"
+        ],
+        "scope": "Applicable selected destination; external verification required",
+        "verification": "unverified_until_independent_check"
+      },
+      {
+        "id": "technical_production_1",
+        "domain": "technical_production",
+        "label": "Inspect the actual submission file for preserved lineation, stanza spacing, typography or visual arrangement as intended.",
+        "source_ids": [
+          "poetry_submit"
+        ],
+        "scope": "Applicable selected destination; external verification required",
+        "verification": "unverified_until_independent_check"
+      }
+    ]
+  },
+  "screenplay": {
+    "id": "wbs.publisher.screenplay",
+    "version": "1.1.0",
+    "format_id": "screenplay",
+    "name": "Screenplay",
+    "criteria": [
+      {
+        "id": "originality_and_cinematic_premise",
+        "label": "Originality and cinematic premise",
+        "weight": 15,
+        "assessment_guidance": "Evaluate cinematic premise and distinctive authorial voice appropriate to the screenplay subtype.",
+        "source_ids": [
+          "nicholl",
+          "page"
+        ],
+        "source_relationship": "WBS editorial operationalization informed by scoped professional guidance; exact weights are not prescribed by these sources."
+      },
+      {
+        "id": "screenplay_structure_and_progression",
+        "label": "Screenplay structure and progression",
+        "weight": 20,
+        "assessment_guidance": "Evaluate coherent cinematic progression for the chosen feature, short or teleplay; non-three-act and nonlinear structures are legitimate.",
+        "source_ids": [
+          "nicholl",
+          "page"
+        ],
+        "source_relationship": "WBS editorial operationalization informed by scoped professional guidance; exact weights are not prescribed by these sources."
+      },
+      {
+        "id": "character_development",
+        "label": "Character development",
+        "weight": 15,
+        "assessment_guidance": "Evaluate character motivation, agency, individuality and development appropriate to genre.",
+        "source_ids": [
+          "nicholl",
+          "page"
+        ],
+        "source_relationship": "WBS editorial operationalization informed by scoped professional guidance; exact weights are not prescribed by these sources."
+      },
+      {
+        "id": "dialogue_and_dramatic_subtext",
+        "label": "Dialogue and dramatic subtext",
+        "weight": 15,
+        "assessment_guidance": "Evaluate differentiated dialogue and subtext; sparse or absent dialogue can be intentional visual storytelling.",
+        "source_ids": [
+          "nicholl",
+          "page"
+        ],
+        "source_relationship": "WBS editorial operationalization informed by scoped professional guidance; exact weights are not prescribed by these sources."
+      },
+      {
+        "id": "visual_storytelling",
+        "label": "Visual storytelling",
+        "weight": 15,
+        "assessment_guidance": "Evaluate observable action, effective description, cinematic voice and tonal control.",
+        "source_ids": [
+          "nicholl",
+          "page"
+        ],
+        "source_relationship": "WBS editorial operationalization informed by scoped professional guidance; exact weights are not prescribed by these sources."
+      },
+      {
+        "id": "conflict_tension_and_pacing",
+        "label": "Conflict, tension and pacing",
+        "weight": 10,
+        "assessment_guidance": "Evaluate genre-appropriate tension, pacing and progression, not mandatory action set pieces.",
+        "source_ids": [
+          "nicholl",
+          "page"
+        ],
+        "source_relationship": "WBS editorial operationalization informed by scoped professional guidance; exact weights are not prescribed by these sources."
+      },
+      {
+        "id": "cinematic_resolution",
+        "label": "Cinematic resolution",
+        "weight": 5,
+        "assessment_guidance": "Evaluate ending, thematic meaning and emotional effect without demanding a closed ending.",
+        "source_ids": [
+          "nicholl",
+          "page"
+        ],
+        "source_relationship": "WBS editorial operationalization informed by scoped professional guidance; exact weights are not prescribed by these sources."
+      },
+      {
+        "id": "professional_screenplay_formatting",
+        "label": "Professional screenplay formatting",
+        "weight": 5,
+        "assessment_guidance": "Evaluate readable professional spec-script conventions appropriate to subtype. Recipient page limits, anonymity and ancillary materials are separate.",
+        "source_ids": [
+          "nicholl",
+          "page"
+        ],
+        "source_relationship": "WBS editorial operationalization informed by scoped professional guidance; exact weights are not prescribed by these sources."
+      }
+    ],
+    "instructions": "Evaluate the manuscript as a cinematic production script.\n\nConsider whether the story is communicated effectively through observable action, dialogue and visual storytelling.\n\nEvaluate appropriate scene construction, dramatic progression and character motivation.\n\nRespect the selected screenplay length and structure.\n\nDo not apply conventional prose-writing standards.\n\nSOURCE-GROUNDED CORRECTIONS:\nNicholl and PAGE are scoped professional rubrics. PAGE numerical scoring does not validate WBS weights. Do not infer box-office demand, budget or a universal feature page range.",
+    "market": [
+      "Film and television audience suitability.",
+      "Genre positioning.",
+      "Production scale.",
+      "Apparent production feasibility.",
+      "Screenplay competition suitability.",
+      "Producer or agent submission considerations."
+    ],
+    "checklist": [
+      "Identify the intended publisher, agent, competition or platform and check its current eligibility and submission window.",
+      "Verify applicable rights, prior-publication, simultaneous-submission and AI-use or disclosure rules; author assertions alone are not independent clearance.",
+      "Confirm the recipient-specific length, file format, anonymity, cover letter and supporting material requirements; no universal synopsis package is assumed.",
+      "Confirm feature, short or teleplay category; verify page limits, anonymity and requested logline, synopsis or treatment."
+    ],
+    "professional_requirements": [
+      "Identify the intended publisher, agent, competition or platform and check its current eligibility and submission window.",
+      "Verify applicable rights, prior-publication, simultaneous-submission and AI-use or disclosure rules; author assertions alone are not independent clearance.",
+      "Confirm the recipient-specific length, file format, anonymity, cover letter and supporting material requirements; no universal synopsis package is assumed.",
+      "Confirm feature, short or teleplay category; verify page limits, anonymity and requested logline, synopsis or treatment."
+    ],
+    "editorial_recommendation_focus": [
+      "Originality and cinematic premise",
+      "Screenplay structure and progression",
+      "Character development",
+      "Dialogue and dramatic subtext",
+      "Visual storytelling",
+      "Conflict, tension and pacing",
+      "Cinematic resolution",
+      "Professional screenplay formatting"
+    ],
+    "weighting_basis": "WBS methodology: owner-authorized weights and score thresholds; not an independently validated industry standard.",
+    "source_ids": [
+      "nicholl",
+      "page"
+    ],
+    "compliance_requirements": [
+      {
+        "id": "submission_readiness_1",
+        "domain": "submission_readiness",
+        "label": "Identify the intended publisher, agent, competition or platform and check its current eligibility and submission window.",
+        "source_ids": [
+          "page"
+        ],
+        "scope": "Applicable selected destination; external verification required",
+        "verification": "unverified_until_independent_check"
+      },
+      {
+        "id": "submission_readiness_2",
+        "domain": "submission_readiness",
+        "label": "Verify applicable rights, prior-publication, simultaneous-submission and AI-use or disclosure rules; author assertions alone are not independent clearance.",
+        "source_ids": [
+          "page"
+        ],
+        "scope": "Applicable selected destination; external verification required",
+        "verification": "unverified_until_independent_check"
+      },
+      {
+        "id": "submission_readiness_3",
+        "domain": "submission_readiness",
+        "label": "Confirm the recipient-specific length, file format, anonymity, cover letter and supporting material requirements; no universal synopsis package is assumed.",
+        "source_ids": [
+          "page"
+        ],
+        "scope": "Applicable selected destination; external verification required",
+        "verification": "unverified_until_independent_check"
+      },
+      {
+        "id": "submission_readiness_4",
+        "domain": "submission_readiness",
+        "label": "Confirm feature, short or teleplay category; verify page limits, anonymity and requested logline, synopsis or treatment.",
+        "source_ids": [
+          "page"
+        ],
+        "scope": "Applicable selected destination; external verification required",
+        "verification": "unverified_until_independent_check"
+      },
+      {
+        "id": "technical_production_1",
+        "domain": "technical_production",
+        "label": "Inspect the actual professional screenplay export for scene order, margins, cues, pagination and recipient delivery format.",
+        "source_ids": [
+          "page"
+        ],
+        "scope": "Applicable selected destination; external verification required",
+        "verification": "unverified_until_independent_check"
+      }
+    ]
+  },
+  "stage_play": {
+    "id": "wbs.publisher.stage_play",
+    "version": "1.1.0",
+    "format_id": "stage_play",
+    "name": "Stage Play / Theatre Script",
+    "criteria": [
+      {
+        "id": "originality_and_dramatic_premise",
+        "label": "Originality and dramatic premise",
+        "weight": 15,
+        "assessment_guidance": "Evaluate dramatic premise, live-performance purpose and distinctive theatrical voice.",
+        "source_ids": [
+          "dg"
+        ],
+        "source_relationship": "WBS editorial operationalization informed by scoped professional guidance; exact weights are not prescribed by these sources."
+      },
+      {
+        "id": "act_and_scene_structure",
+        "label": "Act and scene structure",
+        "weight": 15,
+        "assessment_guidance": "Evaluate structure appropriate to the play, including one-act, short, continuous and unconventional forms; multiple acts are not mandatory.",
+        "source_ids": [
+          "dg"
+        ],
+        "source_relationship": "WBS editorial operationalization informed by scoped professional guidance; exact weights are not prescribed by these sources."
+      },
+      {
+        "id": "character_development_and_interaction",
+        "label": "Character development and interaction",
+        "weight": 15,
+        "assessment_guidance": "Evaluate character relationships, motivations and interaction in live performance.",
+        "source_ids": [
+          "dg"
+        ],
+        "source_relationship": "WBS editorial operationalization informed by scoped professional guidance; exact weights are not prescribed by these sources."
+      },
+      {
+        "id": "dialogue_and_dramatic_subtext",
+        "label": "Dialogue and dramatic subtext",
+        "weight": 20,
+        "assessment_guidance": "Evaluate speakable, distinctive dialogue and subtext; intentional silence and physical theatre are legitimate.",
+        "source_ids": [
+          "dg"
+        ],
+        "source_relationship": "WBS editorial operationalization informed by scoped professional guidance; exact weights are not prescribed by these sources."
+      },
+      {
+        "id": "dramatic_conflict_and_tension",
+        "label": "Dramatic conflict and tension",
+        "weight": 10,
+        "assessment_guidance": "Evaluate dramatic stakes and tension appropriate to the intended theatrical form.",
+        "source_ids": [
+          "dg"
+        ],
+        "source_relationship": "WBS editorial operationalization informed by scoped professional guidance; exact weights are not prescribed by these sources."
+      },
+      {
+        "id": "stage_action_and_theatrical_effectiveness",
+        "label": "Stage action and theatrical effectiveness",
+        "weight": 10,
+        "assessment_guidance": "Evaluate playable stage action and preliminary staging implications, including cast, locations and technical needs; do not invent a production budget.",
+        "source_ids": [
+          "dg"
+        ],
+        "source_relationship": "WBS editorial operationalization informed by scoped professional guidance; exact weights are not prescribed by these sources."
+      },
+      {
+        "id": "pacing_and_dramatic_resolution",
+        "label": "Pacing and dramatic resolution",
+        "weight": 10,
+        "assessment_guidance": "Evaluate performance pacing and intended resolution, allowing purposeful ambiguity.",
+        "source_ids": [
+          "dg"
+        ],
+        "source_relationship": "WBS editorial operationalization informed by scoped professional guidance; exact weights are not prescribed by these sources."
+      },
+      {
+        "id": "professional_theatrical_formatting",
+        "label": "Professional theatrical formatting",
+        "weight": 5,
+        "assessment_guidance": "Evaluate readable speaker identification, stage directions and structural cues appropriate to the work. Guild examples are guidance, not a rigid mandatory template.",
+        "source_ids": [
+          "dg"
+        ],
+        "source_relationship": "WBS editorial operationalization informed by scoped professional guidance; exact weights are not prescribed by these sources."
+      }
+    ],
+    "instructions": "Evaluate the script as a theatrical performance manuscript.\n\nConsider spoken dialogue, dramatic interaction, entrances, exits, stage directions and theatrical effectiveness.\n\nDo not introduce cinematic camera or shot requirements.\n\nSOURCE-GROUNDED CORRECTIONS:\nTreat duration, synopsis, production notes and theatre eligibility as recipient-specific. Do not apply Royal Court full-length eligibility to every play.",
+    "market": [
+      "Theatre audience suitability.",
+      "Cast and staging requirements.",
+      "Community and professional theatre suitability.",
+      "Festival and competition opportunities.",
+      "Apparent staging feasibility."
+    ],
+    "checklist": [
+      "Identify the intended publisher, agent, competition or platform and check its current eligibility and submission window.",
+      "Verify applicable rights, prior-publication, simultaneous-submission and AI-use or disclosure rules; author assertions alone are not independent clearance.",
+      "Confirm the recipient-specific length, file format, anonymity, cover letter and supporting material requirements; no universal synopsis package is assumed.",
+      "Confirm the opportunity accepts this play length and form; supply cast, duration, synopsis or production notes only as requested."
+    ],
+    "professional_requirements": [
+      "Identify the intended publisher, agent, competition or platform and check its current eligibility and submission window.",
+      "Verify applicable rights, prior-publication, simultaneous-submission and AI-use or disclosure rules; author assertions alone are not independent clearance.",
+      "Confirm the recipient-specific length, file format, anonymity, cover letter and supporting material requirements; no universal synopsis package is assumed.",
+      "Confirm the opportunity accepts this play length and form; supply cast, duration, synopsis or production notes only as requested."
+    ],
+    "editorial_recommendation_focus": [
+      "Originality and dramatic premise",
+      "Act and scene structure",
+      "Character development and interaction",
+      "Dialogue and dramatic subtext",
+      "Dramatic conflict and tension",
+      "Stage action and theatrical effectiveness",
+      "Pacing and dramatic resolution",
+      "Professional theatrical formatting"
+    ],
+    "weighting_basis": "WBS methodology: owner-authorized weights and score thresholds; not an independently validated industry standard.",
+    "source_ids": [
+      "dg",
+      "royal_court"
+    ],
+    "compliance_requirements": [
+      {
+        "id": "submission_readiness_1",
+        "domain": "submission_readiness",
+        "label": "Identify the intended publisher, agent, competition or platform and check its current eligibility and submission window.",
+        "source_ids": [
+          "royal_court"
+        ],
+        "scope": "Applicable selected destination; external verification required",
+        "verification": "unverified_until_independent_check"
+      },
+      {
+        "id": "submission_readiness_2",
+        "domain": "submission_readiness",
+        "label": "Verify applicable rights, prior-publication, simultaneous-submission and AI-use or disclosure rules; author assertions alone are not independent clearance.",
+        "source_ids": [
+          "royal_court"
+        ],
+        "scope": "Applicable selected destination; external verification required",
+        "verification": "unverified_until_independent_check"
+      },
+      {
+        "id": "submission_readiness_3",
+        "domain": "submission_readiness",
+        "label": "Confirm the recipient-specific length, file format, anonymity, cover letter and supporting material requirements; no universal synopsis package is assumed.",
+        "source_ids": [
+          "royal_court"
+        ],
+        "scope": "Applicable selected destination; external verification required",
+        "verification": "unverified_until_independent_check"
+      },
+      {
+        "id": "submission_readiness_4",
+        "domain": "submission_readiness",
+        "label": "Confirm the opportunity accepts this play length and form; supply cast, duration, synopsis or production notes only as requested.",
+        "source_ids": [
+          "royal_court"
+        ],
+        "scope": "Applicable selected destination; external verification required",
+        "verification": "unverified_until_independent_check"
+      },
+      {
+        "id": "technical_production_1",
+        "domain": "technical_production",
+        "label": "Inspect the actual play export for readable cast, speakers, stage directions, structure and chosen delivery requirements.",
+        "source_ids": [
+          "royal_court"
+        ],
+        "scope": "Applicable selected destination; external verification required",
+        "verification": "unverified_until_independent_check"
+      }
+    ]
+  },
+  "youtube_shorts": {
+    "id": "wbs.publisher.youtube_shorts",
+    "version": "1.1.0",
+    "format_id": "youtube_shorts",
+    "name": "YouTube Shorts",
+    "criteria": [
+      {
+        "id": "opening_hook_effectiveness",
+        "label": "Opening hook effectiveness",
+        "weight": 20,
+        "assessment_guidance": "Evaluate an effective opening for the intended audience and purpose; the percentage is WBS methodology.",
+        "source_ids": [
+          "youtube_shorts",
+          "youtube_policy"
+        ],
+        "source_relationship": "WBS editorial operationalization informed by scoped professional guidance; exact weights are not prescribed by these sources."
+      },
+      {
+        "id": "content_originality_and_relevance",
+        "label": "Content originality and relevance",
+        "weight": 15,
+        "assessment_guidance": "Evaluate original or meaningfully transformed content and relevant purpose without claiming verified current demand.",
+        "source_ids": [
+          "youtube_shorts",
+          "youtube_policy"
+        ],
+        "source_relationship": "WBS editorial operationalization informed by scoped professional guidance; exact weights are not prescribed by these sources."
+      },
+      {
+        "id": "message_clarity",
+        "label": "Message clarity",
+        "weight": 15,
+        "assessment_guidance": "Evaluate a clear, understandable central communication.",
+        "source_ids": [
+          "youtube_shorts",
+          "youtube_policy"
+        ],
+        "source_relationship": "WBS editorial operationalization informed by scoped professional guidance; exact weights are not prescribed by these sources."
+      },
+      {
+        "id": "audience_engagement_and_retention_potential",
+        "label": "Audience engagement and retention potential",
+        "weight": 15,
+        "assessment_guidance": "Evaluate script-based engagement potential only. Actual retention and audience response are unverified without performance evidence.",
+        "source_ids": [
+          "youtube_shorts",
+          "youtube_policy"
+        ],
+        "source_relationship": "WBS editorial operationalization informed by scoped professional guidance; exact weights are not prescribed by these sources."
+      },
+      {
+        "id": "visual_storytelling",
+        "label": "Visual storytelling",
+        "weight": 10,
+        "assessment_guidance": "Evaluate planned visual communication appropriate to square or vertical short-form video.",
+        "source_ids": [
+          "youtube_shorts",
+          "youtube_policy"
+        ],
+        "source_relationship": "WBS editorial operationalization informed by scoped professional guidance; exact weights are not prescribed by these sources."
+      },
+      {
+        "id": "pacing_and_target_duration_suitability",
+        "label": "Pacing and target duration suitability",
+        "weight": 15,
+        "assessment_guidance": "Evaluate timing plausibility against the saved target. Current qualifying Shorts can be up to three minutes; do not impose a universal 60-second ceiling.",
+        "source_ids": [
+          "youtube_shorts",
+          "youtube_policy"
+        ],
+        "source_relationship": "WBS editorial operationalization informed by scoped professional guidance; exact weights are not prescribed by these sources."
+      },
+      {
+        "id": "closing_effectiveness",
+        "label": "Closing effectiveness",
+        "weight": 5,
+        "assessment_guidance": "Evaluate a purposeful close; a call to action is optional and genre-dependent.",
+        "source_ids": [
+          "youtube_shorts",
+          "youtube_policy"
+        ],
+        "source_relationship": "WBS editorial operationalization informed by scoped professional guidance; exact weights are not prescribed by these sources."
+      },
+      {
+        "id": "script_and_production_readiness",
+        "label": "Script and production readiness",
+        "weight": 5,
+        "assessment_guidance": "Evaluate shootable script cues and production planning. Actual encoding, rights, disclosure, upload eligibility and monetization are separate compliance checks.",
+        "source_ids": [
+          "youtube_shorts",
+          "youtube_policy"
+        ],
+        "source_relationship": "WBS editorial operationalization informed by scoped professional guidance; exact weights are not prescribed by these sources."
+      }
+    ],
+    "instructions": "Evaluate the script as short-form video content.\n\nConsider immediate audience engagement, clarity, concise delivery and visual communication.\n\nRespect the target duration established during Concept Development.\n\nDo not evaluate informational content as conventional fiction.\n\nDo not claim actual audience retention, engagement rates or predicted viewing statistics.\n\nSOURCE-GROUNDED CORRECTIONS:\nA script cannot establish actual runtime, aspect ratio, rights clearance, viewer retention, platform acceptance or revenue. Distinguish current platform limits from an optional shorter creative target.",
+    "market": [
+      "Intended viewing audience.",
+      "Subject and content positioning.",
+      "Short-form video suitability.",
+      "Potential audience relevance.",
+      "Production requirements."
+    ],
+    "checklist": [
+      "Identify the intended publisher, agent, competition or platform and check its current eligibility and submission window.",
+      "Verify applicable rights, prior-publication, simultaneous-submission and AI-use or disclosure rules; author assertions alone are not independent clearance.",
+      "Confirm the recipient-specific length, file format, anonymity, cover letter and supporting material requirements; no universal synopsis package is assumed.",
+      "Check current Shorts classification, music rights, applicable disclosures, audience settings and channel policies; do not promise monetization."
+    ],
+    "professional_requirements": [
+      "Identify the intended publisher, agent, competition or platform and check its current eligibility and submission window.",
+      "Verify applicable rights, prior-publication, simultaneous-submission and AI-use or disclosure rules; author assertions alone are not independent clearance.",
+      "Confirm the recipient-specific length, file format, anonymity, cover letter and supporting material requirements; no universal synopsis package is assumed.",
+      "Check current Shorts classification, music rights, applicable disclosures, audience settings and channel policies; do not promise monetization."
+    ],
+    "editorial_recommendation_focus": [
+      "Opening hook effectiveness",
+      "Content originality and relevance",
+      "Message clarity",
+      "Audience engagement and retention potential",
+      "Visual storytelling",
+      "Pacing and target duration suitability",
+      "Closing effectiveness",
+      "Script and production readiness"
+    ],
+    "weighting_basis": "WBS methodology: owner-authorized weights and score thresholds; not an independently validated industry standard.",
+    "source_ids": [
+      "youtube_shorts",
+      "youtube_policy",
+      "youtube_disclosure"
+    ],
+    "compliance_requirements": [
+      {
+        "id": "submission_readiness_1",
+        "domain": "submission_readiness",
+        "label": "Identify the intended publisher, agent, competition or platform and check its current eligibility and submission window.",
+        "source_ids": [
+          "youtube_shorts",
+          "youtube_policy",
+          "youtube_disclosure"
+        ],
+        "scope": "Applicable selected destination; external verification required",
+        "verification": "unverified_until_independent_check"
+      },
+      {
+        "id": "submission_readiness_2",
+        "domain": "submission_readiness",
+        "label": "Verify applicable rights, prior-publication, simultaneous-submission and AI-use or disclosure rules; author assertions alone are not independent clearance.",
+        "source_ids": [
+          "youtube_shorts",
+          "youtube_policy",
+          "youtube_disclosure"
+        ],
+        "scope": "Applicable selected destination; external verification required",
+        "verification": "unverified_until_independent_check"
+      },
+      {
+        "id": "submission_readiness_3",
+        "domain": "submission_readiness",
+        "label": "Confirm the recipient-specific length, file format, anonymity, cover letter and supporting material requirements; no universal synopsis package is assumed.",
+        "source_ids": [
+          "youtube_shorts",
+          "youtube_policy",
+          "youtube_disclosure"
+        ],
+        "scope": "Applicable selected destination; external verification required",
+        "verification": "unverified_until_independent_check"
+      },
+      {
+        "id": "submission_readiness_4",
+        "domain": "submission_readiness",
+        "label": "Check current Shorts classification, music rights, applicable disclosures, audience settings and channel policies; do not promise monetization.",
+        "source_ids": [
+          "youtube_shorts",
+          "youtube_policy",
+          "youtube_disclosure"
+        ],
+        "scope": "Applicable selected destination; external verification required",
+        "verification": "unverified_until_independent_check"
+      },
+      {
+        "id": "technical_production_1",
+        "domain": "technical_production",
+        "label": "Measure the finished video runtime, orientation and encoding; inspect actual audio/visual assets and upload policy compliance.",
+        "source_ids": [
+          "youtube_shorts",
+          "youtube_policy",
+          "youtube_disclosure"
+        ],
+        "scope": "Applicable selected destination; external verification required",
+        "verification": "unverified_until_independent_check"
+      }
+    ]
+  },
+  "audiobook": {
+    "id": "wbs.publisher.audiobook",
+    "version": "1.1.0",
+    "format_id": "audiobook",
+    "name": "Audiobook",
+    "criteria": [
+      {
+        "id": "narrative_effectiveness_and_structure",
+        "label": "Narrative effectiveness and structure",
+        "weight": 15,
+        "assessment_guidance": "Evaluate coherent narration-ready organization appropriate to fiction, nonfiction, instructional, reference or dramatic audio.",
+        "source_ids": [
+          "acx_notes"
+        ],
+        "source_relationship": "WBS editorial operationalization informed by scoped professional guidance; exact weights are not prescribed by these sources."
+      },
+      {
+        "id": "character_development",
+        "label": "Character development",
+        "weight": 10,
+        "assessment_guidance": "Evaluate characters only where the saved audiobook subtype includes a character-driven narrative. Explicit non-narrative instructional/reference works may exclude this whole criterion.",
+        "source_ids": [
+          "acx_notes"
+        ],
+        "source_relationship": "WBS editorial operationalization informed by scoped professional guidance; exact weights are not prescribed by these sources."
+      },
+      {
+        "id": "narration_quality_and_listening_flow",
+        "label": "Script narratability and listening clarity",
+        "weight": 20,
+        "assessment_guidance": "Evaluate script narratability, clarity for listening and oral flow, not actual vocal performance, mastering or recording quality.",
+        "source_ids": [
+          "acx_notes"
+        ],
+        "source_relationship": "WBS editorial operationalization informed by scoped professional guidance; exact weights are not prescribed by these sources."
+      },
+      {
+        "id": "dialogue_and_character_voice",
+        "label": "Dialogue and character voice",
+        "weight": 15,
+        "assessment_guidance": "Evaluate dialogue and character differentiation where intended; explicitly dialogue-free non-narrative works may exclude this criterion.",
+        "source_ids": [
+          "acx_notes"
+        ],
+        "source_relationship": "WBS editorial operationalization informed by scoped professional guidance; exact weights are not prescribed by these sources."
+      },
+      {
+        "id": "dramatic_pacing_and_listener_engagement",
+        "label": "Listening pace and engagement appropriate to genre",
+        "weight": 15,
+        "assessment_guidance": "Evaluate listening pace and signposting appropriate to genre; nonfiction need not create dramatic conflict.",
+        "source_ids": [
+          "acx_notes"
+        ],
+        "source_relationship": "WBS editorial operationalization informed by scoped professional guidance; exact weights are not prescribed by these sources."
+      },
+      {
+        "id": "audio_enhancement_cue_effectiveness",
+        "label": "Audio enhancement cue effectiveness",
+        "weight": 10,
+        "assessment_guidance": "Evaluate any intentionally planned enhancement cues. Explicit narration-only settings exclude this optional criterion; missing required planned cues remain a weakness.",
+        "source_ids": [
+          "acx_notes"
+        ],
+        "source_relationship": "WBS editorial operationalization informed by scoped professional guidance; exact weights are not prescribed by these sources."
+      },
+      {
+        "id": "emotional_and_atmospheric_effectiveness",
+        "label": "Tone and emotional or intellectual engagement",
+        "weight": 10,
+        "assessment_guidance": "Evaluate tone and appropriate emotional or intellectual engagement; instructional material need not manufacture fictional atmosphere.",
+        "source_ids": [
+          "acx_notes"
+        ],
+        "source_relationship": "WBS editorial operationalization informed by scoped professional guidance; exact weights are not prescribed by these sources."
+      },
+      {
+        "id": "professional_audiobook_manuscript_formatting",
+        "label": "Professional audiobook manuscript formatting",
+        "weight": 5,
+        "assessment_guidance": "Evaluate clean production text, headings, pronunciation preparation where needed and useful narrator guidance. A prose audiobook need not repeat speaker labels on every paragraph.",
+        "source_ids": [
+          "acx_notes"
+        ],
+        "source_relationship": "WBS editorial operationalization informed by scoped professional guidance; exact weights are not prescribed by these sources."
+      }
+    ],
+    "instructions": "Evaluate the manuscript as a spoken-word listening experience.\n\nConsider narration flow, character differentiation, dialogue effectiveness, listening comprehension and dramatic pacing.\n\nEvaluate audio enhancement cues where applicable. Do not penalize projects intentionally excluding sound effects or music.\n\nRespect established series continuity.\n\nDo not represent manuscript evaluation as an assessment of recorded audio.\n\nSOURCE-GROUNDED CORRECTIONS:\nACX finished-audio requirements are separate from editorial quality. Do not penalize nonfiction for absent fictional characters or dialogue, or require music/SFX in narration-only work. Native saved Nonfiction genre without a character-voice plan excludes optional character/dialogue criteria unless dramatized; assess real voices and subject clarity through the listening criteria. Native narration-only source mode excludes unplanned optional enhancements.",
+    "market": [
+      "Intended listeners.",
+      "Audiobook genre suitability.",
+      "Narration and performance requirements.",
+      "Estimated recording duration.",
+      "Audio production considerations.",
+      "Distribution suitability.",
+      "Series potential."
+    ],
+    "checklist": [
+      "Identify the intended publisher, agent, competition or platform and check its current eligibility and submission window.",
+      "Verify applicable rights, prior-publication, simultaneous-submission and AI-use or disclosure rules; author assertions alone are not independent clearance.",
+      "Confirm the recipient-specific length, file format, anonymity, cover letter and supporting material requirements; no universal synopsis package is assumed.",
+      "Confirm audio rights, distribution destination, credits and narration authorization; manuscript review is not ACX audio acceptance."
+    ],
+    "professional_requirements": [
+      "Identify the intended publisher, agent, competition or platform and check its current eligibility and submission window.",
+      "Verify applicable rights, prior-publication, simultaneous-submission and AI-use or disclosure rules; author assertions alone are not independent clearance.",
+      "Confirm the recipient-specific length, file format, anonymity, cover letter and supporting material requirements; no universal synopsis package is assumed.",
+      "Confirm audio rights, distribution destination, credits and narration authorization; manuscript review is not ACX audio acceptance."
+    ],
+    "editorial_recommendation_focus": [
+      "Narrative effectiveness and structure",
+      "Character development",
+      "Script narratability and listening clarity",
+      "Dialogue and character voice",
+      "Listening pace and engagement appropriate to genre",
+      "Audio enhancement cue effectiveness",
+      "Tone and emotional or intellectual engagement",
+      "Professional audiobook manuscript formatting"
+    ],
+    "weighting_basis": "WBS methodology: owner-authorized weights and score thresholds; not an independently validated industry standard.",
+    "source_ids": [
+      "acx_notes",
+      "acx_specs"
+    ],
+    "compliance_requirements": [
+      {
+        "id": "submission_readiness_1",
+        "domain": "submission_readiness",
+        "label": "Identify the intended publisher, agent, competition or platform and check its current eligibility and submission window.",
+        "source_ids": [
+          "acx_specs"
+        ],
+        "scope": "Applicable selected destination; external verification required",
+        "verification": "unverified_until_independent_check"
+      },
+      {
+        "id": "submission_readiness_2",
+        "domain": "submission_readiness",
+        "label": "Verify applicable rights, prior-publication, simultaneous-submission and AI-use or disclosure rules; author assertions alone are not independent clearance.",
+        "source_ids": [
+          "acx_specs"
+        ],
+        "scope": "Applicable selected destination; external verification required",
+        "verification": "unverified_until_independent_check"
+      },
+      {
+        "id": "submission_readiness_3",
+        "domain": "submission_readiness",
+        "label": "Confirm the recipient-specific length, file format, anonymity, cover letter and supporting material requirements; no universal synopsis package is assumed.",
+        "source_ids": [
+          "acx_specs"
+        ],
+        "scope": "Applicable selected destination; external verification required",
+        "verification": "unverified_until_independent_check"
+      },
+      {
+        "id": "submission_readiness_4",
+        "domain": "submission_readiness",
+        "label": "Confirm audio rights, distribution destination, credits and narration authorization; manuscript review is not ACX audio acceptance.",
+        "source_ids": [
+          "acx_specs"
+        ],
+        "scope": "Applicable selected destination; external verification required",
+        "verification": "unverified_until_independent_check"
+      },
+      {
+        "id": "technical_production_1",
+        "domain": "technical_production",
+        "label": "ACX audio: MP3, constant bitrate at least 192 kbps, 44.1 kHz; consistent mono or stereo throughout.",
+        "source_ids": [
+          "acx_specs"
+        ],
+        "scope": "Applicable selected destination; external verification required",
+        "verification": "unverified_until_independent_check"
+      },
+      {
+        "id": "technical_production_2",
+        "domain": "technical_production",
+        "label": "ACX audio: each file RMS -23 to -18 dB; peak no higher than -3 dB; noise floor no higher than -60 dB RMS.",
+        "source_ids": [
+          "acx_specs"
+        ],
+        "scope": "Applicable selected destination; external verification required",
+        "verification": "unverified_until_independent_check"
+      },
+      {
+        "id": "technical_production_3",
+        "domain": "technical_production",
+        "label": "ACX audio: room tone must not exceed 5 seconds at either end; 1–5 seconds is the recommended range, not a compulsory minimum.",
+        "source_ids": [
+          "acx_specs"
+        ],
+        "scope": "Applicable selected destination; external verification required",
+        "verification": "unverified_until_independent_check"
+      },
+      {
+        "id": "technical_production_4",
+        "domain": "technical_production",
+        "label": "ACX delivery: one chapter/section per file, at most 120 minutes each; separate opening/closing credits, section headers and standard US alphanumeric filenames.",
+        "source_ids": [
+          "acx_specs"
+        ],
+        "scope": "Applicable selected destination; external verification required",
+        "verification": "unverified_until_independent_check"
+      },
+      {
+        "id": "technical_production_5",
+        "domain": "technical_production",
+        "label": "ACX content: opening credits match title, authors and narrators; closing indicates finality; sample from the audiobook is at most 5 minutes and excludes explicit material.",
+        "source_ids": [
+          "acx_specs"
+        ],
+        "scope": "Applicable selected destination; external verification required",
+        "verification": "unverified_until_independent_check"
+      },
+      {
+        "id": "technical_production_6",
+        "domain": "technical_production",
+        "label": "ACX narration: human narration unless specifically authorized otherwise; check actual authorization and current destination rules. Actual sound consistency and extraneous-noise review require listening.",
+        "source_ids": [
+          "acx_specs"
+        ],
+        "scope": "Applicable selected destination; external verification required",
+        "verification": "unverified_until_independent_check"
+      }
+    ]
+  },
+  "childrens_picture_book": {
+    "id": "wbs.publisher.childrens_picture_book",
+    "version": "1.1.0",
+    "format_id": "childrens_picture_book",
+    "name": "Children’s Picture Book",
+    "criteria": [
+      {
+        "id": "target_age_appropriateness",
+        "label": "Target-age appropriateness",
+        "weight": 15,
+        "assessment_guidance": "Evaluate suitability for the saved target age and reading context, not an invented default age.",
+        "source_ids": [
+          "scbwi"
+        ],
+        "source_relationship": "WBS editorial operationalization informed by scoped professional guidance; exact weights are not prescribed by these sources."
+      },
+      {
+        "id": "story_originality_and_appeal",
+        "label": "Story originality and appeal",
+        "weight": 15,
+        "assessment_guidance": "Evaluate appeal and coherent purpose appropriate to narrative, concept or nonfiction picture books.",
+        "source_ids": [
+          "scbwi"
+        ],
+        "source_relationship": "WBS editorial operationalization informed by scoped professional guidance; exact weights are not prescribed by these sources."
+      },
+      {
+        "id": "language_clarity_and_reading_level",
+        "label": "Language clarity and reading level",
+        "weight": 15,
+        "assessment_guidance": "Evaluate language clarity and reading demands for the intended adult-supported or independent reading context.",
+        "source_ids": [
+          "scbwi"
+        ],
+        "source_relationship": "WBS editorial operationalization informed by scoped professional guidance; exact weights are not prescribed by these sources."
+      },
+      {
+        "id": "read_aloud_rhythm_and_effectiveness",
+        "label": "Read-aloud rhythm and effectiveness",
+        "weight": 15,
+        "assessment_guidance": "Evaluate oral readability and purposeful sound; rhyme is optional.",
+        "source_ids": [
+          "scbwi"
+        ],
+        "source_relationship": "WBS editorial operationalization informed by scoped professional guidance; exact weights are not prescribed by these sources."
+      },
+      {
+        "id": "character_and_emotional_engagement",
+        "label": "Character and emotional engagement",
+        "weight": 10,
+        "assessment_guidance": "Evaluate emotional or intellectual connection appropriate to the type of book; concept and nonfiction books need not have fictional character arcs.",
+        "source_ids": [
+          "scbwi"
+        ],
+        "source_relationship": "WBS editorial operationalization informed by scoped professional guidance; exact weights are not prescribed by these sources."
+      },
+      {
+        "id": "page_turn_effectiveness",
+        "label": "Page-turn effectiveness",
+        "weight": 10,
+        "assessment_guidance": "Evaluate proposed page-turn opportunities and pacing, using saved turns if supplied. Author-only submissions need not have a final imposed pagination.",
+        "source_ids": [
+          "scbwi"
+        ],
+        "source_relationship": "WBS editorial operationalization informed by scoped professional guidance; exact weights are not prescribed by these sources."
+      },
+      {
+        "id": "text_and_illustration_relationship",
+        "label": "Text and illustration relationship",
+        "weight": 15,
+        "assessment_guidance": "Evaluate room for illustration to complement or add meaning; notes and placeholders can demonstrate intent but not finished artwork quality.",
+        "source_ids": [
+          "scbwi"
+        ],
+        "source_relationship": "WBS editorial operationalization informed by scoped professional guidance; exact weights are not prescribed by these sources."
+      },
+      {
+        "id": "page_structure_and_manuscript_presentation",
+        "label": "Story flow and manuscript presentation",
+        "weight": 5,
+        "assessment_guidance": "Evaluate readable story flow and page planning where provided. Exact dimensions, selected page count and assigned production layouts are WBS production checks, not universal author-only publisher requirements.",
+        "source_ids": [
+          "scbwi"
+        ],
+        "source_relationship": "WBS editorial operationalization informed by scoped professional guidance; exact weights are not prescribed by these sources."
+      }
+    ],
+    "instructions": "Evaluate the manuscript against its selected reading age, reading level and book structure.\n\nReview actual saved page turns, selected book dimensions, active page count and illustration layout assignments.\n\nEvaluate whether text distribution and illustration placeholders support the story.\n\nDo not require completed illustrations.\n\nDo not penalize illustration placeholders.\n\nPreserve the approved illustration-ready manuscript workflow.\n\nSOURCE-GROUNDED CORRECTIONS:\nPreserve the approved WBS Stage 3 layout workflow and assignments. Distinguish text-only acquisition submissions, author-illustrator dummies and final production. Never require one universal 16/32-page count for publisher eligibility.",
+    "market": [
+      "Intended reading age.",
+      "Parent and caregiver appeal.",
+      "Read-aloud suitability.",
+      "Children's publishing positioning.",
+      "Educational or emotional value.",
+      "Illustration requirements."
+    ],
+    "checklist": [
+      "Identify the intended publisher, agent, competition or platform and check its current eligibility and submission window.",
+      "Verify applicable rights, prior-publication, simultaneous-submission and AI-use or disclosure rules; author assertions alone are not independent clearance.",
+      "Confirm the recipient-specific length, file format, anonymity, cover letter and supporting material requirements; no universal synopsis package is assumed.",
+      "Distinguish author-only full-text submission from author-illustrator dummy or WBS production package; dimensions and finished art are not universally required."
+    ],
+    "professional_requirements": [
+      "Identify the intended publisher, agent, competition or platform and check its current eligibility and submission window.",
+      "Verify applicable rights, prior-publication, simultaneous-submission and AI-use or disclosure rules; author assertions alone are not independent clearance.",
+      "Confirm the recipient-specific length, file format, anonymity, cover letter and supporting material requirements; no universal synopsis package is assumed.",
+      "Distinguish author-only full-text submission from author-illustrator dummy or WBS production package; dimensions and finished art are not universally required."
+    ],
+    "editorial_recommendation_focus": [
+      "Target-age appropriateness",
+      "Story originality and appeal",
+      "Language clarity and reading level",
+      "Read-aloud rhythm and effectiveness",
+      "Character and emotional engagement",
+      "Page-turn effectiveness",
+      "Text and illustration relationship",
+      "Story flow and manuscript presentation"
+    ],
+    "weighting_basis": "WBS methodology: owner-authorized weights and score thresholds; not an independently validated industry standard.",
+    "source_ids": [
+      "scbwi",
+      "dha"
+    ],
+    "compliance_requirements": [
+      {
+        "id": "submission_readiness_1",
+        "domain": "submission_readiness",
+        "label": "Identify the intended publisher, agent, competition or platform and check its current eligibility and submission window.",
+        "source_ids": [
+          "dha"
+        ],
+        "scope": "Applicable selected destination; external verification required",
+        "verification": "unverified_until_independent_check"
+      },
+      {
+        "id": "submission_readiness_2",
+        "domain": "submission_readiness",
+        "label": "Verify applicable rights, prior-publication, simultaneous-submission and AI-use or disclosure rules; author assertions alone are not independent clearance.",
+        "source_ids": [
+          "dha"
+        ],
+        "scope": "Applicable selected destination; external verification required",
+        "verification": "unverified_until_independent_check"
+      },
+      {
+        "id": "submission_readiness_3",
+        "domain": "submission_readiness",
+        "label": "Confirm the recipient-specific length, file format, anonymity, cover letter and supporting material requirements; no universal synopsis package is assumed.",
+        "source_ids": [
+          "dha"
+        ],
+        "scope": "Applicable selected destination; external verification required",
+        "verification": "unverified_until_independent_check"
+      },
+      {
+        "id": "submission_readiness_4",
+        "domain": "submission_readiness",
+        "label": "Distinguish author-only full-text submission from author-illustrator dummy or WBS production package; dimensions and finished art are not universally required.",
+        "source_ids": [
+          "dha"
+        ],
+        "scope": "Applicable selected destination; external verification required",
+        "verification": "unverified_until_independent_check"
+      },
+      {
+        "id": "technical_production_1",
+        "domain": "technical_production",
+        "label": "WBS production only: verify saved dimensions, page count, author page turns, illustration assignments and final DOCX/PDF against the approved Stage 3 plan and Stage 4 corrections. Do not impose this package on author-only acquisition submissions.",
+        "source_ids": [
+          "dha"
+        ],
+        "scope": "WBS production workflow; recipient requirements separately scoped",
+        "verification": "unverified_until_independent_check"
+      }
+    ]
+  },
+  "podcast_script": {
+    "id": "wbs.publisher.podcast_script",
+    "version": "1.1.0",
+    "format_id": "podcast_script",
+    "name": "Podcast Script",
+    "criteria": [
+      {
+        "id": "subject_relevance_and_originality",
+        "label": "Subject relevance and originality",
+        "weight": 15,
+        "assessment_guidance": "Evaluate clear purpose and relevant subject treatment for the declared episode type.",
+        "source_ids": [
+          "sjn"
+        ],
+        "source_relationship": "WBS editorial operationalization informed by scoped professional guidance; exact weights are not prescribed by these sources."
+      },
+      {
+        "id": "opening_hook_and_introduction",
+        "label": "Opening hook and introduction",
+        "weight": 10,
+        "assessment_guidance": "Evaluate an introduction that orients the listener and establishes the episode purpose.",
+        "source_ids": [
+          "sjn"
+        ],
+        "source_relationship": "WBS editorial operationalization informed by scoped professional guidance; exact weights are not prescribed by these sources."
+      },
+      {
+        "id": "episode_structure_and_progression",
+        "label": "Episode structure and progression",
+        "weight": 15,
+        "assessment_guidance": "Evaluate coherent audio structure appropriate to solo, interview, discussion, fiction or reported material.",
+        "source_ids": [
+          "sjn"
+        ],
+        "source_relationship": "WBS editorial operationalization informed by scoped professional guidance; exact weights are not prescribed by these sources."
+      },
+      {
+        "id": "host_presentation_and_conversational_flow",
+        "label": "Host presentation and conversational flow",
+        "weight": 15,
+        "assessment_guidance": "Evaluate language written for the ear and clear speaker roles; solo episodes do not need guests and interviews need not invent unscripted answers.",
+        "source_ids": [
+          "sjn"
+        ],
+        "source_relationship": "WBS editorial operationalization informed by scoped professional guidance; exact weights are not prescribed by these sources."
+      },
+      {
+        "id": "information_clarity_and_internal_consistency",
+        "label": "Information clarity and internal consistency",
+        "weight": 15,
+        "assessment_guidance": "Evaluate clarity, attribution and internal consistency. External factual truth requires independently checked sources; plausible or consistent statements are not verified facts.",
+        "source_ids": [
+          "sjn"
+        ],
+        "source_relationship": "WBS editorial operationalization informed by scoped professional guidance; exact weights are not prescribed by these sources."
+      },
+      {
+        "id": "listener_engagement_and_pacing",
+        "label": "Listener engagement and pacing",
+        "weight": 15,
+        "assessment_guidance": "Evaluate planned listening pace against the saved target duration; actual audience retention and delivered duration require production evidence.",
+        "source_ids": [
+          "sjn"
+        ],
+        "source_relationship": "WBS editorial operationalization informed by scoped professional guidance; exact weights are not prescribed by these sources."
+      },
+      {
+        "id": "transitions_and_closing_effectiveness",
+        "label": "Transitions and closing effectiveness",
+        "weight": 10,
+        "assessment_guidance": "Evaluate purposeful transitions, signposting and closing appropriate to format.",
+        "source_ids": [
+          "sjn"
+        ],
+        "source_relationship": "WBS editorial operationalization informed by scoped professional guidance; exact weights are not prescribed by these sources."
+      },
+      {
+        "id": "professional_recording_script_presentation",
+        "label": "Professional recording-script presentation",
+        "weight": 5,
+        "assessment_guidance": "Evaluate recording-ready instructions or interview outline as appropriate; rights, guest consent, sponsorship, content labelling, disclosure and feed compliance are separate.",
+        "source_ids": [
+          "sjn"
+        ],
+        "source_relationship": "WBS editorial operationalization informed by scoped professional guidance; exact weights are not prescribed by these sources."
+      }
+    ],
+    "instructions": "Distinguish between interview, discussion, documentary, educational and solo-host formats.\n\nDo not require guest interaction in a solo-host podcast.\n\nEvaluate internal factual consistency without falsely claiming independent fact verification.\n\nDo not represent script evaluation as an assessment of recorded audio.\n\nSOURCE-GROUNDED CORRECTIONS:\nSolutions-journalism examples are not universal podcast structure rules. Treat missing fact-check support, interview permissions or applicable disclosures as evidence gaps; never fabricate verification.",
+    "market": [
+      "Intended listeners.",
+      "Subject positioning.",
+      "Episode relevance.",
+      "Series potential.",
+      "Recording and production considerations.",
+      "Distribution suitability."
+    ],
+    "checklist": [
+      "Identify the intended publisher, agent, competition or platform and check its current eligibility and submission window.",
+      "Verify applicable rights, prior-publication, simultaneous-submission and AI-use or disclosure rules; author assertions alone are not independent clearance.",
+      "Confirm the recipient-specific length, file format, anonymity, cover letter and supporting material requirements; no universal synopsis package is assumed.",
+      "Review factual sources, contributor consent, music/excerpt rights, sponsorship and applicable content or AI disclosures for the selected destination."
+    ],
+    "professional_requirements": [
+      "Identify the intended publisher, agent, competition or platform and check its current eligibility and submission window.",
+      "Verify applicable rights, prior-publication, simultaneous-submission and AI-use or disclosure rules; author assertions alone are not independent clearance.",
+      "Confirm the recipient-specific length, file format, anonymity, cover letter and supporting material requirements; no universal synopsis package is assumed.",
+      "Review factual sources, contributor consent, music/excerpt rights, sponsorship and applicable content or AI disclosures for the selected destination."
+    ],
+    "editorial_recommendation_focus": [
+      "Subject relevance and originality",
+      "Opening hook and introduction",
+      "Episode structure and progression",
+      "Host presentation and conversational flow",
+      "Information clarity and internal consistency",
+      "Listener engagement and pacing",
+      "Transitions and closing effectiveness",
+      "Professional recording-script presentation"
+    ],
+    "weighting_basis": "WBS methodology: owner-authorized weights and score thresholds; not an independently validated industry standard.",
+    "source_ids": [
+      "sjn",
+      "apple_content",
+      "apple_feed"
+    ],
+    "compliance_requirements": [
+      {
+        "id": "submission_readiness_1",
+        "domain": "submission_readiness",
+        "label": "Identify the intended publisher, agent, competition or platform and check its current eligibility and submission window.",
+        "source_ids": [
+          "apple_content",
+          "apple_feed"
+        ],
+        "scope": "Applicable selected destination; external verification required",
+        "verification": "unverified_until_independent_check"
+      },
+      {
+        "id": "submission_readiness_2",
+        "domain": "submission_readiness",
+        "label": "Verify applicable rights, prior-publication, simultaneous-submission and AI-use or disclosure rules; author assertions alone are not independent clearance.",
+        "source_ids": [
+          "apple_content",
+          "apple_feed"
+        ],
+        "scope": "Applicable selected destination; external verification required",
+        "verification": "unverified_until_independent_check"
+      },
+      {
+        "id": "submission_readiness_3",
+        "domain": "submission_readiness",
+        "label": "Confirm the recipient-specific length, file format, anonymity, cover letter and supporting material requirements; no universal synopsis package is assumed.",
+        "source_ids": [
+          "apple_content",
+          "apple_feed"
+        ],
+        "scope": "Applicable selected destination; external verification required",
+        "verification": "unverified_until_independent_check"
+      },
+      {
+        "id": "submission_readiness_4",
+        "domain": "submission_readiness",
+        "label": "Review factual sources, contributor consent, music/excerpt rights, sponsorship and applicable content or AI disclosures for the selected destination.",
+        "source_ids": [
+          "apple_content",
+          "apple_feed"
+        ],
+        "scope": "Applicable selected destination; external verification required",
+        "verification": "unverified_until_independent_check"
+      },
+      {
+        "id": "technical_production_1",
+        "domain": "technical_production",
+        "label": "Validate actual audio, artwork, metadata and hosted RSS feed; Apple requirements cannot be proven by a recording script.",
+        "source_ids": [
+          "apple_content",
+          "apple_feed"
+        ],
+        "scope": "Applicable selected destination; external verification required",
+        "verification": "unverified_until_independent_check"
+      }
+    ]
+  },
+  "biography_memoir": {
+    "id": "wbs.publisher.biography_memoir",
+    "version": "1.1.0",
+    "format_id": "biography_memoir",
+    "name": "Biography / Autobiography / Memoir",
+    "criteria": [
+      {
+        "id": "subject_significance_and_narrative_purpose",
+        "label": "Subject significance and narrative purpose",
+        "weight": 10,
+        "assessment_guidance": "Evaluate clear biographical or memoir purpose and intended readership without requiring celebrity status.",
+        "source_ids": [
+          "oha",
+          "authors_guild"
+        ],
+        "source_relationship": "WBS editorial operationalization informed by scoped professional guidance; exact weights are not prescribed by these sources."
+      },
+      {
+        "id": "chronological_and_structural_coherence",
+        "label": "Chronological and structural coherence",
+        "weight": 15,
+        "assessment_guidance": "Evaluate coherent chronology or intentionally nonlinear organization; a linear timeline is not mandatory.",
+        "source_ids": [
+          "oha",
+          "authors_guild"
+        ],
+        "source_relationship": "WBS editorial operationalization informed by scoped professional guidance; exact weights are not prescribed by these sources."
+      },
+      {
+        "id": "factual_consistency_and_source_transparency",
+        "label": "Factual consistency and source transparency",
+        "weight": 20,
+        "assessment_guidance": "Evaluate source transparency and internal factual consistency, explicitly distinguishing documents, recollection, inference, disputed facts and reconstructed dialogue. External truth remains unverified without checking sources.",
+        "source_ids": [
+          "oha",
+          "authors_guild"
+        ],
+        "source_relationship": "WBS editorial operationalization informed by scoped professional guidance; exact weights are not prescribed by these sources."
+      },
+      {
+        "id": "character_and_personal_development",
+        "label": "Character and personal development",
+        "weight": 10,
+        "assessment_guidance": "Evaluate portrayal and personal development appropriate to documented biography or reflective memoir, not invented fictional arcs.",
+        "source_ids": [
+          "oha",
+          "authors_guild"
+        ],
+        "source_relationship": "WBS editorial operationalization informed by scoped professional guidance; exact weights are not prescribed by these sources."
+      },
+      {
+        "id": "narrative_voice_and_authenticity",
+        "label": "Narrative voice and authenticity",
+        "weight": 15,
+        "assessment_guidance": "Evaluate a credible, intentional voice appropriate to the saved life-writing type; do not equate confidence with authenticity.",
+        "source_ids": [
+          "oha",
+          "authors_guild"
+        ],
+        "source_relationship": "WBS editorial operationalization informed by scoped professional guidance; exact weights are not prescribed by these sources."
+      },
+      {
+        "id": "emotional_engagement",
+        "label": "Emotional engagement",
+        "weight": 10,
+        "assessment_guidance": "Evaluate meaningful reader connection without rewarding sensationalism or unsupported allegations.",
+        "source_ids": [
+          "oha",
+          "authors_guild"
+        ],
+        "source_relationship": "WBS editorial operationalization informed by scoped professional guidance; exact weights are not prescribed by these sources."
+      },
+      {
+        "id": "thematic_depth_and_reflection",
+        "label": "Thematic depth and reflection",
+        "weight": 10,
+        "assessment_guidance": "Evaluate thoughtful reflection, context and acknowledgement of uncertainty.",
+        "source_ids": [
+          "oha",
+          "authors_guild"
+        ],
+        "source_relationship": "WBS editorial operationalization informed by scoped professional guidance; exact weights are not prescribed by these sources."
+      },
+      {
+        "id": "ethical_privacy_and_attribution_considerations",
+        "label": "Ethical, privacy and attribution considerations",
+        "weight": 5,
+        "assessment_guidance": "Identify attribution, privacy, consent and rights issues requiring review. A manuscript score cannot confer legal clearance or require permission for every mention of a person.",
+        "source_ids": [
+          "oha",
+          "authors_guild"
+        ],
+        "source_relationship": "WBS editorial operationalization informed by scoped professional guidance; exact weights are not prescribed by these sources."
+      },
+      {
+        "id": "professional_manuscript_presentation",
+        "label": "Professional manuscript presentation",
+        "weight": 5,
+        "assessment_guidance": "Evaluate clear presentation and usable source notes; proposal, complete manuscript, credentials and sample requirements depend on recipient and life-writing subtype.",
+        "source_ids": [
+          "oha",
+          "authors_guild"
+        ],
+        "source_relationship": "WBS editorial operationalization informed by scoped professional guidance; exact weights are not prescribed by these sources."
+      }
+    ],
+    "instructions": "Distinguish between Biography, Autobiography and Memoir according to project configuration.\n\nEvaluate chronology, narrative authenticity, internal factual consistency and the relationship between documented events and personal recollection.\n\nIdentify unsupported factual claims requiring independent verification.\n\nDo not invent historical facts, source material or supporting evidence.\n\nDo not claim legal clearance, historical accuracy or verified permissions unless actually established.\n\nSOURCE-GROUNDED CORRECTIONS:\nOHA guidance applies to oral-history material. Do not certify truth or legal compliance from manuscript citations alone. Serious supported ethics/rights issues remain critical independently of the 5% editorial weight.",
+    "market": [
+      "Subject readership.",
+      "Historical or cultural relevance.",
+      "Memoir and nonfiction positioning.",
+      "Personal-interest readership.",
+      "Educational and documentary potential."
+    ],
+    "checklist": [
+      "Identify the intended publisher, agent, competition or platform and check its current eligibility and submission window.",
+      "Verify applicable rights, prior-publication, simultaneous-submission and AI-use or disclosure rules; author assertions alone are not independent clearance.",
+      "Confirm the recipient-specific length, file format, anonymity, cover letter and supporting material requirements; no universal synopsis package is assumed.",
+      "Review source records, quotation attribution, interview consent and privacy issues; use recipient-specific memoir/biography proposal or manuscript requirements."
+    ],
+    "professional_requirements": [
+      "Identify the intended publisher, agent, competition or platform and check its current eligibility and submission window.",
+      "Verify applicable rights, prior-publication, simultaneous-submission and AI-use or disclosure rules; author assertions alone are not independent clearance.",
+      "Confirm the recipient-specific length, file format, anonymity, cover letter and supporting material requirements; no universal synopsis package is assumed.",
+      "Review source records, quotation attribution, interview consent and privacy issues; use recipient-specific memoir/biography proposal or manuscript requirements."
+    ],
+    "editorial_recommendation_focus": [
+      "Subject significance and narrative purpose",
+      "Chronological and structural coherence",
+      "Factual consistency and source transparency",
+      "Character and personal development",
+      "Narrative voice and authenticity",
+      "Emotional engagement",
+      "Thematic depth and reflection",
+      "Ethical, privacy and attribution considerations",
+      "Professional manuscript presentation"
+    ],
+    "weighting_basis": "WBS methodology: owner-authorized weights and score thresholds; not an independently validated industry standard.",
+    "source_ids": [
+      "oha",
+      "authors_guild",
+      "dha"
+    ],
+    "compliance_requirements": [
+      {
+        "id": "submission_readiness_1",
+        "domain": "submission_readiness",
+        "label": "Identify the intended publisher, agent, competition or platform and check its current eligibility and submission window.",
+        "source_ids": [
+          "dha"
+        ],
+        "scope": "Applicable selected destination; external verification required",
+        "verification": "unverified_until_independent_check"
+      },
+      {
+        "id": "submission_readiness_2",
+        "domain": "submission_readiness",
+        "label": "Verify applicable rights, prior-publication, simultaneous-submission and AI-use or disclosure rules; author assertions alone are not independent clearance.",
+        "source_ids": [
+          "dha"
+        ],
+        "scope": "Applicable selected destination; external verification required",
+        "verification": "unverified_until_independent_check"
+      },
+      {
+        "id": "submission_readiness_3",
+        "domain": "submission_readiness",
+        "label": "Confirm the recipient-specific length, file format, anonymity, cover letter and supporting material requirements; no universal synopsis package is assumed.",
+        "source_ids": [
+          "dha"
+        ],
+        "scope": "Applicable selected destination; external verification required",
+        "verification": "unverified_until_independent_check"
+      },
+      {
+        "id": "submission_readiness_4",
+        "domain": "submission_readiness",
+        "label": "Review source records, quotation attribution, interview consent and privacy issues; use recipient-specific memoir/biography proposal or manuscript requirements.",
+        "source_ids": [
+          "dha"
+        ],
+        "scope": "Applicable selected destination; external verification required",
+        "verification": "unverified_until_independent_check"
+      },
+      {
+        "id": "technical_production_1",
+        "domain": "technical_production",
+        "label": "Inspect final export, notes, citations, references and any permitted image/quotation reproduction against the selected recipient requirements.",
+        "source_ids": [
+          "dha"
+        ],
+        "scope": "Applicable selected destination; external verification required",
+        "verification": "unverified_until_independent_check"
+      }
+    ]
+  },
+  "childrens_interactive_educational": {
+    "id": "wbs.publisher.childrens_interactive_educational",
+    "version": "1.1.0",
+    "format_id": "childrens_interactive_educational",
+    "name": "Children’s Interactive Educational Books",
+    "criteria": [
+      {
+        "id": "age_and_developmental_appropriateness",
+        "label": "Age and developmental appropriateness",
+        "weight": 15,
+        "assessment_guidance": "Evaluate developmental suitability using the saved age, learner context and individual variability; NAEYC early-childhood guidance applies only within its age scope.",
+        "source_ids": [
+          "naeyc",
+          "cast"
+        ],
+        "source_relationship": "WBS editorial operationalization informed by scoped professional guidance; exact weights are not prescribed by these sources."
+      },
+      {
+        "id": "educational_objective_effectiveness",
+        "label": "Learning-objective alignment and opportunity",
+        "weight": 20,
+        "assessment_guidance": "Evaluate objective alignment and plausible learning opportunities, not measured educational effectiveness or accreditation.",
+        "source_ids": [
+          "naeyc",
+          "cast"
+        ],
+        "source_relationship": "WBS editorial operationalization informed by scoped professional guidance; exact weights are not prescribed by these sources."
+      },
+      {
+        "id": "instructional_clarity_and_accuracy",
+        "label": "Instructional clarity and accuracy",
+        "weight": 15,
+        "assessment_guidance": "Evaluate understandable instructions, internal accuracy and source transparency; factual or curricular claims require qualified external verification.",
+        "source_ids": [
+          "naeyc",
+          "cast"
+        ],
+        "source_relationship": "WBS editorial operationalization informed by scoped professional guidance; exact weights are not prescribed by these sources."
+      },
+      {
+        "id": "interactive_activity_effectiveness",
+        "label": "Interactive activity design and usability",
+        "weight": 15,
+        "assessment_guidance": "Evaluate meaningful, usable activities aligned with objectives, including open-ended exploration and multiple valid responses.",
+        "source_ids": [
+          "naeyc",
+          "cast"
+        ],
+        "source_relationship": "WBS editorial operationalization informed by scoped professional guidance; exact weights are not prescribed by these sources."
+      },
+      {
+        "id": "engagement_and_motivation",
+        "label": "Engagement and motivation",
+        "weight": 10,
+        "assessment_guidance": "Evaluate appropriate motivation, agency, meaningful engagement and play where suitable.",
+        "source_ids": [
+          "naeyc",
+          "cast"
+        ],
+        "source_relationship": "WBS editorial operationalization informed by scoped professional guidance; exact weights are not prescribed by these sources."
+      },
+      {
+        "id": "learning_progression_and_reinforcement",
+        "label": "Learning progression and reinforcement",
+        "weight": 10,
+        "assessment_guidance": "Evaluate coherent progression, scaffolding, practice and feedback appropriate to learners.",
+        "source_ids": [
+          "naeyc",
+          "cast"
+        ],
+        "source_relationship": "WBS editorial operationalization informed by scoped professional guidance; exact weights are not prescribed by these sources."
+      },
+      {
+        "id": "accessibility_and_inclusive_presentation",
+        "label": "Accessibility and inclusive presentation",
+        "weight": 5,
+        "assessment_guidance": "Evaluate barriers and inclusive options using UDL engagement, representation, action and expression; this is not accessibility certification.",
+        "source_ids": [
+          "naeyc",
+          "cast"
+        ],
+        "source_relationship": "WBS editorial operationalization informed by scoped professional guidance; exact weights are not prescribed by these sources."
+      },
+      {
+        "id": "child_safety_and_emotional_suitability",
+        "label": "Child safety and emotional suitability",
+        "weight": 5,
+        "assessment_guidance": "Identify physical and emotional hazards, supervision needs and age suitability. Serious safety concerns must be flagged as critical and cannot be offset by high craft scores.",
+        "source_ids": [
+          "naeyc",
+          "cast"
+        ],
+        "source_relationship": "WBS editorial operationalization informed by scoped professional guidance; exact weights are not prescribed by these sources."
+      },
+      {
+        "id": "professional_educational_manuscript_presentation",
+        "label": "Professional educational manuscript presentation",
+        "weight": 5,
+        "assessment_guidance": "Evaluate clear learning units, guidance and answers where appropriate. Open-ended tasks do not require a single answer key; publisher packages and standards mapping are recipient-specific.",
+        "source_ids": [
+          "naeyc",
+          "cast"
+        ],
+        "source_relationship": "WBS editorial operationalization informed by scoped professional guidance; exact weights are not prescribed by these sources."
+      }
+    ],
+    "instructions": "Evaluate the manuscript according to its selected age group and educational objectives.\n\nConsider instructional progression, activity instructions, comprehension, learning reinforcement and developmental suitability.\n\nIdentify educational inaccuracies or inappropriate activities requiring professional review.\n\nDo not claim verified educational outcomes or curriculum accreditation.\n\nDo not apply conventional fictional storytelling criteria.\n\nSOURCE-GROUNDED CORRECTIONS:\nUse the actual subject, age, learner needs and claimed curriculum jurisdiction. Do not invent standards alignment, classroom testing, learning gains, accreditation or expert review. Severe safety/accessibility deficiencies cannot be averaged away.",
+    "market": [
+      "Intended age group.",
+      "Parent and educator suitability.",
+      "Educational subject positioning.",
+      "Activity-book market suitability.",
+      "Home and classroom application."
+    ],
+    "checklist": [
+      "Identify the intended publisher, agent, competition or platform and check its current eligibility and submission window.",
+      "Verify applicable rights, prior-publication, simultaneous-submission and AI-use or disclosure rules; author assertions alone are not independent clearance.",
+      "Confirm the recipient-specific length, file format, anonymity, cover letter and supporting material requirements; no universal synopsis package is assumed.",
+      "Identify age, subject and any claimed curriculum jurisdiction; independently review factual accuracy, safety, accessibility and requested publisher evidence."
+    ],
+    "professional_requirements": [
+      "Identify the intended publisher, agent, competition or platform and check its current eligibility and submission window.",
+      "Verify applicable rights, prior-publication, simultaneous-submission and AI-use or disclosure rules; author assertions alone are not independent clearance.",
+      "Confirm the recipient-specific length, file format, anonymity, cover letter and supporting material requirements; no universal synopsis package is assumed.",
+      "Identify age, subject and any claimed curriculum jurisdiction; independently review factual accuracy, safety, accessibility and requested publisher evidence."
+    ],
+    "editorial_recommendation_focus": [
+      "Age and developmental appropriateness",
+      "Learning-objective alignment and opportunity",
+      "Instructional clarity and accuracy",
+      "Interactive activity design and usability",
+      "Engagement and motivation",
+      "Learning progression and reinforcement",
+      "Accessibility and inclusive presentation",
+      "Child safety and emotional suitability",
+      "Professional educational manuscript presentation"
+    ],
+    "weighting_basis": "WBS methodology: owner-authorized weights and score thresholds; not an independently validated industry standard.",
+    "source_ids": [
+      "naeyc",
+      "cast",
+      "tcr"
+    ],
+    "compliance_requirements": [
+      {
+        "id": "submission_readiness_1",
+        "domain": "submission_readiness",
+        "label": "Identify the intended publisher, agent, competition or platform and check its current eligibility and submission window.",
+        "source_ids": [
+          "tcr"
+        ],
+        "scope": "Applicable selected destination; external verification required",
+        "verification": "unverified_until_independent_check"
+      },
+      {
+        "id": "submission_readiness_2",
+        "domain": "submission_readiness",
+        "label": "Verify applicable rights, prior-publication, simultaneous-submission and AI-use or disclosure rules; author assertions alone are not independent clearance.",
+        "source_ids": [
+          "tcr"
+        ],
+        "scope": "Applicable selected destination; external verification required",
+        "verification": "unverified_until_independent_check"
+      },
+      {
+        "id": "submission_readiness_3",
+        "domain": "submission_readiness",
+        "label": "Confirm the recipient-specific length, file format, anonymity, cover letter and supporting material requirements; no universal synopsis package is assumed.",
+        "source_ids": [
+          "tcr"
+        ],
+        "scope": "Applicable selected destination; external verification required",
+        "verification": "unverified_until_independent_check"
+      },
+      {
+        "id": "submission_readiness_4",
+        "domain": "submission_readiness",
+        "label": "Identify age, subject and any claimed curriculum jurisdiction; independently review factual accuracy, safety, accessibility and requested publisher evidence.",
+        "source_ids": [
+          "tcr"
+        ],
+        "scope": "Applicable selected destination; external verification required",
+        "verification": "unverified_until_independent_check"
+      },
+      {
+        "id": "technical_production_1",
+        "domain": "technical_production",
+        "label": "Inspect actual print/digital activity usability and accessibility; qualified safety/factual review and learner testing remain separate from manuscript assessment.",
+        "source_ids": [
+          "tcr"
+        ],
+        "scope": "Applicable selected destination; external verification required",
+        "verification": "unverified_until_independent_check"
+      }
+    ]
+  }
+}

@@ -168,7 +168,7 @@ def render_page(st,snapshot,number,text,kind='picture-page',class_name='wbs-manu
     story_html=html.escape(text)
     from core.inline_images import flow_html
     if kind=='picture-page':story_html=flow_html(snapshot,n,text)
-    elif kind=='education-unit':
+    elif kind=='education-unit' and str(n).isdigit():
         from core.manuscript_structure import blocks
         raw_text=blocks(snapshot).get(int(n),'')
         if raw_text and raw_text in text:story_html=html.escape(text).replace(html.escape(raw_text),flow_html(snapshot,n,raw_text),1)

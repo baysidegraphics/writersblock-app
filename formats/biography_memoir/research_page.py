@@ -40,12 +40,21 @@ SECTIONS=(
         ('consent','Permission / consent status','select',('','Not confirmed','Granted','Limited permission','Permission refused')),
         ('source_id','Linked Source ID','text',()),
      )),
+    ('fact_checks','Claim-by-Claim Fact Checks','Fact-Check Record','CLM',
+     'Maintain the existing claim, source and verification records here. Stage 4 reports on the saved records without editing them.',(
+        ('claim_id','Claim ID','text',()),
+        ('claim','Claim to check','area',()),
+        ('source_ids','Linked Source IDs','text',()),
+        ('status','Fact-check status','select',('needs verification','verified','recollection','disputed')),
+        ('notes','Verification / uncertainty notes','area',()),
+     )),
 )
 CONSENT_LABELS={'':'Not specified','Granted':'Written permission granted'}
 FIELD_ROWS={
     'sources':(('source_id','kind'),('title',),('creator','publication_date'),('locator',),('reliability_notes',)),
     'timeline':(('event_id','date'),('event',),('historical_context',),('source_ids','fact_status'),('notes',)),
     'interviews':(('interview_id','interview_date'),('interviewee',),('questions',),('notes',),('quoted_excerpt',),('consent','source_id')),
+    'fact_checks':(('claim_id','status'),('claim',),('source_ids',),('notes',)),
 }
 DATE_GUIDANCE='Use a year, YYYY-MM-DD, unknown or approximate. Explain uncertainty in the relevant notes.'
 FIELD_HELP={

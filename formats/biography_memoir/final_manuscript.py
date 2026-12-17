@@ -25,14 +25,13 @@ def render(context):
         st.info('Printable downloads require the full edition.');return
     count=context.get('count_words',lambda text:len(str(text).split()))(saved.get('current_draft_output') or '')
     st.markdown('<p class="wbs-bio-working-count">Saved Manuscript Word Count: '+str(count)+'</p>',unsafe_allow_html=True)
-    render_preview(st,saved)
+    with st.container(key='wbs_bio_final_manuscript',border=True):
+        render_preview(st,saved)
     if settings(st.session_state)!=settings(saved):
         st.warning('Save the adjusted image layout before downloading.');return
-    from core.image_pdf import download
-    from core.image_pdf import available
-    if available():download(st,build_docx(saved),'biography_memoir','biography_image')
-    with st.container(key='wbs_bio_final_downloads',horizontal=True,horizontal_alignment='center',gap='small'):
-        st.download_button('Download Printable Book (.docx)',data=build_docx(saved),file_name='biography_memoir.docx',mime='application/vnd.openxmlformats-officedocument.wordprocessingml.document',key='biography_memoir_docx')
-        st.download_button('Download Accessible Text (.txt)',data=build_text(saved).encode('utf-8'),file_name='biography_memoir.txt',mime='text/plain',key='biography_memoir_txt')
+    from core.final_downloads import render as downloads,optional_pdf
+    blob=build_docx(saved)
+    downloads(st,blob,build_text(saved).encode('utf-8'),'biography_memoir',docx_key='biography_memoir_docx',txt_key='biography_memoir_txt')
+    optional_pdf(st,blob,'biography_memoir','biography_image')
     st.caption("Includes the timeline, source register, approved interview references and fact-checking appendix. Private interview notes and permission records are excluded.")
     coach(context)

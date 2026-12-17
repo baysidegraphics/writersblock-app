@@ -141,7 +141,7 @@ def render(context):
     _visible_beat = int(_selected_number) if _selected_number else None
     _visible_draft = str(_visible_blocks.get(_visible_beat, _visible_blocks.get(str(_visible_beat), '')) or '').strip() if _visible_beat is not None and isinstance(_visible_blocks, dict) else ''
     _visible_draft = _visible_draft if str(st.session_state.get('current_draft_output') or '').strip() else ''
-    with _source_col:
+    with _source_col,st.container(key='wbs_audiobook_current_work',border=False):
         st.subheader(f'Narration Section {_selected_number} — '+str(context['scene_outline_parts'](_outline_now).get(int(_selected_number),('','', ''))[0] or 'Story text') if _selected_number else 'Full Storyline')
         if not _selected_outline:
             st.info('No scene content is available yet.')
@@ -174,16 +174,17 @@ def render(context):
                 st.info('Scene text is unavailable for this beat.')
         else:
             st.caption('Select an individual beat to read its scene.')
-    with _edit_col:
+        if _visible_draft:st.markdown('<p class="wbs-audio-rewrite-explanation">Editing the existing manuscript scene. Accept Rewrite will replace this scene in the working draft.</p>',unsafe_allow_html=True)
+    with _edit_col,st.container(key='wbs_audiobook_rewrite_panel',border=False):
         st.markdown('#### Script Rewrite Controls')
-        with st.container(key='wbs_audiobook_rewrite_options',border=True):
+        with st.container(key='wbs_audiobook_rewrite_options',border=False):
             _mode = st.selectbox('Rewrite Mode', ['Creative Script Rewrite / Improve Scene', 'Polish Only / Do Not Change Story'], key='_wbs_stage3_rewrite_mode')
             _length = st.selectbox('Target Length', ['Keep Current Length', 'Condense for Tighter Pacing', 'Custom Word Count'], key='_wbs_stage3_rewrite_length')
             _custom_words = None
             if _length == 'Custom Word Count':
                 _custom_words = st.number_input('Target words', 50, 2500, 400, 25, key='_wbs_stage3_rewrite_custom_words')
             _dialogue = st.selectbox('Dialogue Style for Rewrite', ['Use Current Project Dialogue Style', *DIALOGUE_STYLE_OPTIONS], key='_wbs_stage3_rewrite_dialogue')
-        with st.container(key='wbs_audiobook_direct_instructions',border=True):
+        with st.container(key='wbs_audiobook_direct_instructions',border=False):
             _exact_script_change = st.checkbox('Direct Script Change / Obey My Instructions Exactly', key='_wbs_stage3_direct_script_change', help='Use the text below as an exact replacement rather than a creative rewrite.')
             if _exact_script_change:
                 _mode = 'Direct Script Change / Obey My Instructions Exactly'
@@ -192,8 +193,6 @@ def render(context):
         _draft_beat_num = int(_selected_number) if _selected_number else None
         _draft_scene = str(_draft_blocks.get(_draft_beat_num, _draft_blocks.get(str(_draft_beat_num), '')) or '').strip() if _draft_beat_num is not None and isinstance(_draft_blocks, dict) else ''
         _rewrite_existing_draft = bool(_draft_scene and str(st.session_state.get('current_draft_output') or '').strip())
-        if _rewrite_existing_draft:
-            st.caption('Editing the existing manuscript scene. Accept Rewrite will replace this scene in the working draft.')
         if st.button('Preview Rewritten Storyline', key='_wbs_stage3_rewrite_preview_button', use_container_width=True):
             backend = st.session_state.get('backend')
             client = getattr(backend, 'client', None)

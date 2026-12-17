@@ -53,7 +53,7 @@ def render(context):
             else:st.rerun()
         if not readonly and state.get('project_integrity_report'):
             text=findings(state['project_integrity_report'])
-            if text:readable(st,text,'findings')
+            if text:st.markdown(context['render_project_integrity_report_html'](text),unsafe_allow_html=True)
         with st.expander('Poetry Form Guidance',expanded=False):
             text=guidance(state)
             if text:readable(st,text,'guidance')

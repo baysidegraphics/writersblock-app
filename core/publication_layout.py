@@ -351,25 +351,13 @@ def render_final(context):
         st.warning('Save the adjusted image layout before downloading.');return
     from core.text import safe_download_stem
     stem=safe_download_stem(state.get('project_title') or 'manuscript')
-    if fmt=='short_story':
-        from core.image_pdf import download,available
-        if available():
-            download(st,build_docx(saved),stem,'publication_image',preserve_paragraph_layout=True)
-        # One native centered row; no empty PDF slot or separate button columns.
-        with st.container(key='wbs_ss_final_download_group',horizontal=True,horizontal_alignment='center',gap='small'):
-            st.download_button('Download Formatted Manuscript (.docx)',data=build_docx(saved),file_name=stem+'.docx',mime='application/vnd.openxmlformats-officedocument.wordprocessingml.document',key='publication_docx')
-            st.download_button('Download Manuscript Text (.txt)',data=state.get('current_draft_output') or '',file_name=stem+'.txt',mime='text/plain',key='publication_txt')
-    else:
-        if fmt in {'screenplay','stage_play','podcast_script'} or fmt in __import__('core.inline_images',fromlist=['SUPPORTED']).SUPPORTED:
-            from core.image_pdf import download
-            download(st,build_docx(saved),stem,'publication_image',preserve_paragraph_layout=fmt in {'screenplay','stage_play','podcast_script'},show_dependency_note=fmt!='novel_prose_novella')
-        st.download_button('Download Formatted Manuscript (.docx)',data=build_docx(saved),file_name=stem+'.docx',mime='application/vnd.openxmlformats-officedocument.wordprocessingml.document',key='publication_docx')
-        text=state.get('current_draft_output') or ''
-        from core.manuscript_structure import configured
-        if configured(saved):
-            from core.manuscript_structure import export_text
-            text=export_text(saved)
-        st.download_button('Download Manuscript Text (.txt)',data=text,file_name=stem+'.txt',mime='text/plain',key='publication_txt')
+    text=state.get('current_draft_output') or ''
+    from core.manuscript_structure import configured,export_text
+    if fmt!='short_story' and configured(saved):text=export_text(saved)
+    from core.final_downloads import render as downloads,optional_pdf
+    blob=build_docx(saved)
+    downloads(st,blob,text,stem)
+    optional_pdf(st,blob,stem,'publication_image',preserve_paragraph_layout=fmt in {'screenplay','stage_play','podcast_script','short_story'})
     if fmt=='audiobook':
         # Retained original production controls belong to the approved final view.
         from formats.audiobook.production import render as production_tools

@@ -33,3 +33,6 @@ CSS="""
 .sp-element[data-type=parenthetical]{margin-left:1.6in;margin-right:1.4in;width:3in;max-width:none}
 .sp-element[data-type=transition]{text-align:right;margin-top:1em;margin-bottom:1em}
 """
+
+# Approved visual palette only; original editor elements and callbacks retained.
+CSS += (Path(__file__).resolve().parents[2] / "themes" / "master_components.css").read_text(encoding="utf-8")

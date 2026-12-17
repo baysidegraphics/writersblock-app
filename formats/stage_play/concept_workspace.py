@@ -4,8 +4,6 @@ class ConceptUI(WorkingUI):
     def header(self,*args,**kwargs):
         from formats.short_story.stage_banner import render
         render(self.ui,1)
-        revision=self.session_state.get('_theatre_display_revision');label='V-'+str(revision) if revision is not None else 'Unsaved'
-        self.ui.markdown('<div class="wbs-stage_play-title">'+escape(str(self.session_state.get('project_title') or 'Untitled Project'))+' | '+escape(label)+'</div>',unsafe_allow_html=True)
     def columns(self,spec,*args,**kwargs):
         result=super().columns(spec,*args,**kwargs)
         if isinstance(spec,(list,tuple)) and list(spec)==[2.65,1.15]:self.quill=result[1]

@@ -10,7 +10,28 @@ from core.publisher_presentation import (
 )
 
 
-def verified_report(row, *, project_id, user_id, revision_id, format_id, source):
+def validate_current_document(doc, *, project_id, user_id, revision_id, format_id, source, metadata):
+    from core.publisher_profiles import REPORT_SCHEMA, METHODOLOGY_VERSION, get_profile
+    from core.publisher_metadata import source_hash, digest
+    from core.publisher_scoring import validate_and_score, provider_report
+    profile = get_profile(format_id)
+    if (doc.get('schema_version') != REPORT_SCHEMA or doc.get('report_schema_version') != REPORT_SCHEMA
+            or doc.get('project_id') != str(project_id) or doc.get('owner_id') != str(user_id)
+            or doc.get('format_id') != format_id or doc.get('source_revision_id') != str(revision_id)
+            or doc.get('manuscript_sha256') != source_hash(source)
+            or doc.get('source_signature') != get_text_signature(source)
+            or doc.get('metadata_sha256') != digest(metadata) or doc.get('assessment_metadata') != metadata
+            or doc.get('profile_id') != profile['id'] or doc.get('profile_version') != profile['version']
+            or doc.get('methodology_version') != METHODOLOGY_VERSION):
+        raise ValueError('Assessment identity, source, metadata or methodology does not match.')
+    calculated = validate_and_score(provider_report(doc['report']), format_id=format_id, source=source, metadata=metadata)
+    if (calculated != doc['report'] or doc.get('readiness_index') != calculated['readiness_index']
+            or doc.get('verdict') != calculated['verdict'] or doc.get('applied_criteria') != calculated['criteria']):
+        raise ValueError('Stored assessment scores or calculations do not validate.')
+    return doc
+
+
+def verified_report(row, *, project_id, user_id, revision_id, format_id, source, metadata=None):
     """Return a display copy only after binding its owner, project, format and source."""
     if (str(row.get('project_id') or '') != str(project_id)
             or str(row.get('user_id') or '') != str(user_id)
@@ -23,7 +44,19 @@ def verified_report(row, *, project_id, user_id, revision_id, format_id, source)
     if not isinstance(doc, dict) or doc.get('format_id') != format_id:
         return None
     schema = doc.get('schema_version')
-    if schema in {'publisher-readiness-v1', 'publisher-readiness-v2'}:
+    if schema in {'publisher-readiness-v3', 'publisher-readiness-v4'}:
+        try:
+            if schema == 'publisher-readiness-v3':
+                from core.publisher_legacy_v3.validation import validate_original_document
+                validator = validate_original_document
+            else:
+                validator = validate_current_document
+            validator(doc, project_id=project_id, user_id=user_id,
+                revision_id=revision_id, format_id=format_id, source=source, metadata=doc['assessment_metadata'])
+        except (ValueError, KeyError, TypeError):
+            return None
+        return {**doc, '_metadata_current': metadata is not None and doc['assessment_metadata'] == metadata}
+    elif schema in {'publisher-readiness-v1', 'publisher-readiness-v2'}:
         if str(doc.get('project_id') or '') != str(project_id):
             return None
         if schema == 'publisher-readiness-v2':
@@ -89,6 +122,10 @@ def render_history(st, history, *, title, revision_id, format_id):
             +' — '+str(history[i][0].get('created_at') or ''),
         key=f'wbs_stage5_report_{format_id}_{revision_id}')
     document = history[selected][1]
+    if document.get('schema_version') != 'publisher-readiness-v4':
+        st.caption('Historical assessment — original methodology; scores have not been converted to the new WBS weighted profiles.')
+    elif not document.get('_metadata_current', True):
+        st.caption('Historical assessment — saved assessment settings differ from the current revision settings. Request a new assessment for the current metadata.')
     if isinstance(document['report'], dict):
         show_report(st, report_document=document, title=title)
     else:

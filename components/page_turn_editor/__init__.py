@@ -12,7 +12,7 @@ def _renderer():
         css=(root/'editor.css').read_text(encoding='utf8'),js=(root/'editor.js').read_text(encoding='utf8'),isolate_styles=False)
 
 
-def render(st,source,key,working_key):
+def render(st,source,key,working_key,paragraph_turns=False):
     def changed():
         value=st.session_state.get(key)
         text=getattr(value,'text',None)
@@ -20,7 +20,7 @@ def render(st,source,key,working_key):
         if isinstance(text,str):st.session_state[working_key]=text
     current=st.session_state.get(working_key,source)
     from formats.childrens_picture_book.page_budget import maximum
-    result=_renderer()(key=key,data={'source':current,'maxWordsPerPage':maximum(st.session_state)},
+    result=_renderer()(key=key,data={'source':current,'maxWordsPerPage':maximum(st.session_state),'paragraphTurns':paragraph_turns},
         default={'text':current},on_text_change=changed)
     text=getattr(result,'text',None)
     return text if isinstance(text,str) else st.session_state.get(working_key,source)

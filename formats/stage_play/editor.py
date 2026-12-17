@@ -35,3 +35,6 @@ CSS="""
 """
 
 CSS+="\n.sp-element:is([data-type=stage_direction],[data-type=entrance_exit],[data-type=lighting],[data-type=sound],[data-type=prop],[data-type=parenthetical]){font-style:italic;margin-left:1in;margin-right:1in;width:4in;}\n"
+
+# Approved visual palette only; original editor elements and callbacks retained.
+CSS += (Path(__file__).resolve().parents[2] / "themes" / "master_components.css").read_text(encoding="utf-8")

@@ -108,6 +108,7 @@ PROJECT_RESTORE_DEFAULTS = {
     "project_integrity_report": "",
     "project_integrity_source_signature": "",
     "project_integrity_status": "",
+    "wbs_editorial_report_history": [],
     "export_view": False,
     "final_output_format": "",
     "final_output_text": "",

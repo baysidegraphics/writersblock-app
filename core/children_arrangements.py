@@ -18,7 +18,10 @@ def pages(snapshot):
     from core.manuscript_structure import values,blocks
     v=values(snapshot);b=blocks(snapshot);result=[dict(kind='education-intro',number=1,label='Opening teaching page',text=str(v.get('learning_goals') or ''),activity=False)]
     for u in sorted(v.get('units') or [],key=lambda x:int(x['unit_number'])):
-        n=int(u['unit_number']);result.append(dict(kind='education-unit',number=n,label='Learning unit '+str(n),text=b.get(n,''),activity=any(str(a.get('unit_number'))==str(n) for a in v.get('activities') or [])))
+        n=int(u['unit_number'])
+        from formats.childrens_interactive_educational.page_turn_editor import pages as educational_pages
+        for page_index,page_text in enumerate(educational_pages(b.get(n,'')),1):
+            result.append(dict(kind='education-unit',number=n if page_index==1 else str(n)+'-page-'+str(page_index),label='Learning unit '+str(n)+(' — Page '+str(page_index) if page_index>1 else ''),text=page_text,activity=any(str(a.get('unit_number'))==str(n) for a in v.get('activities') or [])))
         for a in v.get('activities') or []:
             if str(a.get('unit_number'))==str(n):result.append(dict(kind='education-activity',number=str(a.get('activity_id') or a.get('title')),label='Exercise — '+str(a.get('title')),text=str(a.get('instructions') or ''),activity=True))
     result.append(dict(kind='education-guide',number=1,label='Parent / teacher guide',text=str(v.get('adult_role') or ''),activity=True))

@@ -16,6 +16,7 @@ def render(context):
     st.header('6. Final Manuscript')
     st.markdown('<div class="wbs-novel-final-marker"></div><style>'+CSS.replace('\n',' ')+'</style>',unsafe_allow_html=True)
     revision=context.get('_wbs_display_revision');label='V-'+str(revision) if revision is not None else 'Revision unverified'
+    st.markdown('<p class="wbs-novel-project-label">Project Title/Revision</p>',unsafe_allow_html=True)
     st.markdown('<div class="wbs-novel-final-title">'+escape(str(state.get('project_title') or 'Untitled Project'))+' — '+escape(label)+'</div>',unsafe_allow_html=True)
     saved=saved_snapshot_for_session(state);display=deepcopy(saved);display['_novel_final_hide_empty_slots']=True
     render_preview(PreviewUI(st),display)
@@ -24,14 +25,12 @@ def render(context):
     elif settings(state)!=settings(saved):st.warning('Save the adjusted image layout before downloading.')
     else:
         stem=safe_download_stem(saved.get('project_title') or 'manuscript');blob=build_docx(display)
-        from core.image_pdf import download
-        download(st,blob,stem,'publication_image',show_dependency_note=False)
         text=saved.get('current_draft_output') or ''
         from core.manuscript_structure import configured,export_text
         if configured(saved):text=export_text(saved)
-        with st.container(key='wbs_novel_final_download_group',horizontal=True,horizontal_alignment='center',gap='small'):
-            st.download_button('Download Formatted Manuscript (.docx)',data=blob,file_name=stem+'.docx',mime='application/vnd.openxmlformats-officedocument.wordprocessingml.document',key='publication_docx')
-            st.download_button('Download Manuscript Text (.txt)',data=text,file_name=stem+'.txt',mime='text/plain',key='publication_txt')
+        from core.final_downloads import render as downloads,optional_pdf
+        downloads(st,blob,text,stem)
+        optional_pdf(st,blob,stem,'publication_image')
     from core.format_services import coach
     coach(context)
 CSS="""

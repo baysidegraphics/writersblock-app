@@ -1,0 +1,18 @@
+/* Approved master colors inside the original isolated script components. */
+.sp-toolbar{color:#F5F5F5!important;font-family:Arial,sans-serif;}
+.sp-toolbar select{background:#242629!important;color:#F5F5F5!important;border-color:#393C42!important;border-radius:7px!important;}
+.screenplay-editor,.stage_play-editor{background:#0B0C0E!important;color:#F5F5F5!important;border-color:#393C42!important;border-radius:8px!important;}
+
+/* Screenplay working editor: fit the available column while retaining the
+   six-inch screenplay proportions and Courier. Export geometry is independent. */
+.screenplay-editor{overflow-x:auto!important;min-width:0;}
+.screenplay-editor .sp-element{box-sizing:border-box;width:100%;max-width:6in;overflow-wrap:anywhere;}
+.screenplay-editor .sp-element[data-type=character]{margin-left:min(36.666667%,2.2in);width:min(63.333333%,3.8in);}
+.screenplay-editor .sp-element[data-type=dialogue]{margin-left:min(16.666667%,1in);margin-right:min(25%,1.5in);width:min(58.333333%,3.5in);}
+.screenplay-editor .sp-element[data-type=parenthetical]{margin-left:min(26.666667%,1.6in);margin-right:min(23.333333%,1.4in);width:min(50%,3in);}
+
+/* Stage Play working editor only; professional export template is independent. */
+.stage_play-editor{overflow-x:auto!important;min-width:0;}
+.stage_play-editor .sp-element{box-sizing:border-box;width:100%;max-width:6in;overflow-wrap:anywhere;}
+.stage_play-editor .sp-element[data-type=dialogue]{margin-left:min(8.333333%,.5in);margin-right:min(8.333333%,.5in);width:min(83.333333%,5in);}
+.stage_play-editor .sp-element:is([data-type=stage_direction],[data-type=entrance_exit],[data-type=lighting],[data-type=sound],[data-type=prop],[data-type=parenthetical]){margin-left:min(16.666667%,1in);margin-right:min(16.666667%,1in);width:min(66.666667%,4in);}

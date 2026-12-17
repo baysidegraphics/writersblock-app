@@ -3,6 +3,15 @@ from io import BytesIO
 import os,sys,importlib.util,subprocess
 
 
+
+def _run_markup(run, escape):
+    """Only the Biography manuscript-marker character style adds colour."""
+    text=escape(run.text).replace('\n','<br/>')
+    if getattr(run.style,'name','')=='WBS Biography Image Marker':
+        text='<font color="#DC2626">'+text+'</font>'
+    return ('<b>' if run.bold else '')+('<i>' if run.italic else '')+text+('</i>' if run.italic else '')+('</b>' if run.bold else '')
+
+
 def _font_family_paths(family):
     """Prefer existing approved Windows fonts; support Linux Liberation families."""
     windows={'WbsTimes':['times.ttf','timesbd.ttf','timesi.ttf','timesbi.ttf'],
@@ -168,7 +177,7 @@ def render(payload,*,preserve_paragraph_layout=False):
                     style.keepWithNext=bool(property_value('keep_with_next',False))
                     if property_value('page_break_before',False):story.append(PageBreak())
                     style.allowWidows=0;style.allowOrphans=0
-                text=''.join(('<b>' if r.bold else '')+('<i>' if r.italic else '')+escape(r.text).replace('\n','<br/>')+('</i>' if r.italic else '')+('</b>' if r.bold else '') for r in p.runs)
+                text=''.join(_run_markup(r,escape) for r in p.runs)
                 paragraph=Paragraph(text or '&#160;',style)
                 images=[]
                 for drawing in p._p.xpath('.//w:drawing'):

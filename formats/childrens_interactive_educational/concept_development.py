@@ -7,8 +7,6 @@ from core.extended_concept import render_concept
 
 def render_domain(context):
     st=context['st']
-    from core.children_publication import controls
-    controls(context,'concept')
     from copy import deepcopy
     fields=deepcopy([field for field in TEMPLATE['concept_fields'] if field['key']!='project_title'])
     for field in fields:

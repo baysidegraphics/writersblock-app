@@ -20,3 +20,18 @@
 .book-spread .spread-slot:last-child .physical-page {border-radius:0 4px 4px 0;}
 .book-spread .overflow-warning {font-size:11px;line-height:1.2;padding:5px;margin:5px 3px 0;}
 
+
+/* Preserve readable paper text inside the isolated native preview component. */
+.physical-page,.physical-page * {color:#000000!important;-webkit-text-fill-color:#000000!important;}
+
+/* Editorial reading enlargement; saved print/export dimensions stay independent. */
+.picture-preview.editorial-review{max-width:720px;}
+
+.picture-preview.final-book-layout{max-width:720px;}
+.final-book-layout .physical-page{position:relative;display:block;padding:0!important;}
+.final-book-layout .physical-page header{display:none;}
+.final-book-layout .page-content{position:absolute;inset:0;overflow:visible;}
+.final-book-layout .physical-page footer{position:absolute;bottom:2%;left:0;right:0;font-size:12px;pointer-events:none;}
+.final-book-layout .wbs-final-illustration{font:400 12px/16px Arial,sans-serif;}
+
+.final-book-layout .physical-page{line-height:1.2;}

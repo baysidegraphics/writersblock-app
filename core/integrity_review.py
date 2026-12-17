@@ -11,14 +11,26 @@ def status(report):
 
 
 def ready(state,required=True):
+    if state.get('_wbs_editorial_pending_report'):return False
     if state.get('project_integrity_status')=='FAILED':return False
+    from core.editorial_scoring import parse,review_packet,validate_saved
+    try:
+        artifact=parse(state.get('project_integrity_report'))
+        if artifact and (artifact.get('sample') or not validate_saved(artifact,review_packet(state)) or not artifact['approval_eligible']):return False
+    except (ValueError,TypeError,KeyError):return False
     if not required:return True
-    try:status(state.get('project_integrity_report'))
+    try:
+        result=status(state.get('project_integrity_report'))
+        if artifact and artifact['status']!=result:return False
     except ValueError:return False
     return state.get('project_integrity_source_signature')==get_text_signature(state.get('current_draft_output') or '')
 
 
 def run(context):
+    from core.editorial_profiles import PROFILES
+    if context['st'].session_state.get('active_format_id') in PROFILES:
+        from core.editorial_service import run as run_editorial
+        return run_editorial(context)
     state=context['st'].session_state
     from core.saved_scene_state import saved_snapshot_for_session
     try:

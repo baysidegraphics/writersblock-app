@@ -40,7 +40,27 @@ export default function(component) {
     }
     counter.value=String(selected);counter.dataset.pageCount=String(count);updateWordCount();
   }
-  function input(){paint();setStateValue('text',textarea.value);}
+  function paragraphTurns(value){
+    return value.replace(/(\[Page Turn\]|\[PAGE TURN\])([ \t\r\n]*)/g,(_,marker,space)=>marker+((space.match(/\n/g)||[]).length>=2?space:'\n\n'));
+  }
+  function normalizeInput(){
+    const before=textarea.value, start=textarea.selectionStart, end=textarea.selectionEnd;
+    const after=paragraphTurns(before);
+    if(before===after)return;
+    const position=offset=>{
+      let shift=0;
+      for(const hit of before.matchAll(/(\[Page Turn\]|\[PAGE TURN\])([ \t\r\n]*)/g)){
+        const boundary=hit.index+hit[1].length;
+        if(offset<boundary)break;
+        const replacement=paragraphTurns(hit[0]);
+        if(offset<=hit.index+hit[0].length)return hit.index+shift+replacement.length;
+        shift+=replacement.length-hit[0].length;
+      }
+      return offset+shift;
+    };
+    textarea.value=after;textarea.setSelectionRange(position(start),position(end));
+  }
+  function input(){if(data.paragraphTurns)normalizeInput();paint();setStateValue('text',textarea.value);}
   function sync(){ink.scrollTop=textarea.scrollTop;ink.scrollLeft=textarea.scrollLeft;}
   function selectPage(){
     const page=Math.min(offsets.length,Math.max(1,Number(counter.value)||1));

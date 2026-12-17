@@ -43,9 +43,9 @@ class PageUI:
             return self.ui.markdown('<p class="wbs-edu-centered">'+escape(text)+'</p>',unsafe_allow_html=True)
         if self.stage==2 and text.startswith('Choice targets are unit numbers'):return
         if text.startswith('Selected Page Size:'):
-            return heading_group(self.ui,'Selected Page Size',text)
+            return self.ui.caption(text)
         if text.startswith('Story-Adaptive uses saved storyline'):
-            return heading_group(self.ui,'Illustration Arrangement Guidance',text)
+            return self.ui.caption(text)
         return self.ui.caption(body,*a,**kw)
     def markdown(self,value,*a,**kw):
         report=self.session_state.get('project_integrity_report')
@@ -116,76 +116,4 @@ def run(name,namespace,*,visual_renderer=None):
     if stopped:ui.stop()
 
 
-STYLE="""<style>
-/* Children’s Interactive Educational Books only, including expanded control panels. */
-body:has(.wbs-education-master) .wbs-stage-project-identity,
-body:has(.wbs-education-master) [data-testid="stElementContainer"]:has(.wbs-stage-project-identity) {display:none!important;}
-body:has(.wbs-education-master) .st-key-wbs_format_visual_surface {background:#F0EBE3!important;color:#000!important;border-radius:14px;padding:18px!important;}
-body:has(.wbs-education-master) .st-key-wbs_format_visual_surface :is(h2,h3,h4,h5):not([data-testid="stColumn"]:has(.wbs-quill-v18-marker) *) {background:#1B3658!important;color:#FFF!important;-webkit-text-fill-color:#FFF!important;padding:10px 12px!important;border-radius:5px;font-size:1.4rem!important;font-weight:700!important;line-height:1.3!important;}
-body:has(.wbs-education-master) .st-key-wbs_format_visual_surface.st-key-wbs_format_visual_surface.st-key-wbs_format_visual_surface.st-key-wbs_format_visual_surface :is(button,summary,[data-baseweb="select"] > div):not([data-testid="stColumn"]:has(.wbs-quill-v18-marker) *),
-body:has(.wbs-education-master) .st-key-wbs_format_visual_surface.st-key-wbs_format_visual_surface.st-key-wbs_format_visual_surface.st-key-wbs_format_visual_surface :is(button,summary,[data-baseweb="select"] > div) *:not([data-testid="stColumn"]:has(.wbs-quill-v18-marker) *),
-body:has(.wbs-education-master) .st-key-wbs_format_visual_toolbar.st-key-wbs_format_visual_toolbar.st-key-wbs_format_visual_toolbar :is(button,button *) {color:#FFF!important;-webkit-text-fill-color:#FFF!important;opacity:1!important;}
-body:has(.wbs-education-master) .st-key-wbs_format_visual_surface :is(input:not([type="checkbox"]):not([type="radio"]),textarea):not([data-testid="stColumn"]:has(.wbs-quill-v18-marker) *) {background:#71685D!important;color:#FFF!important;-webkit-text-fill-color:#FFF!important;opacity:1!important;}
-body:has(.wbs-education-master) .st-key-wbs_format_visual_surface [data-testid="stCaptionContainer"],body:has(.wbs-education-master) .st-key-wbs_format_visual_surface [data-testid="stCaptionContainer"] * {color:#000!important;-webkit-text-fill-color:#000!important;}
-body:has(.wbs-education-master) .st-key-wbs_format_visual_surface :is(h2,h3,h4,h5) * {color:#FFF!important;-webkit-text-fill-color:#FFF!important;}
-body:has(.wbs-education-master) [role="listbox"],body:has(.wbs-education-master) [role="listbox"] [role="option"] {background:#71685D!important;color:#FFF!important;}
-body:has(.wbs-education-master) [role="listbox"] *,body:has(.wbs-education-master) [data-baseweb="select"] [role="combobox"] {color:#FFF!important;-webkit-text-fill-color:#FFF!important;}
-body:has(.wbs-education-master) .st-key-wbs_format_visual_surface [data-testid="stDataFrame"] {--gdg-bg-cell:#71685D;--gdg-bg-cell-medium:#71685D;--gdg-bg-header:#1B3658;--gdg-text-dark:#FFFFFF;--gdg-text-medium:#FFFFFF;--gdg-text-header:#FFFFFF;--gdg-text-header-selected:#FFFFFF;border:1px solid #A79D8C;border-radius:6px;}
-body:has(.wbs-education-master) .wbs-edu-project-label {font-weight:700;margin:1rem 0;}
-body:has(.wbs-education-master) .wbs-edu-project-title {display:inline-block;background:#71685D;color:#FFF!important;-webkit-text-fill-color:#FFF!important;padding:10px 14px;border-radius:6px;margin-bottom:1rem;box-sizing:border-box;max-width:100%;}
-body:has(.wbs-education-master) .wbs-edu-project-wide {display:block;width:100%;}
-body:has(.wbs-education-master) .wbs-title-caption {font-weight:700!important;color:#000!important;}
-body:has(.wbs-education-master) .wbs-title-value {background:#71685D!important;color:#FFF!important;-webkit-text-fill-color:#FFF!important;}
-body:has(.wbs-education-master) .wbs-edu-heading-group {display:flex;flex-direction:column;gap:0;margin:1rem 0;overflow:hidden;border-radius:5px;}
-body:has(.wbs-education-master) .wbs-edu-heading {background:#1B3658;color:#FFF!important;-webkit-text-fill-color:#FFF!important;padding:12px;font-size:1.4rem;font-weight:700;line-height:1.3;}
-body:has(.wbs-education-master) .wbs-edu-note {background:#D9EAF7;color:#000!important;-webkit-text-fill-color:#000!important;padding:9px 12px;line-height:1.35;}
-body:has(.wbs-education-master) .wbs-edu-centered,body:has(.wbs-education-master) .wbs-edu-working-count {color:#000!important;-webkit-text-fill-color:#000!important;text-align:center!important;margin:.75rem 0;}
-body:has(.wbs-education-master) .wbs-edu-working-count {font-weight:700!important;}
-body:has(.wbs-education-master) .st-key-wbs_save_continue_footer {background:#F0EBE3!important;padding:8px 18px!important;border-radius:12px;}
-body:has(.wbs-education-master) .st-key-wbs_save_continue_footer [data-testid="stElementContainer"]:has([data-testid="stCaptionContainer"]) {display:none!important;}
-body:has(.wbs-education-master) .st-key-wbs_save_continue_footer [data-testid="stHorizontalBlock"] {justify-content:center!important;gap:16px!important;}
-body:has(.wbs-education-master) .st-key-wbs_save_continue_footer [data-testid="stColumn"]:first-child {display:none!important;}
-body:has(.wbs-education-master) .st-key-wbs_save_continue_footer [data-testid="stColumn"]:nth-child(2) {flex:0 1 172px!important;width:172px!important;min-width:0!important;}
-body:has(.wbs-education-master) .st-key-wbs_save_continue_footer [data-testid="stColumn"]:nth-child(3) {flex:0 1 465px!important;width:465px!important;min-width:0!important;}
-body:has(.wbs-education-master) .st-key-wbs_save_continue_footer button {width:100%!important;background:#71685D!important;color:#FFF!important;}
-body:has(.wbs-education-master) .st-key-wbs_save_continue_footer button[kind="primary"] {background:#C84242!important;border-color:#C84242!important;}
-body:has(.wbs-education-master) .st-key-wbs_edu_final_downloads {display:flex!important;flex-direction:row!important;justify-content:center!important;align-items:center!important;width:100%!important;gap:16px!important;flex-wrap:wrap;}
-body:has(.wbs-education-master) .st-key-wbs_edu_final_downloads > [data-testid="stElementContainer"] {width:fit-content!important;flex:0 0 auto!important;}
-body:has(.wbs-education-master) .st-key-wbs_format_visual_surface [data-testid="stCheckbox"] label {position:relative!important;opacity:1!important;}
-body:has(.wbs-education-master) .st-key-wbs_format_visual_surface [data-testid="stCheckbox"] input[type="checkbox"] {appearance:none!important;position:absolute!important;left:0!important;top:50%!important;transform:translateY(-50%)!important;width:18px!important;height:18px!important;border:2px solid #000!important;border-radius:0!important;background:#FFF!important;opacity:1!important;z-index:5!important;clip:auto!important;clip-path:none!important;}
-body:has(.wbs-education-master) .st-key-wbs_format_visual_surface [data-testid="stCheckbox"] input:checked {background:#FFF url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M3 8l3 3 7-7' fill='none' stroke='black' stroke-width='2'/%3E%3C/svg%3E") center/14px no-repeat!important;}
-body:has(.wbs-education-master-4) .st-key-wbs_format_visual_surface [data-testid="stMarkdownContainer"] > div:has(> .wbs-format-publication-page) {width:100%!important;max-width:100%!important;margin-inline:auto!important;}
-body:has(.wbs-education-master-4) .wbs-format-publication-page {width:100%!important;padding:48px 5%!important;box-sizing:border-box;}
-body:has(.wbs-education-master-4) .wbs-format-publication-page p {font-size:18px!important;line-height:1.7!important;}
-body:has(.wbs-education-master) .wbs-format-publication-page,body:has(.wbs-education-master) .wbs-format-publication-page * {color:#000!important;-webkit-text-fill-color:#000!important;}
-body:has(.wbs-education-master) .st-key-wbs_format_visual_surface [data-testid="stMarkdownContainer"] > div:has(> .wbs-format-publication-page) {margin-left:auto!important;margin-right:auto!important;}
-body:has(.wbs-education-master) .wbs-integrity-report,body:has(.wbs-education-master) .wbs-integrity-report * {background:transparent!important;color:#000!important;-webkit-text-fill-color:#000!important;}
-body:has(.wbs-education-master-1) .st-key-wbs_format_visual_surface :is(h2,h3,h4) {font-size:1.15rem!important;}
-</style>"""
-
-STYLE += """<style>
-/* The grid's own edit overlays also receive the Children’s Interactive Books field colors. */
-body:has(.wbs-education-master) .st-key-wbs_format_visual_surface [data-testid="stDataFrame"] [style*="--gdg-bg-cell"] {--gdg-bg-cell:#71685D!important;--gdg-bg-cell-medium:#71685D!important;--gdg-text-dark:#FFFFFF!important;--gdg-text-medium:#FFFFFF!important;--gdg-bg-header:#1B3658!important;--gdg-text-header:#FFFFFF!important;}
-body:has(.wbs-education-master) [class*="gdg-"] :is(input,textarea,[role="option"]) {background:#71685D!important;color:#FFFFFF!important;-webkit-text-fill-color:#FFFFFF!important;}
-</style>"""
-
-STYLE += """<style>
-body:has(.wbs-education-master-1) .st-key-wbs_center_starting_point [data-testid="stElementContainer"]:has(hr) {display:none!important;}
-body:has(.wbs-education-master-1) .st-key-wbs_center_starting_point {padding-top:14px!important;}
-body:has(.wbs-education-master-1) .st-key-wbs_center_starting_point h3 {margin-top:0!important;}
-body:has(.wbs-education-master) .st-key-wbs_format_visual_surface :is(input,textarea)::placeholder {color:#FFFFFF!important;-webkit-text-fill-color:#FFFFFF!important;opacity:1!important;}
-body:has(.wbs-education-master) [role="listbox"] [role="option"]:hover,body:has(.wbs-education-master) [role="listbox"] [role="option"][aria-selected="true"] {background:#1B3658!important;color:#FFFFFF!important;}
-</style>"""
-
-# Green confirmation/status boxes use black text, including nested Markdown.
-STYLE += """<style>
-body:has(.wbs-education-master) [data-testid="stAlert"],
-body:has(.wbs-education-master) [data-testid="stAlert"] * {color:#000!important;-webkit-text-fill-color:#000!important;}
-</style>"""
-
-STYLE += """<style>
-/* Center educational pages as a group beneath the manuscript count. */
-body:has(.wbs-education-master) [data-testid="stMarkdownContainer"] div:has(> .wbs-educational-page) {margin-left:auto!important;margin-right:auto!important;}
-body:has(.wbs-education-master) .wbs-educational-page,
-body:has(.wbs-education-master) .wbs-educational-page * {color:#000!important;-webkit-text-fill-color:#000!important;}
-</style>"""
+from .master_style import STYLE

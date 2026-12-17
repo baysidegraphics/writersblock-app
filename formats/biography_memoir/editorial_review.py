@@ -8,7 +8,8 @@ def render(context):
         return render_final(context)
     st=context['st'];st.header('4. Life-Writing Editorial Review and Fact-Checking')
     from .stage_layout import manuscript_review,heading_group
-    manuscript_review(context)
+    with st.container(key='wbs_bio_manuscript_review',border=True):
+        manuscript_review(context)
     from core.publication_layout import render_preview
     preview=context.get('_wbs_bio_reference_preview',render_preview)
     try:preview(st,st.session_state)

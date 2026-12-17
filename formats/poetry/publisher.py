@@ -11,51 +11,47 @@ def identity(context):
 def pending_key(context):
     return '_poetry_publisher_pending_'+hashlib.sha256(json.dumps([identity(context),exact_signature(context['st'].session_state)],sort_keys=True).encode()).hexdigest()
 def generate(context):
-    from core.publisher_assessment import read_saved_revision
-    from core.publisher_evaluation import generate_assessment
-    from core.text import get_text_signature
-    st=context['st'];s=st.session_state;i=identity(context)
-    if not s.get('_poetry_paid_consent') or s.get('demo_mode'):raise ValueError('Confirm paid-API consent before generating an assessment.')
+    from core.publisher_evaluation_service import prepare_structured_assessment
+    from core.publisher_metadata import assessment_metadata
     from .review import ready
-    if not approved_saved(s,FMT) or not ready(s):raise ValueError('Approve the exact saved poems and formatting before assessment.')
-    row,saved,source=read_saved_revision(context['supabase'],**i);signature=exact_signature(saved)
-    if signature!=exact_signature(s):raise ValueError('Save the current poems and settings before assessment.')
-    report=generate_assessment(s.get('backend'),title=s.get('project_title'),format_name='Poetry',format_id=FMT,manuscript=source)
-    current,verified,checked=read_saved_revision(context['supabase'],**i)
-    if signature!=exact_signature(verified) or current.get('version_number')!=row.get('version_number') or not approved_saved(s,FMT):raise ValueError('The approved saved poetry changed during assessment. Nothing was saved.')
-    doc=dict(schema_version='publisher-readiness-v2',project_id=str(i['project_id']),format_id=FMT,format_name='Poetry',source_revision_id=str(i['revision_id']),source_revision_number=row.get('version_number'),manuscript_sha256=hashlib.sha256(source.strip().encode()).hexdigest(),source_signature=get_text_signature(source),poetry_signature=signature,title=s.get('project_title'),model=str(getattr(s.get('backend'),'model_name','') or ''),report=report)
-    s[pending_key(context)]=doc;return doc
+    st=context['st'];state=st.session_state
+    if not state.get('_poetry_paid_consent') or state.get('demo_mode'):
+        raise ValueError('Confirm paid-API consent before generating an assessment.')
+    document=prepare_structured_assessment(context['supabase'],state.get('backend'),**identity(context),
+        format_name='Poetry',title=state.get('project_title'),expected_source=state.get('current_draft_output'),
+        approval_check=lambda: approved_saved(state,FMT) and ready(state),expected_metadata=assessment_metadata(state,FMT))
+    document['poetry_signature']=exact_signature(state)
+    state[pending_key(context)]=document;return document
+
 
 def save_pending(context):
-    st=context['st'];s=st.session_state;doc=s.get(pending_key(context))
-    if not doc:return True  # Optional: standard SAVE never calls the paid assessment engine.
+    from core.publisher_evaluation_service import save_structured_assessment
+    from core.publisher_metadata import assessment_metadata
+    from .review import ready
+    st=context['st'];state=st.session_state;document=state.get(pending_key(context))
+    if not document:return True
     try:
-        from core.publisher_assessment import read_saved_revision
-        from core.publisher_history import report_history
-        from core.publisher_evaluation_service import next_assessment_number
-        from core.publisher_presentation import parse_assessment_json
-        i=identity(context);_,saved,source=read_saved_revision(context['supabase'],**i)
-        if not approved_saved(s,FMT) or exact_signature(saved)!=doc['poetry_signature'] or exact_signature(s)!=doc['poetry_signature']:raise ValueError('The generated assessment no longer matches the approved poems.')
-        parse_assessment_json(json.dumps(doc['report']))
-        history=report_history(context['supabase'],source=source,**i)
-        if not any(d==doc for _,d in history):
-            result=context['supabase'].table('writersblock_project_drafts').insert(dict(project_id=str(i['project_id']),user_id=str(i['user_id']),draft_type='publisher_assessment',version_number=next_assessment_number(context['supabase'],i['project_id'],i['user_id']),draft_title='Publisher Assessment — Poetry',draft_content=json.dumps(doc,ensure_ascii=False))).execute()
-            if not getattr(result,'data',None):raise RuntimeError('Assessment save was not confirmed.')
-        s.pop(pending_key(context),None);return True
+        save_structured_assessment(context['supabase'],document,**identity(context),
+            expected_source=state.get('current_draft_output'),
+            approval_check=lambda: approved_saved(state,FMT) and ready(state),expected_metadata=assessment_metadata(state,FMT))
+        state.pop(pending_key(context),None);return True
     except (ValueError,RuntimeError,PermissionError) as exc:st.error(str(exc));return False
+
 
 class ReportUI:
     def __init__(self,st):self.st=st
     def __getattr__(self,n):return getattr(self.st,n)
-    def caption(self,text,*a,**kw):return self.st.markdown(escape(str(text)))
+    def caption(self,text,*a,**kw):return self.st.markdown('<div class="wbs-poetry-assessment-note">'+escape(str(text))+'</div>',unsafe_allow_html=True)
 
 def render(context):
     st=context['st'];s=st.session_state
-    st.markdown('<div class="wbs-poetry-heading-group"><div class="wbs-poetry-heading">Optional Poetry Publisher Assessment</div><div class="wbs-poetry-note">Check the publisher’s requirements for poem count, anonymity, simultaneous submissions, rights and cover letters. Keep an exact-format author master.</div></div>',unsafe_allow_html=True)
-    from core.publisher_presentation import render_publisher_submission_checklist
-    render_publisher_submission_checklist(ChecklistUI(st),project_id=s.get('current_project_id'),format_id=FMT,format_name='Poetry')
-    if st.button('Skip Optional Assessment → Final Manuscript',key='poetry_skip_assessment',disabled=not approved_saved(s,FMT)):
-        context['wbs_request_stage_change']('Isolation Guardrail',export_view=True)
+    assessment_space=st.container(key='wbs_poetry_assessment_section',border=False)
+    with st.container(key='wbs_poetry_checklist_section',border=False):
+        st.markdown('<div class="wbs-poetry-heading-group"><div class="wbs-poetry-heading">Optional Poetry Publisher Assessment</div><div class="wbs-poetry-note">Check the publisher’s requirements for poem count, anonymity, simultaneous submissions, rights and cover letters. Keep an exact-format author master.</div></div>',unsafe_allow_html=True)
+        from core.publisher_presentation import render_publisher_submission_checklist
+        render_publisher_submission_checklist(ChecklistUI(st),project_id=s.get('current_project_id'),format_id=FMT,format_name='Poetry')
+        if st.button('Skip Optional Assessment → Final Manuscript',key='poetry_skip_assessment',disabled=not approved_saved(s,FMT)):
+            context['wbs_request_stage_change']('Isolation Guardrail',export_view=True)
     if not (saved_project_review(s) or approved_saved(s,FMT)):st.warning('Approve the saved poetry and formatting in Editorial Review before assessment.');return
     from core.publisher_assessment import read_saved_revision
     from core.publisher_history import report_history,render_history
@@ -63,14 +59,23 @@ def render(context):
     from core.publisher_presentation import show_report
     try:
         _,_,source=read_saved_revision(context['supabase'],**identity(context))
-        history=[(r,d) for r,d in report_history(context['supabase'],source=source,**identity(context)) if d.get('poetry_signature') in (None,exact_signature(s))]
-        render_history(ReportUI(st),history,title=s.get('project_title'),revision_id=s.get('_wbs_active_saved_session_row_id'),format_id=FMT)
-        st.warning('A new assessment uses approximately '+str(planned_api_calls(source))+' AI request(s) and incurs provider token usage. Reopening a saved report makes no AI requests.')
-        consent=st.checkbox('I understand this is an optional paid-API assessment and not an acceptance guarantee.',key='_poetry_paid_consent')
-        if st.button('Generate Publisher Assessment',key='poetry_generate_assessment',disabled=not consent or bool(s.get('demo_mode'))) and consent:
-            generate(context)
+        from core.publisher_metadata import assessment_metadata
+        from core.publisher_evaluation_service import current_methodology_history
+        metadata=assessment_metadata(s,FMT)
+        current_history=current_methodology_history(context['supabase'],source=source,metadata=metadata,**identity(context))
+        history=[(r,d) for r,d in report_history(context['supabase'],source=source,metadata=metadata,**identity(context)) if d.get('poetry_signature') in (None,exact_signature(s))]
+        with assessment_space:
+            from core.publisher_controls import run_controls
+            from .review import ready
+            requested=run_controls(st,source=source,approved=bool(approved_saved(s,FMT) and ready(s)),current_history=current_history,
+                consent_key='_poetry_paid_consent',button_key='poetry_generate_assessment')
+            render_history(ReportUI(st),history,title=s.get('project_title'),revision_id=s.get('_wbs_active_saved_session_row_id'),format_id=FMT)
+            if not history:st.info('No saved Publisher Assessment for this revision. Run an assessment after editorial approval and API consent.')
+        if requested:generate(context)
         pending=s.get(pending_key(context))
-        if pending:show_report(ReportUI(st),report_document=pending,title=s.get('project_title'))
+        if pending:
+            with st.container(key='wbs_poetry_pending_assessment_section',border=False):
+                show_report(ReportUI(st),report_document=pending,title=s.get('project_title'))
     except (ValueError,RuntimeError,PermissionError) as exc:st.warning(str(exc))
 
 class ChecklistUI(ReportUI):

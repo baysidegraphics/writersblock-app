@@ -10,11 +10,18 @@ def get_quill_instructions():
 
 def run_workflow(name, namespace):
     """Execute this format's own stage function with an isolated context."""
-    if name in {'plot_architecture','scene_scripting'}:
-        from .workspace import run
-        return run(name,namespace)
-    from core.workflow_runtime import execute_format_workflow
-    return execute_format_workflow(FORMAT_ID, name, namespace)
+    from .visual import VisualUI
+    stage={'concept_development':1,'plot_architecture':2,'scene_scripting':3,'editorial_review':4,'publisher_assessment':5,'final_manuscript':6}.get(name,3)
+    if name=='editorial_review' and namespace['st'].session_state.get('export_view'):stage=6
+    visual=VisualUI(namespace['st'],stage,namespace['render_project_integrity_report_html'])
+    namespace=dict(namespace);namespace['st']=visual
+    try:
+        if name in {'plot_architecture','scene_scripting'}:
+            from .workspace import run
+            return run(name,namespace)
+        from core.workflow_runtime import execute_format_workflow
+        return execute_format_workflow(FORMAT_ID, name, namespace)
+    finally:visual.finish()
 
 
 def completed_scenes(snapshot):

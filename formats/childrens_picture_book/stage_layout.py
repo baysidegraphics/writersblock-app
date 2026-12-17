@@ -18,28 +18,43 @@ def project_title(context,wide=False):
 
 
 class PageUI:
-    def __init__(self,ui,stage,context):self.ui=ui;self.stage=stage;self.context=context
+    def __init__(self,ui,stage,context):self.ui=ui;self.stage=stage;self.context=context;self.group=None;self.phase=None
+    def finish(self):
+        if self.group is not None:self.group.__exit__(None,None,None);self.group=None
+    def section(self,name):
+        if self.phase==name:return
+        self.finish();self.phase=name;self.group=self.ui.container(key='wbs_picture_'+name,border=False);self.group.__enter__()
+    def selectbox(self,label,*a,**kw):
+        if self.stage==5 and label=='Saved assessment reports':self.section('assessment_section')
+        return self.ui.selectbox(label,*a,**kw)
+    def info(self,body,*a,**kw):
+        if self.stage==5:return self.ui.markdown('<p class="wbs-picture-essential-note">'+escape(str(body))+'</p>',unsafe_allow_html=True)
+        return self.ui.info(body,*a,**kw)
     def __getattr__(self,name):return getattr(self.ui,name)
     @property
     def session_state(self):return self.ui.session_state
     def header(self,body,*a,**kw):
         if re.match(r'^\W*(?:(?:Step|Stage)\s+)?[1-6][.:\s]',str(body),re.I):return
         return self.ui.header(body,*a,**kw)
+    def radio(self,label,options,*a,**kw):
+        if str(label)=='After editorial approval and save:':kw['format_func']=lambda value: str(value).replace('â€”','—')
+        return self.ui.radio(label,options,*a,**kw)
     def expander(self,label,*a,**kw):
         if self.stage==5 and str(label).startswith('Publisher Readiness — Standard Manuscript'):
             label='Publisher Readiness — Children’s Picture Book (Optional)'
         return self.ui.expander(label,*a,**kw)
     def subheader(self,body,*a,**kw):
-        if self.stage==5 and str(body)=='📋 Optional Publisher Submission Checklist':return
+        if self.stage==5 and str(body)=='📋 Optional Publisher Submission Checklist':self.section('checklist_section');return
         return self.ui.subheader(body,*a,**kw)
     def caption(self,body,*a,**kw):
         text=str(body)
         if self.stage==5 and text.startswith('Recommended for submission'):
-            return heading_group(self.ui,'📋 Optional Publisher Submission Checklist',text)
+            return heading_group(self.ui,'📋 Optional Publisher Submission Checklist','')
         if self.stage==6 and 'Preview uses export typography' in text:return
         if self.stage==4 and ('Preview uses export typography' in text):
             return self.ui.markdown('<p class="wbs-picture-centered">'+escape(text)+'</p>',unsafe_allow_html=True)
         if text.startswith('Author-controlled page boundaries'):
+            if self.stage==4:return
             return heading_group(self.ui,'Picture Book Pagination',text)
         if text.startswith('Structure checks use every planned'):
             return heading_group(self.ui,'Editorial Review Guidance',text)
@@ -49,16 +64,17 @@ class PageUI:
             return heading_group(self.ui,'Illustration Arrangement Guidance',text)
         return self.ui.caption(body,*a,**kw)
     def markdown(self,value,*a,**kw):
-        if self.stage==3 and str(value).startswith('### Using Page Turns'):
+        if self.stage in (3,4) and str(value).startswith('### Using Page Turns'):
             return heading_group(self.ui,'Using Page Turns','Type [Page Turn] directly into your story to begin the next page. Insert, move or remove markers while editing; saving remains an explicit action.')
         report=self.session_state.get('project_integrity_report')
         if self.stage==4 and report and str(value)==str(report):
             from core.integrity_review import status
             result=status(report)
-            (self.ui.success if result=='PASS' else self.ui.warning)('**Project Integrity Review: '+result+'**')
+            self.ui.markdown('<h3 class="wbs-picture-integrity-title" style="font-size:16px!important;font-weight:700!important;background:transparent!important;padding:0!important">Project Integrity Review: '+escape(result)+'</h3>',unsafe_allow_html=True)
             return self.ui.markdown(self.context['render_project_integrity_report_html'](report),unsafe_allow_html=True)
         return self.ui.markdown(value,*a,**kw)
     def button(self,label,*a,**kw):
+        if self.stage==4 and str(label)=='Save Page Turn Locations':label='Save Manuscript Corrections'
         if str(label)=='Continue to Next Stage →' and self.stage==4:label='Continue to Publisher & Market Readiness'
         return self.ui.button(label,*a,**kw)
 
@@ -100,38 +116,37 @@ def run(name,namespace,*,visual_renderer=None):
     from formats.short_story.stage_banner import render as banner
     from quill.modular_context import prepare as quill_context
     stopped=False
-    with ui.container(key='wbs_format_visual_surface',border=False):
+    with ui.container(key='wbs_format_visual_surface',border=False),ui.container(key='wbs_picture_main',border=False):
         project_header(context);quill_context(context['st'].session_state,context.get('_wbs_display_revision'))
         banner(context['st'],stage)
-        project_title(context,wide=stage in (3,4))
+        if stage==4:context['render_project_title_banner']('step_5_script_lock')
+        else:project_title(context,wide=stage==3)
         context['render_project_title_banner']=lambda *args,**kwargs:None
         try:
             if visual_renderer:visual_renderer(context)
             elif stage==3:
-                if context.get('_wbs_picture_image_view',ui.session_state.get('_wbs_picture_image_view')):
-                    from .image_placement_ui import render as placement
-                    placement(context)
-                else:
-                    from .page_turn_ui import editor
-                    editor(context)
+                from .planning_stage3 import render as planning_stage
+                planning_stage(context)
                 from core.format_services import coach
                 coach(context)
             elif stage==4:
                 from core.structure_ui import _review
                 _review(context)
-                from core.format_services import coach
-                coach(context)
+                from core.stage_navigation import review_destination
+                review_destination(context)
             elif stage==6:
                 from .page_turn_ui import final
-                final(context)
+                with ui.container(key='wbs_picture_final_section',border=False):final(context)
                 from core.format_services import coach
                 coach(context)
             else:get_workflow('childrens_picture_book',name)(context)
         except ScreenComplete:stopped=True
-    if stage==3 and context.get('_wbs_picture_image_view',ui.session_state.get('_wbs_picture_image_view')):
-        from .image_placement_ui import footer as placement_footer
-        placement_footer(context)
-    elif stage!=6 and toolbar:
+        finally:
+            context['st'].finish()
+            if stage in (2,5):
+                from core.format_services import coach
+                coach(context)
+    if stage not in (3,6) and toolbar:
         with ui.container(key='wbs_format_visual_toolbar',border=False):
             if stage==5:
                 with ui.container(key='wbs_save_continue_footer',gap='small'):assessment_footer(context)

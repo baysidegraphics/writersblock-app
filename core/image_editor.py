@@ -17,7 +17,9 @@ def paragraph_html(p,scale=64):
             result.append('<img class="wbs-inserted-image" src="data:image/png;base64,'+base64.b64encode(blob).decode()+'" style="'+style+'width:'+str(width)+'px;max-width:100%;height:auto;break-inside:avoid">')
         if run.text:
             style=('font-weight:'+('700' if run.bold else '400')+';' if run.bold is not None else '')+('font-style:'+('italic' if run.italic else 'normal')+';' if run.italic is not None else '')
-            result.append('<span style="'+style+'">'+html.escape(run.text)+'</span>')
+            marker=getattr(run.style,'name','')=='WBS Biography Image Marker'
+            if marker:style+='color:#DC2626;'
+            result.append('<span'+(' class="wbs-bio-image-marker"' if marker else '')+' style="'+style+'">'+html.escape(run.text)+'</span>')
     return ''.join(result) or html.escape(p.text)
 
 

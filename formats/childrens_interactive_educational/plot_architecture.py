@@ -3,10 +3,12 @@ from . import FORMAT_ID
 
 def render(context):
     st=context['st'];st.header('2. Learning Units and Printed Story Choices')
-    edit_table(context,FORMAT_ID,'units','Learning Unit Organization',('unit_number','title','learning_goal','key_words','adult_guidance'))
-    edit_table(context,FORMAT_ID,'choices','Printed Choose-Your-Path Prompts',('choice_id','unit_number','prompt','option_a','target_a','option_b','target_b'))
+    with st.container(border=True,key='wbs_edu_learning_plan'):
+        edit_table(context,FORMAT_ID,'units','Learning Unit Organization',('unit_number','title','learning_goal','key_words','adult_guidance'))
+    with st.container(border=True,key='wbs_edu_choices_plan'):
+        edit_table(context,FORMAT_ID,'choices','Printed Choose-Your-Path Prompts',('choice_id','unit_number','prompt','option_a','target_a','option_b','target_b'))
     st.caption('Choice targets are unit numbers or END. Readers follow printed directions; these are not clickable links.')
-    if st.button('Approve And Save Learning Unit Plan',key='edu_plan_save'):
+    if st.button('Approve And Save Learning Unit Plan',key='edu_plan_save',type='primary'):
         units=data(st.session_state,FORMAT_ID).get('units') or []
         if not units:st.warning('Add at least one learning unit.')
         else:

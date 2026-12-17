@@ -56,9 +56,9 @@ body:has(.wbs-short-story-plot-page) .st-key-wbs_short_story_plot_surface .wbs-s
 </style>""",unsafe_allow_html=True)
         st.markdown('<p class="wbs-short-story-project-label">Short Story / Project Title/Revision</p><div class="wbs-short-story-project-value">'+escape(_display_title+(' — '+_display_revision if _display_revision else ''))+'</div>',unsafe_allow_html=True)
         _plot_names = {'Option A': 'Classic Structure', 'Option B': 'Twisted Perspective', 'Option C': 'High-Impact Version'}
-        _heading_choice = str(st.session_state.get('_wbs_stage2_pending_path') or st.session_state.get('chosen_option') or '').split(':', 1)[0].strip()
-        _plot_heading = ('Selected Storyline Plot — ' + _heading_choice + ': ' + _plot_names[_heading_choice]) if _heading_choice in _plot_names else 'Choose a Storyline Plot'
-        st.markdown('<div class="wbs-selected-plot-heading" style="background:#1B3658;color:#FFFFFF!important;padding:12px 14px;border-radius:5px;font-weight:700">' + _plot_heading + '</div>', unsafe_allow_html=True)
+        _heading_choice = str(st.session_state.get('chosen_option') or '').split(':', 1)[0].strip()
+        _plot_heading = ('Saved: Option ' + _heading_choice[-1]) if _heading_choice in _plot_names else 'Choose a Storyline Plot'
+        st.markdown('<div class="wbs-selected-plot-heading" data-saved-option="'+(_heading_choice[-1] if _heading_choice in _plot_names else '')+'" style="background:#1B3658;color:#FFFFFF!important;padding:12px 14px;border-radius:5px;font-weight:700">' + _plot_heading + '</div>', unsafe_allow_html=True)
         st.markdown('---')
         if st.session_state.get('project_saved_notice'):
             st.session_state.project_saved_notice = False
@@ -80,7 +80,7 @@ body:has(.wbs-short-story-plot-page) .st-key-wbs_short_story_plot_surface .wbs-s
             _wbs_valid = _wbs_choice in ('Option A', 'Option B', 'Option C') and bool(_wbs_text.strip()) and (_wbs_text == str(sandbox_slates.get(_wbs_choice) or '') or False)
             if st.session_state.get('_wbs_active_saved_session_row_id') and (not _wbs_valid) and (not st.session_state.get('_wbs_stage2_regen_unsaved')):
                 st.warning('Original selection was not saved in this revision. All three paths are shown; no original choice is assumed.')
-            st.markdown('<p class="wbs-plot-choice-note">Choose a plot. Nothing changes until you click SAVE.</p>', unsafe_allow_html=True)
+            st.markdown('<p class="wbs-plot-choice-note">Select a plot. Nothing changes until you click SAVE.</p>', unsafe_allow_html=True)
             _wbs_cols = st.columns(3)
             for _wbs_i, (_wbs_col, (_wbs_opt, _wbs_name, _wbs_subtitle)) in enumerate(zip(_wbs_cols, _wbs_stage2_options), 1):
                 with _wbs_col, st.container(key=f'wbs_short_story_plot_card_{_wbs_opt[-1]}',border=False):

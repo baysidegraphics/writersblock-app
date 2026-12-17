@@ -42,10 +42,10 @@ body:has(.wbs-audiobook-plot-page) .st-key-wbs_format_visual_surface [data-testi
     _revision=_revision if _revision.startswith('V-') else ('V-'+_revision if _revision else '')
     st.markdown('<p class="wbs-audiobook-project-label">Audiobook / Project Title/Revision</p><div class="wbs-audiobook-project-value">'+escape(_title+(' — '+_revision if _revision else ''))+'</div>',unsafe_allow_html=True)
     _plot_names={'Option A':'Classic Structure','Option B':'Twisted Perspective','Option C':'High-Impact Version'}
-    _choice=str(st.session_state.get('_wbs_stage2_pending_path') or st.session_state.get('chosen_option') or '').split(':',1)[0].strip()
-    _heading=('Selected Storyline Plot — '+_choice+': '+_plot_names[_choice]) if _choice in _plot_names else 'Choose a Storyline Plot'
-    st.markdown('<div class="wbs-audiobook-selected-plot">'+escape(_heading)+'</div>',unsafe_allow_html=True)
-    st.markdown('<p class="wbs-audiobook-plot-note">Choose a plot. Nothing changes until you click SAVE.</p>',unsafe_allow_html=True)
+    _choice=str(st.session_state.get('chosen_option') or '').split(':',1)[0].strip()
+    _heading=('Saved: Option '+_choice[-1]) if _choice in _plot_names else 'Choose a Storyline Plot'
+    st.markdown('<div class="wbs-audiobook-selected-plot wbs-audio-saved-'+(_choice[-1].lower() if _choice in _plot_names else '')+'">'+escape(_heading)+'</div>',unsafe_allow_html=True)
+    st.markdown('<p class="wbs-audiobook-plot-note">Select a plot. Nothing changes until you click SAVE.</p>',unsafe_allow_html=True)
     if st.session_state.get('project_saved_notice'):
         st.session_state.project_saved_notice = False
     _wbs_novel_plot_mode = False
@@ -64,11 +64,9 @@ body:has(.wbs-audiobook-plot-page) .st-key-wbs_format_visual_surface [data-testi
         _wbs_choice = str(st.session_state.get('chosen_option') or '').split(':', 1)[0].strip()
         _wbs_text = str(st.session_state.get('chosen_option_text') or '')
         _wbs_valid = _wbs_choice in ('Option A', 'Option B', 'Option C') and bool(_wbs_text.strip()) and (_wbs_text == str(sandbox_slates.get(_wbs_choice) or '') or False)
-        _wbs_review = bool(_wbs_valid and st.session_state.get('_wbs_active_saved_session_row_id') and (not st.session_state.get('_wbs_stage2_choose_new')))
+        _wbs_review = False  # Presentation: show all original path cards, including saved selections.
         if _wbs_review:
-            st.success(f'Saved selection: {_wbs_choice}')
-            st.markdown(f'### {_wbs_choice}')
-            st.info(_wbs_text)
+            st.markdown(_wbs_text)
             _wbs_next, _wbs_new = st.columns(2, gap='small')
             with _wbs_next:
                 if st.button('Continue to Stage 3', key='wbs_stage2_saved_continue', type='primary', use_container_width=True):
@@ -84,7 +82,7 @@ body:has(.wbs-audiobook-plot-page) .st-key-wbs_format_visual_surface [data-testi
             _wbs_cols = st.columns(3)
             for _wbs_i, (_wbs_col, (_wbs_opt, _wbs_name, _wbs_subtitle)) in enumerate(zip(_wbs_cols, _wbs_stage2_options), 1):
                 with _wbs_col, st.container(key=f'wbs_format_plot_card_{_wbs_opt[-1]}',border=False):
-                    st.subheader(_wbs_opt)
+                    st.markdown(f'<h5 class="wbs-plot-option-title">{_wbs_opt}</h5>', unsafe_allow_html=True)
                     st.markdown(f'**{_wbs_name}**')
                     st.markdown(_wbs_subtitle)
                     st.markdown(sandbox_slates.get(_wbs_opt, ''))

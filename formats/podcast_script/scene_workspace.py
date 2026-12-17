@@ -115,70 +115,76 @@ def writing_tools(context,n,uninterrupted=False):
             st.button('Accept Proposed Script',key=widget_key(s,'accept_proposal'),on_click=accept)
 
 def render(context):
-    st=context['st'];s=st.session_state
-    from formats.short_story.stage_banner import render as banner
-    banner(st,3)
-    revision=context.get('_wbs_display_revision');label='V-'+str(revision) if revision is not None else 'Unsaved'
-    st.markdown('<div class="wbs-podcast-title">'+escape(str(s.get('project_title') or 'Untitled Project'))+' | '+escape(label)+'</div>',unsafe_allow_html=True)
-    with st.container(key='wbs_podcast_writing_panel',border=True):writing(context)
+    from .presentation import banner,title,install
+    st=context['st'];install(st);banner(st,3);title(context)
+    writing(context)
+
 
 def writing(context):
     st=context['st'];s=st.session_state
-    st.subheader('Podcast Script Writing Workspace')
-    outline=str(s.get('chosen_option_text') or '')
-    if outline:
-        with st.expander('Selected Episode Outline',expanded=False):st.write(outline)
-    else:st.warning('Select and save an outline in Stage 2 to guide script generation. Manual writing remains available.')
-    rows=initialize(s);capture_buffers(s);groups=sorted({r['group_number'] for r in rows});gkey=widget_key(s,'group_selected')
+    rows=initialize(s);capture_buffers(s);groups=sorted({r['group_number'] for r in rows})
+    gkey=widget_key(s,'group_selected')
     if s.get(gkey) not in groups:s[gkey]=groups[0]
     titles={r['group_number']:r['group_title'] for r in rows}
-    group=st.selectbox('Episode',groups,format_func=lambda g:'Episode '+str(g)+(' â€” '+titles[g] if titles[g] else ''),key=gkey)
-    members=[r for r in rows if r['group_number']==group];anchor=min(r['unit_id'] for r in members)
-    saved_mode=(values(s).get('episode_writing_modes') or {}).get(str(anchor),'Segmented Script')
-    mkey=episode_mode_key(s,anchor)
-    if mkey not in s:s[mkey]=saved_mode
-    mode=st.selectbox('Episode Writing Mode',['Segmented Script','Uninterrupted Script'],key=mkey,on_change=change_episode_mode,args=(s,group,anchor))
-    uninterrupted=mode=='Uninterrupted Script'
+    segment_column,episode_column=st.columns(2,gap='small')
+    with episode_column,st.expander('Episode Management',expanded=False):
+        group=st.selectbox('Episode',groups,format_func=lambda g:'Episode '+str(g)+(' — '+titles[g] if titles[g] else ''),key=gkey)
+        members=[r for r in rows if r['group_number']==group];anchor=min(r['unit_id'] for r in members)
+        saved_mode=(values(s).get('episode_writing_modes') or {}).get(str(anchor),'Segmented Script')
+        mkey=episode_mode_key(s,anchor)
+        if mkey not in s:s[mkey]=saved_mode
+        mode=st.selectbox('Episode Writing Mode',['Segmented Script','Uninterrupted Script'],key=mkey,on_change=change_episode_mode,args=(s,group,anchor))
+        uninterrupted=mode=='Uninterrupted Script'
+        st.button('Add Episode',key=widget_key(s,'add_episode'),on_click=add_segment,args=(s,group,True))
+        title_value=st.text_input('Episode Title',value=titles[group],key=widget_key(s,'episode_title_'+str(anchor)))
+        up,down=st.columns(2)
+        with up:st.button('Move Episode Earlier',key=widget_key(s,'episode_up'),disabled=groups.index(group)==0,on_click=move_episode,args=(s,group,-1))
+        with down:st.button('Move Episode Later',key=widget_key(s,'episode_down'),disabled=groups.index(group)==len(groups)-1,on_click=move_episode,args=(s,group,1))
+        outline=str(s.get('chosen_option_text') or '')
+        if outline:
+            with st.expander('Selected Episode Outline',expanded=False):st.write(outline)
     ids=[r['unit_id'] for r in members]
     if s.get(selected_key(s)) not in ids:s[selected_key(s)]=ids[0]
-    n=ids[0] if uninterrupted else st.selectbox('Segment',ids,format_func=lambda ident:next('Segment '+str(r['unit_number'])+' â€” '+r['title'] for r in members if r['unit_id']==ident),key=selected_key(s))
-    left,right=st.columns(2)
-    with left:st.button('Add Episode',key=widget_key(s,'add_episode'),on_click=add_segment,args=(s,group,True))
-    with right:st.button('Add Segment',disabled=uninterrupted,key=widget_key(s,'add_segment'),on_click=add_segment,args=(s,group,False))
-    row=next(r for r in rows if r['unit_id']==n)
-    left,right=st.columns(2)
-    with left:title=st.text_input('Episode Title',value=titles[group],key=widget_key(s,'episode_title_'+str(min(r['unit_id'] for r in members))))
-    with right:segment_title=st.text_input('Script Title' if uninterrupted else 'Segment Title',value=row['title'],key=widget_key(s,'segment_title_'+str(n)))
+    with segment_column,st.expander('Segment Management',expanded=False):
+        n=ids[0] if uninterrupted else st.selectbox('Segment',ids,format_func=lambda ident:next('Segment '+str(r['unit_number'])+' — '+r['title'] for r in members if r['unit_id']==ident),key=selected_key(s))
+        st.button('Add Segment',disabled=uninterrupted,key=widget_key(s,'add_segment'),on_click=add_segment,args=(s,group,False))
+        row=next(r for r in rows if r['unit_id']==n)
+        segment_title=st.text_input('Script Title' if uninterrupted else 'Segment Title',value=row['title'],key=widget_key(s,'segment_title_'+str(n)))
+        up,down=st.columns(2)
+        with up:st.button('Move Segment Earlier',key=widget_key(s,'segment_up'),disabled=uninterrupted or ids.index(n)==0,on_click=move_segment,args=(s,n,-1))
+        with down:st.button('Move Segment Later',key=widget_key(s,'segment_down'),disabled=uninterrupted or ids.index(n)==len(ids)-1,on_click=move_segment,args=(s,n,1))
+        raw=values(s);types=deepcopy(raw.get('segment_types') or {});kind=types.get(str(n),'Additional');kind=kind if kind in SEGMENTS else 'Additional'
+        if not uninterrupted:types[str(n)]=st.selectbox('Segment Type',SEGMENTS,index=SEGMENTS.index(kind),key=widget_key(s,'segment_type_'+str(n)))
+        else:types[str(n)]=kind
+        if raw.get('segment_types') or types[str(n)]!='Additional':
+            raw['segment_types']=types;s['format_template_values']={**(s.get('format_template_values') or {}),'podcast_script':raw}
     for item in rows:
-        if item['group_number']==group:item['group_title']=title
+        if item['group_number']==group:item['group_title']=title_value
         if item['unit_id']==n:item['title']=segment_title
     s[plan_key(s)]=canonical_plan(s,rows)
-    with st.container(horizontal=True,gap='small'):
-        st.button('Move Episode Earlier',key=widget_key(s,'episode_up'),disabled=groups.index(group)==0,on_click=move_episode,args=(s,group,-1))
-        st.button('Move Episode Later',key=widget_key(s,'episode_down'),disabled=groups.index(group)==len(groups)-1,on_click=move_episode,args=(s,group,1))
-        st.button('Move Segment Earlier',key=widget_key(s,'segment_up'),disabled=uninterrupted or ids.index(n)==0,on_click=move_segment,args=(s,n,-1))
-        st.button('Move Segment Later',key=widget_key(s,'segment_down'),disabled=uninterrupted or ids.index(n)==len(ids)-1,on_click=move_segment,args=(s,n,1))
-    raw=values(s);types=deepcopy(raw.get('segment_types') or {});kind_key=widget_key(s,'segment_type_'+str(n))
-    kind=types.get(str(n),'Additional');kind=kind if kind in SEGMENTS else 'Additional'
-    if not uninterrupted:types[str(n)]=st.selectbox('Segment Type',SEGMENTS,index=SEGMENTS.index(kind),key=kind_key)
-    else:types[str(n)]=kind
-    if raw.get('segment_types') or types[str(n)]!='Additional':
-        raw['segment_types']=types;s['format_template_values']={**(s.get('format_template_values') or {}),'podcast_script':raw}
     k=editor_key(s,n);buffer=deepcopy(s.get(buffers_key(s)) or {})
     if k not in s:s[k]=buffer.get(n,blocks(s).get(n,''))
-    with st.container(horizontal=True,gap='small'):
-        speaker=st.selectbox('Speaker',SPEAKERS,key=widget_key(s,'speaker'))
-        custom=st.text_input('Custom Speaker',key=widget_key(s,'custom_speaker')) if speaker=='Custom speaker' else ''
-        label=(custom or speaker).strip().upper()
-        if label=='CUSTOM SPEAKER':label='SPEAKER'
-        st.button('Insert Speaker Label',key=widget_key(s,'insert_speaker'),on_click=append_token,args=(s,n,label+': '))
-        cue=st.selectbox('Production Cue',['MUSIC','SFX','PAUSE','TRANSITION'],key=widget_key(s,'cue'))
-        st.button('Insert Production Cue',key=widget_key(s,'insert_cue'),on_click=append_token,args=(s,n,'['+cue+(': ' if cue!='PAUSE' else '')+']'))
-    text=st.text_area('Podcast Script',height=420,key=k)
-    buffer[n]=text;s[buffers_key(s)]=buffer
-    writing_tools(context,n,uninterrupted)
-    from .formatting import render as preview
-    st.subheader('Recording Script Preview');preview(st,text)
+    left,right=st.columns([.6,.4],gap='small')
+    with left,st.container(key='wbs_podcast_script_section',border=False):
+        st.markdown('<div class="wbs-podcast-working-heading">Podcast Script Editor</div>',unsafe_allow_html=True)
+        with st.expander('Speaker and Production Cues',expanded=False):
+            speaker=st.selectbox('Speaker',SPEAKERS,key=widget_key(s,'speaker'))
+            custom=st.text_input('Custom Speaker',key=widget_key(s,'custom_speaker')) if speaker=='Custom speaker' else ''
+            label=(custom or speaker).strip().upper()
+            st.button('Insert Speaker Label',key=widget_key(s,'insert_speaker'),on_click=append_token,args=(s,n,label+': '))
+            cue=st.selectbox('Production Cue',['MUSIC','SFX','PAUSE','TRANSITION'],key=widget_key(s,'cue'))
+            st.button('Insert Production Cue',key=widget_key(s,'insert_cue'),on_click=append_token,args=(s,n,'['+cue+(': ' if cue!='PAUSE' else '')+']'))
+        text=st.text_area('Podcast Script',height=540,key=k)
+        buffer[n]=text;s[buffers_key(s)]=buffer
+        st.markdown('<p class="wbs-podcast-working-note">Working segment — '+str(len(text.split()))+' words. Changes are saved when you click SAVE.</p>',unsafe_allow_html=True)
+        with st.expander('Recording Script Preview',expanded=False):
+            from .formatting import render as preview
+            preview(st,text)
+    with right,st.container(key='wbs_podcast_rewrite_section',border=False):
+        from .rewrite_controls import render as rewrite
+        rewrite(context,n,text)
+        writing_tools(context,n,uninterrupted)
+
 
 def footer(context):
     st=context['st']
@@ -199,7 +205,8 @@ def run(namespace):
     from core.shared_presentation import render as shared
     from core.format_presentation import render_style
     shared(st);render_style(st)
-    st.markdown('<style>'+CSS.replace('\n',' ')+'</style>',unsafe_allow_html=True)
+    from .presentation import install
+    install(st)
     from core.structure_ui import project_header
     project_header(context,show=False)
     from quill.modular_context import prepare
@@ -208,29 +215,9 @@ def run(namespace):
         main,quill=st.columns([2.65,1.15],gap='large')
         with main,st.container(key='wbs_podcast_stage3'):
             render(context)
+            footer(context)
         with quill:
-            from core.format_services import coach
+            from .presentation import coach
             coach(context)
-    footer(context)
 
-CSS="""
-.st-key-wbs_podcast_writing_panel {background:#E3DACA!important;border-color:#A79D8C!important;border-radius:12px;padding:12px!important;}
-body .st-key-wbs_podcast_stage3.st-key-wbs_podcast_stage3.st-key-wbs_podcast_stage3 :is(.wbs-podcast-title,h3,h4),body .st-key-wbs_podcast_stage3.st-key-wbs_podcast_stage3.st-key-wbs_podcast_stage3 :is(h3,h4) * {color:#FFFFFF!important;-webkit-text-fill-color:#FFFFFF!important;}
-body .st-key-wbs_podcast_stage3.st-key-wbs_podcast_stage3.st-key-wbs_podcast_stage3 :is(input,textarea,[data-baseweb=select] > div) {background:#71685D!important;color:#FFFFFF!important;-webkit-text-fill-color:#FFFFFF!important;}
-.st-key-wbs_podcast_stage3 {background:#F0EBE3!important;padding:0;color:#000;}
-.st-key-wbs_podcast_stage3 .wbs-podcast-demo-note {background:#D9EAF7!important;color:#000!important;padding:7px 10px;margin:0;}
-.st-key-wbs_podcast_stage3 .wbs-podcast-title {display:inline-block;background:#71685D!important;color:#fff!important;padding:10px 14px;border-radius:5px;font-weight:700;}
-.st-key-wbs_podcast_stage3 :is(h3,h4) {background:#1B3658!important;color:#fff!important;padding:10px 12px;border-radius:5px;}
-.st-key-wbs_podcast_stage3 :is(h3,h4) * {color:#fff!important;}
-.st-key-wbs_podcast_stage3 :is(input,textarea,[data-baseweb="select"] > div) {background:#71685D!important;color:#fff!important;-webkit-text-fill-color:#fff!important;}
-.st-key-wbs_podcast_stage3 .wbs-podcast-script-preview {background:#E3DACA!important;color:#000!important;padding:12px;border-radius:6px;}
-.st-key-wbs_podcast_stage3 .wbs-podcast-script-preview * {color:#000!important;-webkit-text-fill-color:#000!important;}
-.st-key-wbs_podcast_navigation {background:#F0EBE3!important;border:1px solid #A79D8C!important;border-radius:12px;padding:12px 18px!important;}
-.st-key-wbs_podcast_nav_row {display:flex!important;flex-direction:row!important;align-items:center!important;flex-wrap:nowrap!important;gap:16px!important;}
-.st-key-wbs_podcast_nav_row > .st-key-podcast_stage3_save {flex:0 0 172px!important;width:172px!important;margin-left:calc(50% - 86px)!important;}
-.st-key-wbs_podcast_nav_row > .st-key-podcast_stage3_continue {flex:0 1 320px!important;width:min(320px,calc(50% - 102px))!important;min-width:0!important;}
-.st-key-wbs_podcast_navigation button {height:40px!important;font-weight:700!important;background:#71685D!important;color:#fff!important;}
-.st-key-wbs_podcast_navigation button * {color:#fff!important;}
-.st-key-wbs_podcast_navigation .st-key-podcast_stage3_save button {background:#C84242!important;border-color:#C84242!important;width:100%!important;}
-.st-key-wbs_podcast_navigation .st-key-podcast_stage3_continue button {width:100%!important;}
-"""
+CSS=''  # Centralized locked master stylesheet supplies Podcast visuals.

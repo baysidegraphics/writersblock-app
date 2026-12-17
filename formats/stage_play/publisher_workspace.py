@@ -2,6 +2,7 @@
 from html import escape
 import hashlib,json
 from core.text import get_text_signature
+from core.publisher_metadata import assessment_metadata
 FMT='stage_play'
 class Notes:
     def __init__(self,ui):self.ui=ui
@@ -15,49 +16,41 @@ def identity(context):
     return dict(project_id=context['get_active_project_id'](),user_id=context['get_current_user_id'](),revision_id=state.get('_wbs_active_saved_session_row_id'),format_id=FMT)
 def scope(context,source):
     i=identity(context)
-    return '_theatre_publisher_pending_'+hashlib.sha256(json.dumps([i,source],sort_keys=True).encode()).hexdigest()
+    return '_theatre_publisher_pending_'+hashlib.sha256(json.dumps([i,source,assessment_metadata(context['st'].session_state,FMT)],sort_keys=True).encode()).hexdigest()
 def generate(context,source):
-    from core.publisher_assessment import read_saved_revision
-    from core.publisher_evaluation import generate_assessment
-    i=identity(context);client=context['supabase'];state=context['st'].session_state
-    if state.get('demo_mode') or not state.get('wbs_stage5_consent_'+FMT+'_'+str(i['revision_id'])):raise PermissionError('Paid-API consent is required before generating an assessment.')
-    row,_,saved=read_saved_revision(client,**i)
-    from core.publisher_history import report_history
-    if report_history(client,source=source,**i):raise ValueError('An assessment already exists for this saved source. Open the saved report instead.')
-    if saved!=source or not context['wbs_editorial_ready_for_assessment']():raise ValueError('Reload the approved saved manuscript before assessment.')
-    report=generate_assessment(state.get('backend'),title=context['get_project_title'](),format_name='Stage Play / Theatre Script',format_id=FMT,manuscript=source)
-    current,_,checked=read_saved_revision(client,**i)
-    if checked!=source or current.get('version_number')!=row.get('version_number') or not context['wbs_editorial_ready_for_assessment']():raise ValueError('The approved revision changed during generation. Nothing was saved.')
-    document=dict(schema_version='publisher-readiness-v2',project_id=str(i['project_id']),format_id=FMT,format_name='Stage Play / Theatre Script',source_revision_id=str(i['revision_id']),source_revision_number=row.get('version_number'),manuscript_sha256=hashlib.sha256(source.strip().encode()).hexdigest(),source_signature=get_text_signature(source),title=context['get_project_title'](),model=str(getattr(state.get('backend'),'model_name','') or ''),report=report)
+    from core.publisher_evaluation_service import prepare_structured_assessment
+    from core.publisher_metadata import assessment_metadata
+    state=context['st'].session_state;i=identity(context)
+    if state.get('demo_mode') or not state.get('wbs_stage5_consent_'+FMT+'_'+str(i['revision_id'])):
+        raise PermissionError('Paid-API consent is required before generating an assessment.')
+    document=prepare_structured_assessment(context['supabase'],state.get('backend'),**i,
+        format_name=FMT,title=context['get_project_title'](),expected_source=source,
+        approval_check=context['wbs_editorial_ready_for_assessment'],
+        expected_metadata=assessment_metadata(state,FMT))
     state[scope(context,source)]=document
     return document
 
+
 def save_pending(context,source):
-    st=context['st'];state=st.session_state;i=identity(context)
-    from core.publisher_assessment import read_saved_revision
-    from core.publisher_history import report_history
-    from core.publisher_evaluation_service import next_assessment_number
-    from core.publisher_presentation import parse_assessment_json
-    _,_,saved=read_saved_revision(context['supabase'],**i)
-    if saved!=source or state.get('current_draft_output')!=source or not context['wbs_editorial_ready_for_assessment']():raise ValueError('The approved saved manuscript changed. Regenerate the assessment for this revision.')
-    pending=state.get(scope(context,source));history=report_history(context['supabase'],source=source,**i)
-    if history:
-        if not pending or any(doc==pending for _,doc in history):
-            state.pop(scope(context,source),None);return True
-        raise ValueError('An assessment was saved while this proposal was open. Reload the saved report.')
-    if not pending:raise ValueError('Generate and review the assessment before SAVE, or use Skip Optional Assessment.')
-    if pending['source_signature']!=get_text_signature(source):raise ValueError('The generated assessment is outdated.')
-    parse_assessment_json(json.dumps(pending['report']))
-    if not any(doc==pending for _,doc in history):
-        result=context['supabase'].table('writersblock_project_drafts').insert(dict(project_id=str(i['project_id']),user_id=str(i['user_id']),draft_type='publisher_assessment',version_number=next_assessment_number(context['supabase'],i['project_id'],i['user_id']),draft_title='Publisher Assessment — Stage Play / Theatre Script',draft_content=json.dumps(pending,ensure_ascii=False))).execute()
-        if not getattr(result,'data',None):raise RuntimeError('The assessment save was not confirmed.')
+    from core.publisher_evaluation_service import save_structured_assessment,current_methodology_history,verify_existing_assessment
+    from core.publisher_metadata import assessment_metadata
+    state=context['st'].session_state;i=identity(context);metadata=assessment_metadata(state,FMT)
+    pending=state.get(scope(context,source))
+    if not pending:
+        if verify_existing_assessment(context['supabase'],**i,expected_source=source,approval_check=context['wbs_editorial_ready_for_assessment'],expected_metadata=metadata):return True
+        raise ValueError('Generate and review the assessment before SAVE, or use Skip Optional Assessment.')
+    save_structured_assessment(context['supabase'],pending,**i,expected_source=source,
+        approval_check=context['wbs_editorial_ready_for_assessment'],expected_metadata=metadata)
     state.pop(scope(context,source),None)
-    st.success('Publisher assessment saved for this revision.');return True
+    context['st'].success('Publisher assessment saved for this revision.');return True
+
 
 def content(context):
     st=context['st'];state=st.session_state
-    if not context['wbs_editorial_ready_for_assessment']():
-        st.warning('Complete and save Stage 4 Editorial Review and Integrity before opening Stage 5.');return None
+    from core.stage_navigation import publisher_review_access
+    if not publisher_review_access(context):
+        from core.publisher_controls import warning
+        warning(st,'Load a saved project revision before reviewing Publisher Assessment history.');return None
     try:
         from core.publisher_assessment import read_saved_revision
         from core.publisher_history import report_history,render_history
@@ -66,16 +59,22 @@ def content(context):
         _,_,source=read_saved_revision(context['supabase'],**identity(context))
         if source!=state.get('current_draft_output'):raise ValueError('The open manuscript differs from its saved revision. Save or reload before assessment.')
         state['_wbs_stage5_passport']=(str(identity(context)['project_id']),str(identity(context)['revision_id']),get_text_signature(source))
-        history=report_history(context['supabase'],source=source,**identity(context))
-        render_history(Notes(st),history,title=context['get_project_title'](),revision_id=identity(context)['revision_id'],format_id=FMT)
-        with st.container(key='wbs_theatre_cost_group',gap=None):
-            render_publisher_submission_checklist(Notes(st),project_id=identity(context)['project_id'],format_id=FMT,format_name='Stage Play / Theatre Script')
-            st.html('<div class="wbs-theatre-cost-warning" role="note">A new assessment uses approximately '+str(planned_api_calls(source))+' AI request(s) and incurs provider token usage. Reopening a saved report makes no AI requests.</div>')
-        consent=st.checkbox('I understand this is an optional paid-API assessment and not a sales guarantee.',key='wbs_stage5_consent_'+FMT+'_'+str(identity(context)['revision_id']))
-        if st.button('Generate Publisher Assessment',key='wbs_publisher_assess_'+FMT+'_'+str(identity(context)['revision_id']),disabled=not consent or bool(state.get('demo_mode')) or bool(history),use_container_width=True):
-            generate(context,source)
-        pending=state.get(scope(context,source))
-        if pending:show_report(Notes(st),report_document=pending,title=context['get_project_title']())
+        from core.publisher_metadata import assessment_metadata
+        from core.publisher_evaluation_service import current_methodology_history
+        metadata=assessment_metadata(state,FMT)
+        history=report_history(context['supabase'],source=source,metadata=metadata,**identity(context))
+        current_history=current_methodology_history(context['supabase'],source=source,metadata=metadata,**identity(context))
+        with st.container(key='wbs_stage_play_assessment_section',border=False):
+            from core.publisher_controls import run_controls
+            requested=run_controls(st,source=source,approved=bool(context['wbs_editorial_ready_for_assessment']()),current_history=current_history,
+                consent_key='wbs_stage5_consent_'+FMT+'_'+str(identity(context)['revision_id']),button_key='wbs_publisher_assess_'+FMT+'_'+str(identity(context)['revision_id']))
+            render_history(Notes(st),history,title=context['get_project_title'](),revision_id=identity(context)['revision_id'],format_id=FMT)
+        with st.container(key='wbs_stage_play_checklist_section',border=False):
+            with st.container(key='wbs_theatre_cost_group',gap=None):
+                render_publisher_submission_checklist(Notes(st),project_id=identity(context)['project_id'],format_id=FMT,format_name='Stage Play / Theatre Script')
+            if requested:generate(context,source)
+            pending=state.get(scope(context,source))
+            if pending:show_report(Notes(st),report_document=pending,title=context['get_project_title']())
         if st.button('Skip Optional Assessment — Final Manuscript',key='wbs_skip_optional_assessment',use_container_width=True):
             from core.stage_navigation import after_approval
             after_approval(context,5)

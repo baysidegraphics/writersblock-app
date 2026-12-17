@@ -18,6 +18,14 @@ def working_key(state):
     return 'format_field_page_turn_'+str(state.get('current_project_id') or 'new')+'_'+str(state.get('_wbs_active_saved_session_row_id') or 'draft')+'_source'
 
 
+def paragraph_turns(source):
+    """Start a page paragraph after each author marker; retain existing paragraphs."""
+    def boundary(hit):
+        whitespace=hit.group(2)
+        return hit.group(1)+(whitespace if whitespace.count('\n')>=2 else '\n\n')
+    return re.sub(r'(\[Page Turn\]|\[PAGE TURN\])([ \t\r\n]*)',boundary,str(source))
+
+
 def pages(source):
     # Do not strip whitespace, collapse paragraphs, or discard blank pages.
     return TOKEN.split(str(source))
@@ -78,7 +86,11 @@ def save(context,source,save_as_new_version=False,version_name=None):
         from .page_images import reconcile
         if pending_layout is not None:
             for key in pending_layout:state[key]=deepcopy(saved_page_state.get(key))
+        rewrite_layout=deepcopy(state.get('children_publication_layout') or {})
+        rewrite_publication=deepcopy(state.get('publication_layout') or {})
         reconcile(state,old_source,source)
+        if context.get('_picture_rewrite_reconcile'):
+            context['_picture_rewrite_reconcile'](state,old_source,source,rewrite_layout,rewrite_publication)
         state['format_template_values']={**(state.get('format_template_values') or {}),state['active_format_id']:current}
         state['scene_blocks']={i:text for i,text in enumerate(parts,1)}
         state['current_draft_output']='\n\n'.join(parts)

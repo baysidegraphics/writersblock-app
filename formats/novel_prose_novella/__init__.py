@@ -11,6 +11,11 @@ def get_quill_instructions():
 def run_workflow(name, namespace):
     """Execute this format's own stage function with an isolated context."""
     from core.workflow_runtime import execute_format_workflow
+    if name == 'scene_scripting':
+        # Open the existing complete rewrite workspace by default. The original
+        # Return to scenes editor button retains chapter/image editor access.
+        from core.structure_ui import widget_key
+        namespace['st'].session_state.setdefault(widget_key(namespace['st'].session_state, 'legacy_tools'), True)
     return execute_format_workflow(FORMAT_ID, name, namespace)
 
 

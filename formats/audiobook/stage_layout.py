@@ -13,6 +13,7 @@ STAGES={'concept_development':1,'plot_architecture':2,'scene_scripting':3,
 
 
 def heading_group(st,title,note,*,class_name=''):
+    if title in ('Complete Manuscript — Review & Correct','📋 Optional Publisher Submission Checklist'):note=''
     st.markdown('<div class="wbs-audio-heading-group '+escape(class_name)+'"><div class="wbs-audio-heading">'+escape(title)+'</div><div class="wbs-audio-note">'+escape(note)+'</div></div>',unsafe_allow_html=True)
 
 
@@ -28,15 +29,28 @@ def project_title(context,full_width=False):
 
 class PageUI:
     """Presentation adapter only: underlying action/disabled contracts remain intact."""
-    def __init__(self,ui,stage):self.ui=ui;self.stage=stage
+    def __init__(self,ui,stage):self.ui=ui;self.stage=stage;self.group=None;self.phase=None
     def __getattr__(self,name):return getattr(self.ui,name)
     @property
     def session_state(self):return self.ui.session_state
+    def finish(self):
+        if self.group is not None:self.group.__exit__(None,None,None);self.group=None
+    def section(self,name):
+        if self.phase==name:return
+        self.finish();self.phase=name;self.group=self.ui.container(key='wbs_audiobook_'+name,border=False);self.group.__enter__()
+    def selectbox(self,label,*a,**kw):
+        if self.stage==5 and label=='Saved assessment reports':self.section('assessment_section')
+        return self.ui.selectbox(label,*a,**kw)
+    def info(self,body,*a,**kw):
+        if self.stage==5:
+            return self.ui.markdown('<p class="wbs-audio-essential-note">'+escape(str(body))+'</p>',unsafe_allow_html=True)
+        return self.ui.info(body,*a,**kw)
     def header(self,body,*a,**kw):
         if re.match(r'^\W*(?:(?:Step|Stage)\s+)?[1-6][.:\s]',str(body),re.I):return
         return self.ui.header(body,*a,**kw)
     def subheader(self,body,*a,**kw):
-        if self.stage==5 and str(body)=='📋 Optional Publisher Submission Checklist':return
+        if self.stage==5 and str(body)=='📋 Optional Publisher Submission Checklist':
+            self.section('checklist_section');return
         return self.ui.subheader(body,*a,**kw)
     def caption(self,body,*a,**kw):
         text=str(body)
@@ -78,8 +92,10 @@ def stage3(context):
 def stage5(context):
     from core.publisher_assessment import render_stage5
     st=context['st'];state=st.session_state
-    if not context['wbs_editorial_ready_for_assessment']():
-        st.warning('Complete and save Stage 4 Editorial Review and Integrity before opening Stage 5.');return
+    from core.stage_navigation import publisher_review_access
+    if not publisher_review_access(context):
+        from core.publisher_controls import warning
+        warning(st,'Load a saved project revision before reviewing Publisher Assessment history.');return
     render_stage5(st,supabase=context['supabase'],backend=state.get('backend'),
         project_id=context['get_active_project_id'](),user_id=context['get_current_user_id'](),
         title=context['get_project_title'](),revision_id=state.get('_wbs_active_saved_session_row_id'),
@@ -111,14 +127,13 @@ def stage6(context):
         st.warning('Save the adjusted image layout before downloading.');return
     from core.text import safe_download_stem
     stem=safe_download_stem(state.get('project_title') or 'manuscript')
-    from core.image_pdf import download,available
-    if available():download(st,build_docx(saved),stem,'publication_image',preserve_paragraph_layout=False)
     text=saved.get('current_draft_output') or ''
     from core.manuscript_structure import configured,export_text
     if configured(saved):text=export_text(saved)
-    with st.container(key='wbs_audiobook_final_downloads',horizontal=True,horizontal_alignment='center',gap='small'):
-        st.download_button('Download Formatted Manuscript (.docx)',data=build_docx(saved),file_name=stem+'.docx',mime='application/vnd.openxmlformats-officedocument.wordprocessingml.document',key='publication_docx')
-        st.download_button('Download Manuscript Text (.txt)',data=text,file_name=stem+'.txt',mime='text/plain',key='publication_txt')
+    from core.final_downloads import render as downloads,optional_pdf
+    blob=build_docx(saved)
+    downloads(st,blob,text,stem)
+    optional_pdf(st,blob,stem,'publication_image')
     # Optional Theatre generation/editing is hidden. Existing approved saved
     # production scripts remain downloadable, with their narration/cues intact.
     production=str(saved.get('audiobook_production_script') or '')
@@ -154,7 +169,11 @@ def run(name,namespace):
     ui=namespace['st'];ui.markdown(STYLE,unsafe_allow_html=True)
     ui.markdown('<span class="wbs-audiobook-master wbs-audiobook-master-'+str(stage)+'" style="display:none"></span>',unsafe_allow_html=True)
     # Concept and Plot retain their complete existing form renderers.
-    if stage in (1,2):return execute_format_workflow('audiobook',name,namespace)
+    if stage in (1,2):
+        try:return execute_format_workflow('audiobook',name,namespace)
+        finally:
+            from core.format_services import coach
+            coach(format_context('audiobook',namespace))
     from core.shared_presentation import render as shared_style
     from core.format_presentation import render_style
     shared_style(ui);render_style(ui)
@@ -184,9 +203,10 @@ def run(name,namespace):
                     elif stage==5:stage5(context)
                     else:stage6(context)
                 except ScreenComplete:stopped=True
+                finally:context['st'].finish()
             from core.format_services import coach
             coach(context)
-    if stage!=6 and toolbar:
+    if toolbar:
         with main:
             with ui.container(key='wbs_format_visual_toolbar',border=False):
                 if stage==5:

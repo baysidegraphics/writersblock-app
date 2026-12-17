@@ -15,8 +15,8 @@ def integrity_status(state,readonly=False):
 
 
 class ReviewUI:
-    def __init__(self,ui):
-        self.ui=ui;self.status_slot=None
+    def __init__(self,ui,formatter):
+        self.ui=ui;self.formatter=formatter;self.status_slot=None
         self.readonly=bool(ui.session_state.get('_reference_story_preview') or type(ui).__name__=='ViewerUI')
     def update_status(self):
         if self.status_slot is not None:self.status_slot.markdown('**'+integrity_status(self.ui.session_state,self.readonly)+'**')
@@ -43,6 +43,7 @@ class ReviewUI:
         return self.ui.button(label,*args,**kwargs)
     def markdown(self,body,*args,**kwargs):
         if 'Working Manuscript Word Count:' in str(body):return None
+        if str(body)==str(self.ui.session_state.get('project_integrity_report') or '') and str(body).strip():return self.ui.markdown(self.formatter(str(body)),unsafe_allow_html=True)
         return self.ui.markdown(body,*args,**kwargs)
 
 
@@ -87,9 +88,14 @@ def run(namespace):
             revision=context.get('_wbs_display_revision');label='V-'+str(revision) if revision is not None else 'Unsaved'
             st.markdown('<div class="wbs-stage_play-title">'+escape(str(s.get('project_title') or 'Untitled Project'))+' | '+escape(label)+'</div>',unsafe_allow_html=True)
             with st.container(key='wbs_theatre_review_panel',border=True):
-                review=dict(context);review['st']=ReviewUI(st)
+                review=dict(context);review['st']=ReviewUI(st,context['render_project_integrity_report_html'])
                 _review(review)
                 review['st'].update_status()
+            from core.stage_navigation import review_destination
+            from .visual import DestinationUI
+            destinations=dict(context);destinations['st']=DestinationUI(st)
+            with st.container(key='wbs_stage_play_review_destination',border=False):review_destination(destinations)
+
         with quill:
             from core.format_services import coach
             coach(context)

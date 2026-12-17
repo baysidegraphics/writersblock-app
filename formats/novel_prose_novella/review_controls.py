@@ -33,7 +33,7 @@ def panel(context):
         except Exception as exc:st.error('Integrity review failed: '+str(exc))
         finally:state.pop('_novel_integrity_running',None)
         show()
-    if report_status(state)=='PASS':st.markdown(state['project_integrity_report'])
+    if report_status(state)=='PASS':st.markdown(context['render_project_integrity_report_html'](state['project_integrity_report']),unsafe_allow_html=True)
 
 def save_approval(context):
     state=context['st'].session_state

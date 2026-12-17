@@ -165,7 +165,12 @@ def run_workflow(name, namespace):
     try:
         context=format_context(fmt,namespace)
         from core.image_library import navigation,render as render_library
-        if navigation(context):return render_library(context)
+        if fmt!='childrens_interactive_educational' and navigation(context):return render_library(context)
+        if name=='editorial_review' and not namespace['st'].session_state.get('export_view') and not namespace['st'].session_state.get('show_saved_version_manager'):
+            from core.editorial_profiles import PROFILES
+            if fmt in PROFILES:
+                from core.editorial_workspace import render
+                return render(context)
         return get_format(fmt).run_workflow(name, namespace)
     finally:
         if name=='final_manuscript' or (name=='editorial_review' and namespace['st'].session_state.get('export_view')):

@@ -3,7 +3,8 @@ from . import FORMAT_ID
 
 def render(context):
     st=context['st'];st.header('2. Chapter Organization — Life Story Architecture')
-    edit_table(context,FORMAT_ID,'chapters','Author Chapter Plan',('chapter_number','title','life_period','event_ids','focus'))
+    with st.container(key='wbs_bio_chapter_plan',border=True):
+        edit_table(context,FORMAT_ID,'chapters','Author Chapter Plan',('chapter_number','title','life_period','event_ids','focus'))
     if st.button('Approve And Save Chapter Organization',key='bio_plan_save'):
         values=data(st.session_state,FORMAT_ID);chapters=values.get('chapters') or []
         if not chapters:st.warning('Add at least one chapter before approving the plan.')

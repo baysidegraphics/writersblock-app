@@ -8,6 +8,7 @@ class PreviewUI:
 def title(context):
     state=context['st'].session_state;revision=context.get('_wbs_display_revision')
     label=str(state.get('project_title') or 'Untitled Project')+' — '+('V-'+str(revision) if revision is not None else 'Revision unverified')
+    context['st'].markdown('<div class="wbs-novel-review-title-label">Current Project Title/Version</div>',unsafe_allow_html=True)
     context['st'].markdown('<div class="wbs-novel-review-title">'+escape(label)+'</div>',unsafe_allow_html=True)
 def install(st):
     st.markdown('<div class="wbs-novel-review-marker"></div><style>'+CSS.replace('\n',' ')+'</style>',unsafe_allow_html=True)

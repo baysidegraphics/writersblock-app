@@ -218,7 +218,7 @@ def preview(st,state,n,text,*,payload_only=False):
     signature=hashlib.sha256(repr(payload).encode()).hexdigest()[:20]
     if payload_only:return dict(body=body,width=s['width'],height=s['height'],margin=s['margin'],fontSize=s['font_size'],page=n,knownOverflow=overflow_estimate(state,text,item),geometry={'placement':placement,'imageWidth':iw,'imageHeight':ih})
     return render(st,body=body,width=s['width'],height=s['height'],margin=s['margin'],font_size=s['font_size'],
-                  page=n,key='wbs_picture_physical_preview_'+str(state.get('current_project_id'))+'_'+signature,
+                  review=getattr(st,'stage',None)==4,page=n,key='wbs_picture_physical_preview_'+str(state.get('current_project_id'))+'_'+signature,
                   estimated_overflow=overflow_estimate(state,text,item),
                   geometry={'placement':placement,'imageWidth':iw,'imageHeight':ih,'size':item.get('size','Fit Page'),'customPercent':item.get('custom_percent',40)})
 

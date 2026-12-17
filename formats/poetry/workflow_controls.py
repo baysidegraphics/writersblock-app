@@ -82,10 +82,13 @@ def architecture_choices(context):
             raw['planning_options']=parsed;put_data(s,'poetry',raw)
         except (ValueError,RuntimeError) as exc:st.error(str(exc))
     choices=values(s).get('planning_options') or {}
+    if raw.get('selected_plan') in ('A','B','C'):
+        st.markdown('<div class="wbs-poetry-saved-option" data-saved-option="'+raw['selected_plan']+'">Saved: Option '+raw['selected_plan']+'</div>',unsafe_allow_html=True)
+    st.markdown('<p class="wbs-poetry-selection-instruction">Select a development option. Nothing changes until you click SAVE.</p>',unsafe_allow_html=True)
     columns=st.columns(3)
     for col,letter in zip(columns,'ABC'):
-        with col,st.container(border=True):
-            st.subheader('Option '+letter)
+        with col,st.container(border=True,key='wbs_poetry_option_'+letter):
+            st.markdown('<h5 class="wbs-plot-option-title">Option '+letter+'</h5>',unsafe_allow_html=True)
             if letter in choices:st.write(choices[letter])
             selected=values(s).get('selected_plan')==letter
             if st.button(('Selected Path ' if selected else 'Select Path ')+letter,key='poetry_select_'+letter,disabled=letter not in choices):
@@ -95,7 +98,7 @@ def architecture_choices(context):
 
 def writing_tools(context,ident,editor_key):
     st=context['st'];s=st.session_state
-    with st.expander('Rewrite / Improve Selected Poem',expanded=False):
+    with st.expander('Rewrite / Improve Selected Poem',expanded=True):
         mode=st.selectbox('Rewrite Mode',['Creative Rewrite / Improve Poem','Polish Only / Preserve Structure'],key=editor_key+'_rewrite_mode')
         direction=st.text_area('Author Instructions',key=editor_key+'_rewrite_direction')
         original=str(s.get(editor_key) or '')

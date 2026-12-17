@@ -1,0 +1,237 @@
+{
+  "version": "industry-source-review-2026-12-16",
+  "checked_on": "2026-12-16",
+  "interpretation": "Professional guidance, scoped recipient rules and WBS judgements are distinct. No source validates the WBS weights.",
+  "sources": {
+    "ciep": {
+      "id": "ciep",
+      "organization": "CIEP",
+      "title": "Introduction to Fiction Editing",
+      "url": "https://www.ciep.uk/learn-and-develop/training-courses/introduction-to-fiction-editing-e-learning.html",
+      "scope": "Professional fiction editing; not a numerical acquisition rubric",
+      "kind": "professional_practice",
+      "checked_on": "2026-12-15",
+      "note": "Plot, voice, viewpoint, dialogue and narrative consistency inform editorial review."
+    },
+    "one_story": {
+      "id": "one_story",
+      "organization": "One Story",
+      "title": "Submit a Story",
+      "url": "https://one-story.com/write/submit-a-story/",
+      "scope": "One Story literary-fiction submissions only; check live call before submission",
+      "kind": "recipient_requirement",
+      "checked_on": "2026-12-15",
+      "note": "Recipient sets length, file, cover-letter, prior-publication and AI-use conditions; these are not universal short-story rules."
+    },
+    "dha": {
+      "id": "dha",
+      "organization": "David Higham Associates",
+      "title": "Submissions",
+      "url": "https://davidhigham.co.uk/submissions/",
+      "scope": "This agency and its agents only; adult fiction, nonfiction and children have different packages",
+      "kind": "recipient_requirement",
+      "checked_on": "2026-12-15",
+      "note": "Adult fiction uses chapters and synopsis; nonfiction uses proposal, sources and credentials; picture-book authors can submit full texts separately from illustrator samples."
+    },
+    "poetry_policy": {
+      "id": "poetry_policy",
+      "organization": "Poetry Foundation",
+      "title": "Editorial Policy",
+      "url": "https://www.poetryfoundation.org/about-us/editorial-policy",
+      "scope": "Poetry editorial practice; July 2025 policy",
+      "kind": "professional_practice",
+      "checked_on": "2026-12-15",
+      "note": "Aesthetic diversity and collaborative editorial judgement; not compulsory rhyme, meter or one poetic form."
+    },
+    "poetry_submit": {
+      "id": "poetry_submit",
+      "organization": "Poetry magazine",
+      "title": "Official submission manager",
+      "url": "https://poetry.submittable.com/submit",
+      "scope": "This magazine; category and open-call rules vary",
+      "kind": "recipient_requirement",
+      "checked_on": "2026-12-15",
+      "note": "Text, translation, visual and video submissions have distinct requirements; check publication history, human-authorship policy and current category limits."
+    },
+    "nicholl": {
+      "id": "nicholl",
+      "organization": "Academy of Motion Picture Arts and Sciences",
+      "title": "Nicholl Scoring Rubric",
+      "url": "https://www.oscars.org/sites/oscars/files/2025-05/Nicholl_Scoring_Rubric_0.pdf",
+      "scope": "Nicholl feature screenplay evaluation; published 2025",
+      "kind": "professional_rubric",
+      "checked_on": "2026-12-15",
+      "note": "Story, voice, characters, craft and thematic or emotional distinction; no WBS percentage validation."
+    },
+    "page": {
+      "id": "page",
+      "organization": "PAGE International Screenwriting Awards",
+      "title": "Judging Procedure",
+      "url": "https://pageawards.com/the-contest/judging-procedure/",
+      "scope": "This competition only",
+      "kind": "competition_methodology",
+      "checked_on": "2026-12-15",
+      "note": "Ten elements scored 1–10 constitute a contest-specific numerical rubric, not a universal screenplay weighting standard."
+    },
+    "dg": {
+      "id": "dg",
+      "organization": "Dramatists Guild",
+      "title": "Script Formats",
+      "url": "https://www.dramatistsguild.com/script-formats",
+      "scope": "Professional play and musical script guidance; examples are guidelines, not mandatory for every opportunity",
+      "kind": "professional_practice",
+      "checked_on": "2026-12-15",
+      "note": "Readable performance documents, clear speakers, stage action and structural identification appropriate to the work."
+    },
+    "royal_court": {
+      "id": "royal_court",
+      "organization": "Royal Court Theatre",
+      "title": "Submit Your Play",
+      "url": "https://royalcourttheatre.com/write-and-create/writers/script-submissions-invitations/submit-your-play/",
+      "scope": "Royal Court open submissions only",
+      "kind": "recipient_requirement",
+      "checked_on": "2026-12-15",
+      "note": "Its full-length-play eligibility and document rules must not exclude short plays from WBS editorial assessment."
+    },
+    "youtube_shorts": {
+      "id": "youtube_shorts",
+      "organization": "YouTube",
+      "title": "Understand three-minute YouTube Shorts",
+      "url": "https://support.google.com/youtube/answer/15424877?hl=en",
+      "scope": "YouTube Shorts upload eligibility; date and channel conditions apply",
+      "kind": "platform_requirement",
+      "checked_on": "2026-12-15",
+      "note": "Current qualifying square or vertical uploads may run up to three minutes; music and claims require separate checks."
+    },
+    "youtube_policy": {
+      "id": "youtube_policy",
+      "organization": "YouTube",
+      "title": "Channel monetization policies",
+      "url": "https://support.google.com/youtube/answer/1311392?hl=en",
+      "scope": "YouTube channel monetization; not script quality or a revenue prediction",
+      "kind": "platform_requirement",
+      "checked_on": "2026-12-15",
+      "note": "Originality, inauthentic or reused content and policy compliance are distinct from editorial engagement potential."
+    },
+    "youtube_disclosure": {
+      "id": "youtube_disclosure",
+      "organization": "YouTube",
+      "title": "Disclosing use of altered or synthetic content",
+      "url": "https://support.google.com/youtube/answer/14328491?hl=en",
+      "scope": "YouTube disclosure policy for qualifying altered or synthetic content",
+      "kind": "platform_requirement",
+      "checked_on": "2026-12-16",
+      "note": "Check applicable disclosure obligations and actual production content; do not infer compliance from a script."
+    },
+    "acx_notes": {
+      "id": "acx_notes",
+      "organization": "ACX",
+      "title": "Director's Notes for Your ACX Production",
+      "url": "https://www.acx.com/mp/blog/directors-notes-for-your-acx-production",
+      "scope": "Preproduction author/narrator collaboration; September 2024 guidance",
+      "kind": "professional_practice",
+      "checked_on": "2026-12-15",
+      "note": "Pronunciation, tone, relevant character information and production communication; not a mandate for dramatic characters in nonfiction."
+    },
+    "acx_specs": {
+      "id": "acx_specs",
+      "organization": "ACX",
+      "title": "ACX audio submission requirements",
+      "url": "https://www.acx.com/help/article/what-are-the-acx-audio-submission-requirements",
+      "scope": "ACX finished audio only; directly verified in rendered official page on 2026-12-16",
+      "kind": "platform_requirement",
+      "checked_on": "2026-12-16",
+      "note": "Finished-file limits and content checks apply to delivered audio, not manuscript editorial scores. No acoustic compliance is established by text or author assertions."
+    },
+    "scbwi": {
+      "id": "scbwi",
+      "organization": "SCBWI Long Island",
+      "title": "Picture-book workshop event notes",
+      "url": "https://www.scbwi.org/regions/longislandny/event-notes",
+      "scope": "Professional craft guidance, not universal publisher submission rules",
+      "kind": "professional_practice",
+      "checked_on": "2026-12-15",
+      "note": "Read-aloud qualities, page turns, illustration interplay, word choice and emotional engagement inform picture-book review."
+    },
+    "sjn": {
+      "id": "sjn",
+      "organization": "Solutions Journalism Network",
+      "title": "Guidance for Teaching Audio Stories and Podcasts",
+      "url": "https://www.solutionsjournalism.org/learning-lab/toolkits-guides/module/guidance-teaching-audio-stories-and-podcasts",
+      "scope": "Reported and narrative audio journalism; not mandatory structure for every podcast",
+      "kind": "professional_practice",
+      "checked_on": "2026-12-15",
+      "note": "Write for listening, signpost transitions and give interview excerpts a clear purpose; adapt to the chosen episode type."
+    },
+    "apple_content": {
+      "id": "apple_content",
+      "organization": "Apple Podcasts",
+      "title": "Content guidelines",
+      "url": "https://podcasters.apple.com/support/891-content-and-subscription-guidelines",
+      "scope": "Apple Podcasts distributed content and metadata",
+      "kind": "platform_requirement",
+      "checked_on": "2026-12-15",
+      "note": "Accurate metadata, rights, explicit-content labelling and applicable AI audio/video disclosures are separate compliance requirements."
+    },
+    "apple_feed": {
+      "id": "apple_feed",
+      "organization": "Apple Podcasts",
+      "title": "RSS feed requirements",
+      "url": "https://podcasters.apple.com/support/823-podcast-requirements",
+      "scope": "Finished hosted podcast RSS delivery only",
+      "kind": "platform_requirement",
+      "checked_on": "2026-12-15",
+      "note": "Validate actual feed, episode delivery, artwork and metadata; a recording script cannot demonstrate RSS compliance."
+    },
+    "oha": {
+      "id": "oha",
+      "organization": "Oral History Association",
+      "title": "Oral History Best Practices",
+      "url": "https://oralhistory.org/best-practices/",
+      "scope": "Oral-history interviews and their use; not all memoir content",
+      "kind": "professional_practice",
+      "checked_on": "2026-12-15",
+      "note": "Document informed consent, preserve context and distinguish subjective recollection from independently verified factual information."
+    },
+    "authors_guild": {
+      "id": "authors_guild",
+      "organization": "Authors Guild",
+      "title": "Legal Issues When Writing about Real People",
+      "url": "https://authorsguild.org/resource/legal-issues-when-writing-about-real-people/",
+      "scope": "Professional issue-spotting; not jurisdiction-specific legal clearance",
+      "kind": "professional_practice",
+      "checked_on": "2026-12-15",
+      "note": "Writing about real people warrants appropriate rights and privacy review; WBS cannot confer legal approval."
+    },
+    "naeyc": {
+      "id": "naeyc",
+      "organization": "NAEYC",
+      "title": "Principles of Child Development and Learning",
+      "url": "https://www.naeyc.org/resources/position-statements/dap/principles",
+      "scope": "Developmentally appropriate practice from birth through age eight",
+      "kind": "professional_framework",
+      "checked_on": "2026-12-15",
+      "note": "Consider developmental, individual and cultural context, meaningful engagement and play. Do not extrapolate this age scope to all learners."
+    },
+    "cast": {
+      "id": "cast",
+      "organization": "CAST",
+      "title": "Universal Design for Learning Guidelines 3.0",
+      "url": "https://udlguidelines.cast.org/",
+      "scope": "2024 UDL framework; not educational product certification",
+      "kind": "professional_framework",
+      "checked_on": "2026-12-15",
+      "note": "Consider learner variability through engagement, representation, and action and expression; measured outcomes require separate evidence."
+    },
+    "tcr": {
+      "id": "tcr",
+      "organization": "Teacher Created Resources",
+      "title": "Manuscript Submission Guidelines",
+      "url": "https://www.teachercreated.com/contact/manuscript-submission-guide.pdf",
+      "scope": "Publisher-specific, older undated posted PDF; reconfirm current submission channel and terms",
+      "kind": "recipient_requirement",
+      "checked_on": "2026-12-15",
+      "note": "Educational resource proposals identify audience, objectives and standards correlation; classroom-use evidence is distinct from a manuscript judgement."
+    }
+  }
+}

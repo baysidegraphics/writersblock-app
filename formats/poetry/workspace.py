@@ -3,7 +3,7 @@ from uuid import uuid4
 from core.format_services import data,put_data,key,save_checkpoint,approve,approved_saved,coach
 from .state import values,poems,update,compose,validate
 STAGES={'concept_development':1,'plot_architecture':2,'scene_scripting':3,'editorial_review':4,'publisher_assessment':5,'final_manuscript':6}
-TITLES=('Concept Development','Plot Architecture','Scene Scripting','Editorial & Publisher Review','Publisher & Market Readiness','Final Manuscript Save/Print/Export')
+TITLES=('Concept Development','Plot Architecture','Scene Scripting','Editorial & Publisher Review','Publisher & Market Readiness','Final Manuscript')
 STYLE_FIELDS={
  'Free Verse':(('line_preferences','Line and stanza preferences'),('visual_arrangement','Visual arrangement')),
  'Rhymed Poetry':(('rhyme_scheme','Rhyme scheme'),('stanza_structure','Stanza structure')),
@@ -49,46 +49,50 @@ def _development(context,raw,style):
     raw['font']=st.selectbox('Poetry Font',['Courier New','Times New Roman','Arial'],index=['Courier New','Times New Roman','Arial'].index(raw.get('font','Courier New')),key=key(context,'poetry','font'))
     raw['font_size']=st.number_input('Poetry Font Size',min_value=6,max_value=72,value=int(raw.get('font_size',12)),key=key(context,'poetry','font_size'))
     put_data(state,'poetry',raw);fields(context,STYLE_FIELDS[raw['poetry_style']])
+    fields(context,(('themes','Themes and Emotional Movement'),('imagery','Imagery and Motifs'),('rhythm','Rhythm, Meter and Rhyme Plan'),('stanzas','Line and Stanza Plan')))
 
 def architecture(context):
     st=context['st'];st.subheader('Plot Architecture')
     from .workflow_controls import architecture_choices
     architecture_choices(context)
-    fields(context,(('architecture','Poem / Collection Structure'),('themes','Themes and Emotional Movement'),('imagery','Imagery and Motifs'),('rhythm','Rhythm, Meter and Rhyme Plan'),('stanzas','Line and Stanza Plan')))
+    fields(context,(('architecture','Poem / Collection Structure'),))
     if values(st.session_state).get('poetry_style')=='Poetry Collection' or values(st.session_state).get('collection_organization'):
         fields(context,(('collection_organization','Sections and Poem Ordering'),))
 
 def composition(context):
     st=context['st'];state=st.session_state;rows=poems(state)
     st.subheader('Scene Scripting')
-    selected=st.selectbox('Select Poem',list(range(len(rows))),format_func=lambda n:rows[n].get('title') or 'Poem '+str(n+1),key=key(context,'poetry','selected_poem'))
-    p=rows[selected];ident=p['id']
-    p['title']=st.text_input('Poem Title',value=str(p.get('title') or ''),key=key(context,'poetry',ident+'_title'))
-    p['alignment']=st.selectbox('Poem Alignment',['Left','Center','Right'],index=['Left','Center','Right'].index(p.get('alignment','Left')),key=key(context,'poetry',ident+'_alignment'))
-    editor_key=key(context,'poetry',ident+'_body')
-    if editor_key not in state:state[editor_key]=p.get('text','')
-    if state.get('_reference_story_preview'):
-        p['text']=st.text_area('Poem Text — exact lines and stanza spacing',key=editor_key,height=400)
-    else:
-        from .editor import render as scene_editor
-        p['text']=scene_editor(st,str(state[editor_key]),editor_key)
-    update(state,rows)
-    add,up,down=st.columns(3)
-    with add:
-        if st.button('Add Poem',key='poetry_add'):
-            rows.append(dict(id=uuid4().hex,title='',text='',alignment='Left'));update(state,rows);st.rerun()
-    with up:
-        if st.button('Move Poem Earlier',key='poetry_up',disabled=selected==0):
-            rows[selected-1],rows[selected]=rows[selected],rows[selected-1];update(state,rows);st.rerun()
-    with down:
-        if st.button('Move Poem Later',key='poetry_down',disabled=selected==len(rows)-1):
-            rows[selected+1],rows[selected]=rows[selected],rows[selected+1];update(state,rows);st.rerun()
-    from core.text import count_words
-    st.markdown('**Working Manuscript Word Count: '+str(count_words(compose(rows)))+' — includes unsaved edits**')
-    from formats.novel_prose_novella.scene_workspace import image_panel
-    image_panel(context,ident,editor_key)
-    from .workflow_controls import writing_tools
-    writing_tools(context,ident,editor_key)
+    work,tools=st.columns([1.15,1],gap='large')
+    with work,st.container(key='wbs_poetry_current_work',border=False):
+        selected=st.selectbox('Select Poem',list(range(len(rows))),format_func=lambda n:rows[n].get('title') or 'Poem '+str(n+1),key=key(context,'poetry','selected_poem'))
+        p=rows[selected];ident=p['id']
+        p['title']=st.text_input('Poem Title',value=str(p.get('title') or ''),key=key(context,'poetry',ident+'_title'))
+        p['alignment']=st.selectbox('Poem Alignment',['Left','Center','Right'],index=['Left','Center','Right'].index(p.get('alignment','Left')),key=key(context,'poetry',ident+'_alignment'))
+        editor_key=key(context,'poetry',ident+'_body')
+        if editor_key not in state:state[editor_key]=p.get('text','')
+        if state.get('_reference_story_preview'):
+            p['text']=st.text_area('Poem Text — exact lines and stanza spacing',key=editor_key,height=400)
+        else:
+            from .editor import render as scene_editor
+            p['text']=scene_editor(st,str(state[editor_key]),editor_key)
+        update(state,rows)
+        from core.text import count_words
+        st.markdown('<div class="wbs-poetry-working-note">Working Manuscript Word Count: '+str(count_words(compose(rows)))+' — includes unsaved edits</div>',unsafe_allow_html=True)
+        add,up,down=st.columns(3)
+        with add:
+            if st.button('Add Poem',key='poetry_add'):
+                rows.append(dict(id=uuid4().hex,title='',text='',alignment='Left'));update(state,rows);st.rerun()
+        with up:
+            if st.button('Move Poem Earlier',key='poetry_up',disabled=selected==0):
+                rows[selected-1],rows[selected]=rows[selected],rows[selected-1];update(state,rows);st.rerun()
+        with down:
+            if st.button('Move Poem Later',key='poetry_down',disabled=selected==len(rows)-1):
+                rows[selected+1],rows[selected]=rows[selected],rows[selected+1];update(state,rows);st.rerun()
+        from formats.novel_prose_novella.scene_workspace import image_panel
+        image_panel(context,ident,editor_key)
+    with tools,st.container(key='wbs_poetry_rewrite_controls',border=False):
+        from .workflow_controls import writing_tools
+        writing_tools(context,ident,editor_key)
     from .exports import preview
     preview(st,state)
 
@@ -147,15 +151,19 @@ def final(context):
     saved=saved_snapshot_for_session(state);preview(st,saved)
     from core.text import safe_download_stem
     stem=safe_download_stem(saved.get('project_title'))
-    # Approval was verified against the current owner/revision immediately above.
-    with st.container(key='wbs_poetry_downloads',horizontal=True):
-        st.download_button('Download Poetry (.docx)',data=build_docx(saved,False),file_name=stem+'.docx',mime='application/vnd.openxmlformats-officedocument.wordprocessingml.document')
-        st.download_button('Download Poetry Text (.txt)',data=build_text(saved,False),file_name=stem+'.txt',mime='text/plain')
-        try:pdf=build_pdf(saved,False)
-        except (ValueError,ImportError) as exc:st.warning('PDF unavailable: '+str(exc))
-        else:st.download_button('Download / Print Poetry (.pdf)',data=pdf,file_name=stem+'.pdf',mime='application/pdf')
+    # Existing exact-revision editorial gate above remains unchanged.
+    from core.final_downloads import render as downloads
+    downloads(st,build_docx(saved,False),build_text(saved,False),stem,docx_key='poetry_final_docx',txt_key='poetry_final_txt')
+    from core.image_pdf import available
+    if available():
+        with st.expander('Additional export — PDF',expanded=False):
+            try:pdf=build_pdf(saved,False)
+            except (ValueError,ImportError) as exc:st.warning('PDF unavailable: '+str(exc))
+            else:st.download_button('Download PDF',data=pdf,file_name=stem+'.pdf',mime='application/pdf')
+
 
 def footer(context,stage):
+    if stage==6:return
     st=context['st'];state=st.session_state
     from core.saved_scene_state import saved_snapshot_for_session
     def save_stage():
@@ -214,7 +222,9 @@ def run(name,namespace):
             if stage!=1:title(context)
             if stage in (2,3,4,5):
                 with st.container(key='wbs_poetry_working_panel',border=True):
-                    (concept,architecture,composition,editorial,publisher,final)[stage-1](context)
+                    if stage==5:
+                        with st.container(key='wbs_poetry_publisher_surface',border=False):publisher(context)
+                    else:(concept,architecture,composition,editorial,publisher,final)[stage-1](context)
             else:(concept,architecture,composition,editorial,publisher,final)[stage-1](context)
         with quill:coach(context)
     footer(context,stage)

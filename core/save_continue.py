@@ -390,6 +390,7 @@ def continue_stage(context,stage):
 
 
 def render(context,stage,*,footer_outside_content=False):
+    if stage=='final_manuscript':return
     st=context['st'];state=st.session_state
     raw=st.ui if isinstance(st,WorkingUI) else st
     main=st.main if isinstance(st,WorkingUI) and not footer_outside_content else None
@@ -403,7 +404,7 @@ def render(context,stage,*,footer_outside_content=False):
                         from formats.short_story.storyline_word_count import working_count
                         st.caption(f'Working Storyline Word Count: {working_count(context):,}')
                     elif not (stage in {'plot_architecture','scene_scripting','editorial_review','publisher_assessment','final_manuscript'} and state.get('active_format_id')=='novel_prose_novella'):
-                        st.caption(f'{working.source}: {working.words:,} Â· includes unsaved edits')
+                        st.caption(f'{working.source}: {working.words:,}' + (' includes unsaved edits' if stage=='scene_scripting' and state.get('active_format_id')=='short_story' else ' Â· includes unsaved edits'))
                 except (ValueError,TypeError,KeyError):
                     if not (stage in {'plot_architecture','scene_scripting','editorial_review','publisher_assessment','final_manuscript'} and state.get('active_format_id')=='novel_prose_novella'):
                         st.caption('Working Word Count: unavailable until the active source/mapping is valid.')

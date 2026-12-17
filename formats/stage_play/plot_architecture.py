@@ -39,9 +39,8 @@ def render(context):
         _wbs_valid = _wbs_choice in ('Option A', 'Option B', 'Option C') and bool(_wbs_text.strip()) and (_wbs_text == str(sandbox_slates.get(_wbs_choice) or '') or False)
         _wbs_review = bool(_wbs_valid and st.session_state.get('_wbs_active_saved_session_row_id') and (not st.session_state.get('_wbs_stage2_choose_new')))
         if _wbs_review:
-            st.success(f'Saved selection: {_wbs_choice}')
-            st.markdown(f'### {_wbs_choice}')
-            st.info(_wbs_text)
+            st.markdown(f'**Saved Option: {_wbs_choice[-1]}**')
+            st.markdown(_wbs_text)
             _wbs_next, _wbs_new = st.columns(2, gap='small')
             with _wbs_next:
                 if st.button('Continue to Stage 3', key='wbs_stage2_saved_continue', type='primary', use_container_width=True):
@@ -59,7 +58,7 @@ def render(context):
             _wbs_cols = st.columns(3)
             for _wbs_i, (_wbs_col, (_wbs_opt, _wbs_name, _wbs_subtitle)) in enumerate(zip(_wbs_cols, _wbs_stage2_options), 1):
                 with _wbs_col, st.container(key=f'wbs_format_plot_card_{_wbs_opt[-1]}',border=False):
-                    st.subheader(_wbs_opt)
+                    st.markdown(f'<h5 class="wbs-plot-option-title">{_wbs_opt}</h5>', unsafe_allow_html=True)
                     st.markdown(f'**{_wbs_name}**')
                     st.markdown(_wbs_subtitle)
                     st.markdown(sandbox_slates.get(_wbs_opt, ''))

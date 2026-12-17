@@ -1,6 +1,8 @@
 function mountPage(component) {
   const {parentElement,data,setStateValue}=component;
   const root=parentElement.querySelector('.picture-preview');
+  if(data.review)root.classList.add('editorial-review');
+  if(data.fixedLayout)root.classList.add('final-book-layout');
   const page=root.querySelector('.physical-page');
   const content=root.querySelector('.page-content');
   const header=root.querySelector('header');
@@ -17,8 +19,14 @@ function mountPage(component) {
     page.style.height=(width*data.height/data.width)+'px';
     page.style.aspectRatio=data.width+' / '+data.height;
     page.style.padding=(width*data.margin/data.width)+'px';
-    page.style.fontSize=(data.fontSize*width/(72*data.width))+'px';
+    page.style.fontSize=(data.review?Math.max(16,data.fontSize*width/(72*data.width)):data.fontSize*width/(72*data.width))+'px';
     page.style.rowGap=(width*.12/data.width)+'px';
+    if(data.fixedLayout){
+      const overflow=Array.from(content.querySelectorAll('.wbs-final-story')).some(e=>e.scrollHeight>e.clientHeight+1);
+      root.dataset.overflow=String(overflow);
+      if(overflow!==last){last=overflow;setStateValue('overflow',overflow);}
+      return;
+    }
     const geometry=data.geometry || {};
     const image=content.querySelector('img');
     const row=content.querySelector('.wbs-side-row');

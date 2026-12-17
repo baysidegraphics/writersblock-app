@@ -44,7 +44,8 @@ def build_docx(snapshot,resolve_asset=None):
         doc.add_heading(f"Chapter {n}: {chapter['title']}",1)
         from core.image_placement import add_docx
         add_docx(doc,snapshot,'chapter-'+str(n),resolve_asset)
-        doc.add_paragraph(blocks[n])
+        from .image_markers import add_paragraph
+        add_paragraph(doc,blocks[n])
         if chapter.get('life_period'):doc.add_paragraph('Life period: '+str(chapter['life_period']))
         doc.add_paragraph('Life-event references: '+str(chapter.get('event_ids') or ''))
     for label,key,fields in APPENDICES:

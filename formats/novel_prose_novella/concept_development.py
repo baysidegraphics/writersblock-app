@@ -117,158 +117,159 @@ def render(context):
                         st.warning('This entry exceeds the 1,000-word Concept Development limit.')
                 else:
                     pass
-        st.markdown(f"### {concept_ui.get('source_heading') or 'Choose a Starting Point'}")
-        current_saved_option = '-- Use Current Saved Manuscript / Storyline --'
-        custom_plot_option = str(concept_ui.get('custom_option') or '-- Enter Your Own Story / Premise --')
-        quill_start_option = '-- Quill-Assisted Starting Point --'
-        replacement_draft_option = '-- Upload / Replace with Different Draft / Manuscript --'
-        seed_options = [current_saved_option, custom_plot_option, quill_start_option, replacement_draft_option]
-        current_seed = str(st.session_state.get('story_seed') or '')
-        current_source_mode = str(st.session_state.get('version_source_mode') or st.session_state.get('starting_source_mode') or 'Custom Plot Line')
-        if str(st.session_state.get('saved_quill_concept') or '').strip() and str(st.session_state.get('version_source_mode') or '') == 'Quill Assisted':
-            default_seed_index = seed_options.index(quill_start_option)
-        elif current_source_mode == 'Saved Manuscript':
-            default_seed_index = seed_options.index(current_saved_option)
-        elif current_source_mode in {'Replacement Draft / Manuscript', 'Existing Draft / Manuscript'}:
-            default_seed_index = seed_options.index(replacement_draft_option)
-        elif current_source_mode == 'Quill Assisted':
-            default_seed_index = seed_options.index(quill_start_option)
-        else:
-            default_seed_index = seed_options.index(custom_plot_option)
-        saved_version_source_text = str(st.session_state.get('saved_version_source_text') or '').strip()
-        selected_seed = st.radio(str(concept_ui.get('source_label') or 'Starting Source:'), seed_options, index=default_seed_index, key=f"starting_source_{'novel_prose_novella'}", format_func=lambda value: source_option_label(value, current_saved_option, custom_plot_option))
-        if selected_seed == current_saved_option:
-            st.session_state.version_source_mode = 'Saved Manuscript'
-            st.session_state.starting_source_mode = 'Saved Manuscript'
-            saved_source = str(st.session_state.get('saved_version_source_text') or '').strip()
-            if saved_source:
-                _src_id = get_text_signature(saved_source)[:12]
-                _edit_key = f"wbs_saved_source_edit_{'novel_prose_novella'}_{_src_id}"
-                st.markdown("**Editable Saved Manuscript — paste Quill's revised text here:**")
-                _revised_source = st.text_area('Editable Saved Manuscript:', value=saved_source, height=330, key=_edit_key, label_visibility='collapsed')
-                if st.button('💾 Save Edited Manuscript As New Version', key=f'wbs_save_edited_source_{_src_id}', type='primary', use_container_width=True, disabled=bool(st.session_state.get('demo_mode'))):
-                    if not _revised_source.strip():
-                        st.error('The manuscript cannot be empty.')
-                    elif _revised_source == saved_source:
-                        st.info('No text changes to save.')
-                    else:
-                        _prev_source = saved_source
-                        _prev_draft = st.session_state.get('current_draft_output', '')
-                        _prev_name = st.session_state.get('project_version_name', 'Original')
-                        _new_name = f'Edited {datetime.now():%m-%d %H%M}'
-                        st.session_state.saved_version_source_text = _revised_source
-                        st.session_state.saved_version_source_word_count = count_words(_revised_source)
-                        st.session_state.saved_version_source_name = _new_name
-                        st.session_state.current_draft_output = _revised_source
-                        st.session_state.project_version_name = _new_name
-                        try:
-                            _save_result = save_current_project_session_to_supabase(version_name=_new_name, save_as_new_version=True)
-                            if not _save_result:
-                                raise RuntimeError('Database did not confirm the save')
-                        except Exception as _exc:
-                            st.session_state.saved_version_source_text = _prev_source
-                            st.session_state.saved_version_source_word_count = count_words(_prev_source)
-                            st.session_state.current_draft_output = _prev_draft
-                            st.session_state.project_version_name = _prev_name
-                            st.error(f'Save failed; original restored: {_exc}')
-                        else:
-                            st.success('New editable manuscript version saved. The original is preserved.')
-                            st.rerun()
+        with st.container(key='wbs_novel_starting_point',border=False):
+            st.markdown(f"### {concept_ui.get('source_heading') or 'Choose a Starting Point'}")
+            current_saved_option = '-- Use Current Saved Manuscript / Storyline --'
+            custom_plot_option = str(concept_ui.get('custom_option') or '-- Enter Your Own Story / Premise --')
+            quill_start_option = '-- Quill-Assisted Starting Point --'
+            replacement_draft_option = '-- Upload / Replace with Different Draft / Manuscript --'
+            seed_options = [current_saved_option, custom_plot_option, quill_start_option, replacement_draft_option]
+            current_seed = str(st.session_state.get('story_seed') or '')
+            current_source_mode = str(st.session_state.get('version_source_mode') or st.session_state.get('starting_source_mode') or 'Custom Plot Line')
+            if str(st.session_state.get('saved_quill_concept') or '').strip() and str(st.session_state.get('version_source_mode') or '') == 'Quill Assisted':
+                default_seed_index = seed_options.index(quill_start_option)
+            elif current_source_mode == 'Saved Manuscript':
+                default_seed_index = seed_options.index(current_saved_option)
+            elif current_source_mode in {'Replacement Draft / Manuscript', 'Existing Draft / Manuscript'}:
+                default_seed_index = seed_options.index(replacement_draft_option)
+            elif current_source_mode == 'Quill Assisted':
+                default_seed_index = seed_options.index(quill_start_option)
             else:
-                st.warning('No saved manuscript is loaded. Choose another starting source or load a saved version first.')
-        elif selected_seed == custom_plot_option:
-            st.session_state.version_source_mode = 'Custom Plot Line'
-            st.session_state.starting_source_mode = 'Custom Plot Line'
-            pass  # Premise is already presented in Development Setup.
-        elif selected_seed == quill_start_option:
-            st.session_state.version_source_mode = 'Quill Assisted'
-            st.session_state.starting_source_mode = 'Quill Assisted'
-            format_name = str((st.session_state.get('active_format_template') or {}).get('display_name') or st.session_state.get('quill_format_name') or 'Writing Project')
-            st.session_state.quill_starting_direction = ''
-            quill_key = f"wbs_quill_starting_concept_{'novel_prose_novella'}"
-            pending_key = f"_wbs_quill_pending_concept_{'novel_prose_novella'}"
-            pending_concept = st.session_state.pop(pending_key, None)
-            if pending_concept is not None:
-                st.session_state[quill_key] = str(pending_concept)
-                st.session_state.story_seed = str(pending_concept)
-            if quill_key not in st.session_state:
-                st.session_state[quill_key] = str(st.session_state.get('saved_quill_concept') or st.session_state.get('story_seed') or '')
-            elif not str(st.session_state.get(quill_key) or '').strip() and str(st.session_state.get('saved_quill_concept') or '').strip():
-                st.session_state[quill_key] = str(st.session_state['saved_quill_concept'])
-            guided_col, original_col = st.columns(2, gap='small')
-            with guided_col:
-                guided_generation = st.button('Create Story From My Development Setup', key=f"wbs_quill_generate_guided_{'novel_prose_novella'}", use_container_width=True)
-            with original_col:
-                original_generation = st.button('Let Quill Suggest a Story', key=f"wbs_quill_generate_original_{'novel_prose_novella'}", use_container_width=True)
-            if guided_generation or original_generation:
-                require_product_access('sandbox')
-                backend = st.session_state.get('backend')
-                client = getattr(backend, 'client', None)
-                model_name = getattr(backend, 'model_name', None)
-                if client is None or not model_name:
-                    st.error("Quill's writing service is unavailable. Please try again later.")
+                default_seed_index = seed_options.index(custom_plot_option)
+            saved_version_source_text = str(st.session_state.get('saved_version_source_text') or '').strip()
+            selected_seed = st.radio(str(concept_ui.get('source_label') or 'Starting Source:'), seed_options, index=default_seed_index, key=f"starting_source_{'novel_prose_novella'}", format_func=lambda value: source_option_label(value, current_saved_option, custom_plot_option))
+            if selected_seed == current_saved_option:
+                st.session_state.version_source_mode = 'Saved Manuscript'
+                st.session_state.starting_source_mode = 'Saved Manuscript'
+                saved_source = str(st.session_state.get('saved_version_source_text') or '').strip()
+                if saved_source:
+                    _src_id = get_text_signature(saved_source)[:12]
+                    _edit_key = f"wbs_saved_source_edit_{'novel_prose_novella'}_{_src_id}"
+                    st.markdown("**Editable Saved Manuscript — paste Quill's revised text here:**")
+                    _revised_source = st.text_area('Editable Saved Manuscript:', value=saved_source, height=330, key=_edit_key, label_visibility='collapsed')
+                    if st.button('💾 Save Edited Manuscript As New Version', key=f'wbs_save_edited_source_{_src_id}', type='primary', use_container_width=True, disabled=bool(st.session_state.get('demo_mode'))):
+                        if not _revised_source.strip():
+                            st.error('The manuscript cannot be empty.')
+                        elif _revised_source == saved_source:
+                            st.info('No text changes to save.')
+                        else:
+                            _prev_source = saved_source
+                            _prev_draft = st.session_state.get('current_draft_output', '')
+                            _prev_name = st.session_state.get('project_version_name', 'Original')
+                            _new_name = f'Edited {datetime.now():%m-%d %H%M}'
+                            st.session_state.saved_version_source_text = _revised_source
+                            st.session_state.saved_version_source_word_count = count_words(_revised_source)
+                            st.session_state.saved_version_source_name = _new_name
+                            st.session_state.current_draft_output = _revised_source
+                            st.session_state.project_version_name = _new_name
+                            try:
+                                _save_result = save_current_project_session_to_supabase(version_name=_new_name, save_as_new_version=True)
+                                if not _save_result:
+                                    raise RuntimeError('Database did not confirm the save')
+                            except Exception as _exc:
+                                st.session_state.saved_version_source_text = _prev_source
+                                st.session_state.saved_version_source_word_count = count_words(_prev_source)
+                                st.session_state.current_draft_output = _prev_draft
+                                st.session_state.project_version_name = _prev_name
+                                st.error(f'Save failed; original restored: {_exc}')
+                            else:
+                                st.success('New editable manuscript version saved. The original is preserved.')
+                                st.rerun()
                 else:
-                    development_context = get_active_format_development_context()
-                    creative_direction = "Build the story around the writer's specified theme, takeaway, and creative instructions in Development Setup. Honor those choices closely." if guided_generation else 'Invent a fresh, original storyline. Honor the format, age range, genre, and required production constraints, but freely invent characters, conflict, and events rather than relying on a writer-specified theme or takeaway.'
-                    prompt = f"You are Quill, writing an original STORY CONCEPT that a writer can edit. Write 100–180 words for {format_name}. Deliver a vivid, self-contained account of WHAT HAPPENS: name the protagonist, establish the situation, show the inciting event, describe concrete choices and consequences, and end with a plausible change or unresolved question. Write paragraphs of story-facing prose, not a lesson, evaluation, outline, creative brief, or discussion of theme. Keep it at concept/synopsis length, not a finished manuscript. Respect relevant development requirements without calling attention to these requirements. NEVER use meta-commentary such as 'this story explores', 'the central idea', 'the narrative should', 'the story will', 'from a first-person perspective', 'the writer', or 'the reader'. Do not add a heading. Begin immediately with the character or unfolding event.\n\nGENERATION DIRECTION: {creative_direction}\n\nDEVELOPMENT SETUP:\n{development_context}\nTone: {st.session_state.get('tone_style', '')}\nDialogue: {get_dialogue_style_display()}\nFormat guidance: {st.session_state.get('quill_format_instructions', '')}"
-                    try:
-                        with st.spinner('Quill is preparing a starting concept...'):
-                            suggestion = client.models.generate_content(model=model_name, contents=prompt)
-                            concept = str(getattr(suggestion, 'text', '') or '').strip()
-                            if concept and wbs_concept_contains_editorial_commentary(concept):
-                                rewrite_prompt = f"Rewrite the following draft as a STORY SYNOPSIS, not commentary about a story. Keep its protagonist, events, conflict, and outcome intact, but express them only as things that happen in the fictional world. Use 100–180 words of fluent prose. Remove references to themes, writing, narrative structure, the reader, genre, viewpoint, and any phrases beginning 'this story', 'the central idea', or 'the narrative'. Return the revised synopsis only, without a heading.\n\nDRAFT:\n{concept}"
-                                rewritten = client.models.generate_content(model=model_name, contents=rewrite_prompt)
-                                concept = str(getattr(rewritten, 'text', '') or '').strip()
-                        if not concept or not ai_output_is_usable(concept) or wbs_concept_contains_editorial_commentary(concept):
-                            st.error('Quill could not produce a clean story concept. Please try again.')
-                        else:
-                            st.session_state[quill_key] = concept
-                            st.session_state.story_seed = concept
-                            st.session_state.version_source_mode = 'Quill Assisted'
-                            st.session_state.starting_source_mode = 'Quill Assisted'
-                            st.rerun()
-                    except Exception as exc:
-                        st.error(f'Quill could not generate a starting concept: {exc}')
-            st.session_state.story_seed = st.text_area('Saved / Suggested Story Concept — Edit Before Continuing:', key=quill_key, height=180, placeholder="Choose one of the two buttons above, then edit Quill's suggestion here.")
-            render_word_count(st,f'{count_words(st.session_state.story_seed):,} / 1,000 words')
-            if count_words(st.session_state.story_seed) > 1000:
-                st.warning('Reduce the starting concept to 1,000 words or fewer.')
-        elif selected_seed == replacement_draft_option:
-            st.session_state.version_source_mode = 'Replacement Draft / Manuscript'
-            st.session_state.starting_source_mode = 'Replacement Draft / Manuscript'
-            st.warning('Large documents may result in higher API usage during processing.')
-            st.markdown('\n                <style>\n                [data-testid="stFileUploaderDropzoneInstructions"] {\n                    display: none !important;\n                }\n                </style>\n                ', unsafe_allow_html=True)
-            uploaded_existing_draft = st.file_uploader('Upload / Replace with Different Draft / Manuscript:', type=['docx', 'txt'], key=f"concept_existing_draft_upload_{'novel_prose_novella'}", help='Use a DOCX or TXT as the authoritative replacement source for this new version.')
-            if uploaded_existing_draft is not None:
-                try:
-                    extracted_existing_draft = extract_uploaded_manuscript_text(uploaded_existing_draft)
-                except Exception as source_error:
-                    st.error(f'The document could not be read: {source_error}')
-                    extracted_existing_draft = ''
-                if extracted_existing_draft.strip():
-                    extracted_word_count = count_words(extracted_existing_draft)
-                    if extracted_word_count > 120000:
-                        st.session_state.imported_source_text = ''
-                        st.session_state.imported_source_name = ''
-                        st.session_state.imported_source_word_count = 0
-                        st.error(f'Document contains {extracted_word_count:,} words. WritersBlock accepts existing drafts up to 120,000 words.')
+                    st.warning('No saved manuscript is loaded. Choose another starting source or load a saved version first.')
+            elif selected_seed == custom_plot_option:
+                st.session_state.version_source_mode = 'Custom Plot Line'
+                st.session_state.starting_source_mode = 'Custom Plot Line'
+                pass  # Premise is already presented in Development Setup.
+            elif selected_seed == quill_start_option:
+                st.session_state.version_source_mode = 'Quill Assisted'
+                st.session_state.starting_source_mode = 'Quill Assisted'
+                format_name = str((st.session_state.get('active_format_template') or {}).get('display_name') or st.session_state.get('quill_format_name') or 'Writing Project')
+                st.session_state.quill_starting_direction = ''
+                quill_key = f"wbs_quill_starting_concept_{'novel_prose_novella'}"
+                pending_key = f"_wbs_quill_pending_concept_{'novel_prose_novella'}"
+                pending_concept = st.session_state.pop(pending_key, None)
+                if pending_concept is not None:
+                    st.session_state[quill_key] = str(pending_concept)
+                    st.session_state.story_seed = str(pending_concept)
+                if quill_key not in st.session_state:
+                    st.session_state[quill_key] = str(st.session_state.get('saved_quill_concept') or st.session_state.get('story_seed') or '')
+                elif not str(st.session_state.get(quill_key) or '').strip() and str(st.session_state.get('saved_quill_concept') or '').strip():
+                    st.session_state[quill_key] = str(st.session_state['saved_quill_concept'])
+                guided_col, original_col = st.columns(2, gap='small')
+                with guided_col:
+                    guided_generation = st.button('Create Story From My Development Setup', key=f"wbs_quill_generate_guided_{'novel_prose_novella'}", use_container_width=True)
+                with original_col:
+                    original_generation = st.button('Let Quill Suggest a Story', key=f"wbs_quill_generate_original_{'novel_prose_novella'}", use_container_width=True)
+                if guided_generation or original_generation:
+                    require_product_access('sandbox')
+                    backend = st.session_state.get('backend')
+                    client = getattr(backend, 'client', None)
+                    model_name = getattr(backend, 'model_name', None)
+                    if client is None or not model_name:
+                        st.error("Quill's writing service is unavailable. Please try again later.")
                     else:
-                        st.session_state.imported_source_text = extracted_existing_draft.strip()
-                        st.session_state.imported_source_name = str(getattr(uploaded_existing_draft, 'name', 'Existing Draft') or 'Existing Draft')
-                        st.session_state.imported_source_word_count = extracted_word_count
-                        st.session_state.story_seed = st.session_state.imported_source_text
-            imported_source_text = str(st.session_state.get('imported_source_text') or '').strip()
-            imported_source_name = str(st.session_state.get('imported_source_name') or '').strip()
-            if imported_source_text:
-                st.success(f"Replacement Source Loaded: {imported_source_name or 'Uploaded Document'} — {count_words(imported_source_text):,} words")
-                st.text_area('Replacement Source — Read Only:', value=imported_source_text, height=320, disabled=True, key=f"concept_existing_draft_read_only_preview_{'novel_prose_novella'}")
-            else:
-                st.info('Upload a DOCX or TXT source to use it as the replacement starting material.')
-        from core.starting_storyline_preview import render_starting_storyline_preview
-        render_starting_storyline_preview(st)
-        _wbs_short_story_stage1 = True
-        _ss_master = wbs_has_saved_master()
-        _ss_changed = wbs_work_has_changed() if _ss_master is True else True
+                        development_context = get_active_format_development_context()
+                        creative_direction = "Build the story around the writer's specified theme, takeaway, and creative instructions in Development Setup. Honor those choices closely." if guided_generation else 'Invent a fresh, original storyline. Honor the format, age range, genre, and required production constraints, but freely invent characters, conflict, and events rather than relying on a writer-specified theme or takeaway.'
+                        prompt = f"You are Quill, writing an original STORY CONCEPT that a writer can edit. Write 100–180 words for {format_name}. Deliver a vivid, self-contained account of WHAT HAPPENS: name the protagonist, establish the situation, show the inciting event, describe concrete choices and consequences, and end with a plausible change or unresolved question. Write paragraphs of story-facing prose, not a lesson, evaluation, outline, creative brief, or discussion of theme. Keep it at concept/synopsis length, not a finished manuscript. Respect relevant development requirements without calling attention to these requirements. NEVER use meta-commentary such as 'this story explores', 'the central idea', 'the narrative should', 'the story will', 'from a first-person perspective', 'the writer', or 'the reader'. Do not add a heading. Begin immediately with the character or unfolding event.\n\nGENERATION DIRECTION: {creative_direction}\n\nDEVELOPMENT SETUP:\n{development_context}\nTone: {st.session_state.get('tone_style', '')}\nDialogue: {get_dialogue_style_display()}\nFormat guidance: {st.session_state.get('quill_format_instructions', '')}"
+                        try:
+                            with st.spinner('Quill is preparing a starting concept...'):
+                                suggestion = client.models.generate_content(model=model_name, contents=prompt)
+                                concept = str(getattr(suggestion, 'text', '') or '').strip()
+                                if concept and wbs_concept_contains_editorial_commentary(concept):
+                                    rewrite_prompt = f"Rewrite the following draft as a STORY SYNOPSIS, not commentary about a story. Keep its protagonist, events, conflict, and outcome intact, but express them only as things that happen in the fictional world. Use 100–180 words of fluent prose. Remove references to themes, writing, narrative structure, the reader, genre, viewpoint, and any phrases beginning 'this story', 'the central idea', or 'the narrative'. Return the revised synopsis only, without a heading.\n\nDRAFT:\n{concept}"
+                                    rewritten = client.models.generate_content(model=model_name, contents=rewrite_prompt)
+                                    concept = str(getattr(rewritten, 'text', '') or '').strip()
+                            if not concept or not ai_output_is_usable(concept) or wbs_concept_contains_editorial_commentary(concept):
+                                st.error('Quill could not produce a clean story concept. Please try again.')
+                            else:
+                                st.session_state[quill_key] = concept
+                                st.session_state.story_seed = concept
+                                st.session_state.version_source_mode = 'Quill Assisted'
+                                st.session_state.starting_source_mode = 'Quill Assisted'
+                                st.rerun()
+                        except Exception as exc:
+                            st.error(f'Quill could not generate a starting concept: {exc}')
+                st.session_state.story_seed = st.text_area('Saved / Suggested Story Concept — Edit Before Continuing:', key=quill_key, height=180, placeholder="Choose one of the two buttons above, then edit Quill's suggestion here.")
+                render_word_count(st,f'{count_words(st.session_state.story_seed):,} / 1,000 words')
+                if count_words(st.session_state.story_seed) > 1000:
+                    st.warning('Reduce the starting concept to 1,000 words or fewer.')
+            elif selected_seed == replacement_draft_option:
+                st.session_state.version_source_mode = 'Replacement Draft / Manuscript'
+                st.session_state.starting_source_mode = 'Replacement Draft / Manuscript'
+                st.warning('Large documents may result in higher API usage during processing.')
+                st.markdown('\n                <style>\n                [data-testid="stFileUploaderDropzoneInstructions"] {\n                    display: none !important;\n                }\n                </style>\n                ', unsafe_allow_html=True)
+                uploaded_existing_draft = st.file_uploader('Upload / Replace with Different Draft / Manuscript:', type=['docx', 'txt'], key=f"concept_existing_draft_upload_{'novel_prose_novella'}", help='Use a DOCX or TXT as the authoritative replacement source for this new version.')
+                if uploaded_existing_draft is not None:
+                    try:
+                        extracted_existing_draft = extract_uploaded_manuscript_text(uploaded_existing_draft)
+                    except Exception as source_error:
+                        st.error(f'The document could not be read: {source_error}')
+                        extracted_existing_draft = ''
+                    if extracted_existing_draft.strip():
+                        extracted_word_count = count_words(extracted_existing_draft)
+                        if extracted_word_count > 120000:
+                            st.session_state.imported_source_text = ''
+                            st.session_state.imported_source_name = ''
+                            st.session_state.imported_source_word_count = 0
+                            st.error(f'Document contains {extracted_word_count:,} words. WritersBlock accepts existing drafts up to 120,000 words.')
+                        else:
+                            st.session_state.imported_source_text = extracted_existing_draft.strip()
+                            st.session_state.imported_source_name = str(getattr(uploaded_existing_draft, 'name', 'Existing Draft') or 'Existing Draft')
+                            st.session_state.imported_source_word_count = extracted_word_count
+                            st.session_state.story_seed = st.session_state.imported_source_text
+                imported_source_text = str(st.session_state.get('imported_source_text') or '').strip()
+                imported_source_name = str(st.session_state.get('imported_source_name') or '').strip()
+                if imported_source_text:
+                    st.success(f"Replacement Source Loaded: {imported_source_name or 'Uploaded Document'} — {count_words(imported_source_text):,} words")
+                    st.text_area('Replacement Source — Read Only:', value=imported_source_text, height=320, disabled=True, key=f"concept_existing_draft_read_only_preview_{'novel_prose_novella'}")
+                else:
+                    st.info('Upload a DOCX or TXT source to use it as the replacement starting material.')
+            from core.starting_storyline_preview import render_starting_storyline_preview
+            render_starting_storyline_preview(st)
+            _wbs_short_story_stage1 = True
+            _ss_master = wbs_has_saved_master()
+            _ss_changed = wbs_work_has_changed() if _ss_master is True else True
         from core.save_continue import concept_bottom_columns
         _wbs_stage1_save_col, _wbs_stage1_develop_col = concept_bottom_columns(st)
         with _wbs_stage1_save_col:

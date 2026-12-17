@@ -16,6 +16,9 @@ def render_site_header(st, *, show_opening=False):
         if show_opening:
             st.markdown(OPENING_NOTICE, unsafe_allow_html=True)
 
+    # Authorized public navigation only; existing header and all actions retained.
+    st.markdown((assets / "short_story" / "header-navigation.html").read_text(encoding="utf-8") + '<span class="wbs-master-theme" data-format="' + str(st.session_state.get("active_format_id") or "") + '" style="display:none"></span>', unsafe_allow_html=True)
+
 def render_sidebar_api_notice(st):
     st.markdown(SIDEBAR_API_NOTICE, unsafe_allow_html=True)
 
@@ -58,3 +61,14 @@ body [data-testid="stSidebar"] .st-key-sidebar_download_selected_version button 
 CSS += "<style>.st-key-wbs_activation_bridge{display:none!important;}</style>"
 
 CSS += '<style>body [data-testid="stSidebar"] .st-key-wbs_reference_status_group .st-key-wbs_sidebar_project_status{margin-bottom:16px!important;}</style>'
+
+
+# Isolated Short Story stylesheet; all original renderers and callbacks retained.
+CSS += "<style>" + (Path(__file__).resolve().parents[1] / "themes" / "short_story_overlay.css").read_text(encoding="utf-8") + "</style>"
+CSS += '<style>'+(Path(__file__).resolve().parents[1]/'themes'/'universal_final.css').read_text(encoding='utf-8').replace('@master','body:has(.wbs-master-theme)'+':not(#wbs-universal-final79)'*130)+'</style>'
+
+# Owner-authorized format recovery visual corrections, separate from locked master.
+CSS += "<style>" + (Path(__file__).resolve().parents[1] / "themes" / "format_recovery.css").read_text(encoding="utf-8") + "</style>"
+
+# Authorized Short Story-only owner refinements; other format styling remains locked.
+CSS += "<style>" + (Path(__file__).resolve().parents[1] / "themes" / "short_story_refinements.css").read_text(encoding="utf-8") + "</style>"

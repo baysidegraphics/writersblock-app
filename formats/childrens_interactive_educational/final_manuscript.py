@@ -16,16 +16,11 @@ def render(context):
 
     st=context['st'];st.header('6. Educational Activity Book — Printable Final Output')
 
-    from core.children_publication import controls,illustration_controls,render_educational,settings
-    with st.expander('Manuscript Layout Settings',expanded=False):
-        controls(context,'final')
-    units=((st.session_state.get('format_template_values') or {}).get('childrens_interactive_educational') or {}).get('units') or []
-    if units:illustration_controls(context,'education-unit',[int(u['unit_number']) for u in units])
+    from core.children_publication import settings
+    from .manuscript_view import final as preview
     saved=saved_snapshot_for_session(st.session_state)
+    preview(st,saved)
 
-    from core.stage_navigation import saved_project_review
-    if saved_project_review(st.session_state) and not is_approved(st.session_state):
-        render_educational(st,saved)
     if not is_approved(st.session_state):
 
         st.warning('Final output requires editorial acceptance of the exact saved revision.');return
@@ -45,17 +40,13 @@ def render(context):
     from .stage_layout import heading_group
     count=len(str(saved.get('current_draft_output') or '').split())
     st.markdown('<p class="wbs-edu-working-count">Saved Manuscript Word Count: '+str(count)+'</p>',unsafe_allow_html=True)
-    render_educational(st,saved)
+    # Complete saved book is already displayed above.
     if settings(st.session_state)!=settings(saved) or __import__('core.inline_images',fromlist=['data']).data(st.session_state)!=__import__('core.inline_images',fromlist=['data']).data(saved):
         st.warning('Save the adjusted layout before downloading.');return
-    from core.image_pdf import download
-    from core.image_pdf import available
-    if available():download(st,build_docx(saved),'childrens_educational','education_image')
-    with st.container(key='wbs_edu_final_downloads',horizontal=True,horizontal_alignment='center',gap='small'):
-        st.download_button('Download Printable Book (.docx)',data=build_docx(saved),file_name='childrens_interactive_educational.docx',mime='application/vnd.openxmlformats-officedocument.wordprocessingml.document',key='childrens_interactive_educational_docx')
-
-        st.download_button('Download Accessible Text (.txt)',data=build_text(saved).encode('utf-8'),file_name='childrens_interactive_educational.txt',mime='text/plain',key='childrens_interactive_educational_txt')
-
+    from core.final_downloads import render as downloads,optional_pdf
+    blob=build_docx(saved)
+    downloads(st,blob,build_text(saved).encode('utf-8'),'childrens_interactive_educational',docx_key='childrens_interactive_educational_docx',txt_key='childrens_interactive_educational_txt')
+    optional_pdf(st,blob,'childrens_interactive_educational','education_image')
     st.caption("Digital interactive output is design-only. Clickable choices, learner tracking and a digital player are not implemented.")
 
     with st.expander('Digital Interface Blueprint — Design Only',expanded=False):

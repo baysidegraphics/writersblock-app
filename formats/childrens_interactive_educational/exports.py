@@ -30,7 +30,10 @@ def build_docx(snapshot,resolve_asset=None):
         n=int(unit['unit_number']);doc.add_page_break();doc.add_heading(f"Unit {n}: {unit['title']}",1)
         # Placement is applied to the complete teaching page below.
         doc.add_paragraph('We are learning: '+str(unit.get('learning_goal') or ''))
-        doc.add_paragraph(blocks[n])
+        from .page_turn_editor import pages
+        for page_index,page_text in enumerate(pages(blocks[n])):
+            if page_index:doc.add_page_break()
+            doc.add_paragraph(page_text)
         words=[row for row in values.get('vocabulary') or [] if not row.get('unit_number') or number(row.get('unit_number'))==n]
         if words:
             doc.add_heading('Words to Explore',2)

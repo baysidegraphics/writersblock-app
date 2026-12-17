@@ -6,11 +6,28 @@ from core.save_continue import WorkingUI
 NAMES={'concept_development':1,'plot_architecture':2,'scene_scripting':3,'editorial_review':4,'publisher_assessment':5,'final_manuscript':6}
 class StageUI(WorkingUI):
     def __init__(self,ui,stage,context):
-        super().__init__(ui,stage);self.context=context;self.banner_done=False;self.quill=None
+        super().__init__(ui,stage);self.context=context;self.banner_done=False;self.quill=None;self.group=None;self.phase=None
+    def finish(self):
+        if self.group is not None:self.group.__exit__(None,None,None);self.group=None
+    def section(self,name):
+        if self.phase==name:return
+        self.finish();self.phase=name;self.group=self.ui.container(key='wbs_youtube_'+name,border=False);self.group.__enter__()
+    def selectbox(self,label,*args,**kwargs):
+        if self.stage=='publisher_assessment' and label=='Saved assessment reports':self.section('assessment_section')
+        return self.ui.selectbox(label,*args,**kwargs)
+    def subheader(self,label,*args,**kwargs):
+        if self.stage=='publisher_assessment' and str(label)=='\U0001f4cb Optional Publisher Submission Checklist':self.section('checklist_section')
+        return self.ui.subheader(label,*args,**kwargs)
+    def radio(self,label,*args,**kwargs):
+        if self.stage=='editorial_review' and label=='After editorial approval and save:':
+            formatter=kwargs.get('format_func',str)
+            kwargs['format_func']=lambda value:'Skip optional assessment \u2014 Final Manuscript' if str(value).startswith('Skip optional assessment') else formatter(value)
+        return self.ui.radio(label,*args,**kwargs)
     def header(self,body,*args,**kwargs):
         if re.match(r'^\W*(?:(?:Step|Stage)\s+)?[1-6](?:[.:\s])',str(body),re.I):return None
         return self.ui.header(body,*args,**kwargs)
     def caption(self,body,*args,**kwargs):
+        if self.stage=='publisher_assessment' and str(body).startswith('YouTube Shorts \u00b7 Optional assessment'):return None
         if any(word in str(body).lower() for word in ('probability','sales guarantee','paid-api')):
             return self.ui.html('<div class="wbs-yt-essential-note">'+escape(str(body))+'</div>')
         return None
@@ -25,6 +42,8 @@ class StageUI(WorkingUI):
         return self.ui.success(body,**kwargs)
     def markdown(self,body,*args,**kwargs):
         value=str(body)
+        if self.stage=='editorial_review' and value==str(self.session_state.get('project_integrity_report') or '') and value.strip():return self.ui.markdown(self.context['render_project_integrity_report_html'](value),unsafe_allow_html=True)
+        if self.stage=='plot_architecture' and value.startswith('**Saved Option:'):return None
         if self.stage=='scene_scripting' and 'class="wbs-novel-scene-note"' in value:return None
         if value.strip()=='---' or value.startswith('##### Shape the first'):return None
         if '<style' in value and kwargs.get('unsafe_allow_html'):return self.ui.html(value)
@@ -39,7 +58,8 @@ class StageUI(WorkingUI):
         return self.ui.download_button(label,*args,**kwargs)
     def button(self,label,*args,**kwargs):
         if self.stage=='scene_scripting' and label=='Save Organization Settings':return False
-        if label=='Approve And Save Editorial Review':kwargs['type']='secondary'
+        if self.stage=='editorial_review' and label=='Run Project Integrity Report':self.section('integrity_section')
+        if label=='Approve And Save Editorial Review':kwargs['type']='primary'
         return super().button(label,*args,**kwargs)
     def columns(self,spec,*args,**kwargs):
         result=super().columns(spec,*args,**kwargs)
@@ -55,6 +75,7 @@ class ConceptUI(StageUI):
 
 
 def footer(context,stage):
+    if stage==6:return
     ui=context['st'];st=ui.ui
     from core.save_continue import save,clean,requirements,continue_stage,MODES
     with st.container(key='wbs_youtube_navigation',border=True):
@@ -121,6 +142,10 @@ def run(name,namespace):
                 with st.container(key='wbs_youtube_working_panel',border=True):
                     try:
                         if stage==2:
+                            saved=str(state.get('chosen_option') or '').split(':',1)[0].strip()
+                            letter=saved[-1] if saved in ('Option A','Option B','Option C') else ''
+                            st.markdown('<div class="wbs-youtube-selection-instruction">Select a plot. Nothing changes until you click SAVE.</div>',unsafe_allow_html=True)
+                            if letter:st.markdown('<div class="wbs-youtube-saved-option wbs-youtube-saved-'+letter.lower()+'">Saved: Option '+letter+'</div>',unsafe_allow_html=True)
                             from .plot_architecture import _legacy_render
                             _legacy_render(context)
                         elif stage==3:
@@ -139,6 +164,10 @@ def run(name,namespace):
                             from core.publication_layout import render_final
                             render_final(final)
                     except ScreenComplete:pass
+                    finally:ui.finish()
+                if stage==4:
+                    from core.stage_navigation import review_destination
+                    with st.container(key='wbs_youtube_review_destination',border=False):review_destination(context)
             with quill:
                 from core.format_services import coach
                 coach(context)

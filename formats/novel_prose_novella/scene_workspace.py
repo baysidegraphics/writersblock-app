@@ -95,6 +95,8 @@ def render(context):
     st=context['st'];state=st.session_state
     st.markdown('<style>'+CSS.replace('\n',' ')+'</style>',unsafe_allow_html=True)
     st.header('3. Scene Scripting')
+    _visual_revision=context.get('_wbs_display_revision')
+    st.markdown('<p class="wbs-novel-project-label">Novel / Novella / Project Title/Revision</p><div class="wbs-novel-scene-title">'+escape(str(state.get('project_title') or 'Untitled Project'))+' — '+escape('V-'+str(_visual_revision) if _visual_revision is not None else 'Revision unverified')+'</div>',unsafe_allow_html=True)
     from core.manuscript_structure import unit_plan,canonical_plan,blocks,unit_heading,profile
     plan_key=widget_key(state,'working_plan')
     if plan_key not in state:state[plan_key]=unit_plan(state) or [dict(unit_id=1,group_number=1,group_title='',unit_number=1,title='Scene 1',detail='')]
@@ -125,6 +127,8 @@ def render(context):
         count=count_words('\n\n'.join(str(buffers.get(n,writing.get(n,''))) for n in sorted(set(writing)|set(buffers))))
     st.markdown('**Working Storyline Word Count: '+format(count,',')+' — includes unsaved edits**')
     image_panel(context,selected,editor_key)
+    if st.button('Open existing storyline / writing-engine tools',key=widget_key(state,'open_legacy')):
+        state[widget_key(state,'legacy_tools')]=True;st.rerun()
 
 CSS="""
 [data-testid="stExpander"] details:has(.wbs-novel-scene-note) > div {padding-top:0!important;}

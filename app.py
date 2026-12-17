@@ -499,6 +499,7 @@ def get_project_session_snapshot():
         "project_integrity_report",
         "project_integrity_source_signature",
         "project_integrity_status",
+        "wbs_editorial_report_history",
         "wbs_stage4_scene_approvals",
         "wbs_stage4_final_acceptance",
         "export_view",
@@ -545,6 +546,20 @@ def get_project_session_snapshot():
     snapshot["publisher_review_state"] = ({str(k):v for k,v in _publisher.items()
         if str(k).startswith(_publisher_prefix) and isinstance(v,(str,bool))}
         if isinstance(_publisher,dict) else None)
+    # Preserve original Stage 4 reports when writing corrections invalidates the
+    # latest report. This is history only; it never restores editorial approval.
+    from core.editorial_scoring import archive, HISTORY
+    from core.saved_scene_state import saved_snapshot_for_session
+    previous = saved_snapshot_for_session(st.session_state)
+    history = previous.get(HISTORY) or snapshot.get(HISTORY) or []
+    history = archive(history, previous.get('project_integrity_report'),
+                      previous.get('project_integrity_source_signature'),
+                      previous.get('project_integrity_status'),
+                      st.session_state.get('_wbs_active_saved_session_row_id'))
+    snapshot[HISTORY] = archive(history, snapshot.get('project_integrity_report'),
+                               snapshot.get('project_integrity_source_signature'),
+                               snapshot.get('project_integrity_status'),
+                               st.session_state.get('_wbs_active_saved_session_row_id'))
     snapshot["saved_at"] = datetime.now(timezone.utc).isoformat()
     return snapshot
 
@@ -1466,6 +1481,8 @@ def load_saved_project_session_to_state(saved_session_row):
     from core.save_conflicts import remember_checkpoint
     remember_checkpoint(st.session_state, load_project_id, saved_session_row)
     st.session_state["wbs_stage4_scene_approvals"] = snapshot.get("wbs_stage4_scene_approvals") or {}
+    st.session_state['wbs_editorial_report_history'] = snapshot.get('wbs_editorial_report_history') or []
+    st.session_state.pop('_wbs_editorial_pending_report', None)
     st.session_state.pop("_wbs_stage4_review_identity", None)
     st.session_state.pop("_wbs_stage4_approved_scenes", None)
     st.session_state["_wbs_stage3_saved_outline_baseline"] = str(snapshot.get("plot_outline") or "").strip()
@@ -7070,7 +7087,8 @@ _startup_access_active = bool(
     or st.session_state.get("demo_mode")
 )
 
-render_site_header(st, show_opening=(not _startup_access_active and st.session_state.get("project_stage")=="Intake"))
+# Account onboarding belongs to the main website, not the writing workspace.
+render_site_header(st, show_opening=False)
 # Keep native sidebar controls visible without restoring Streamlit sharing chrome.
 from core.sidebar_controls import render as render_sidebar_controls
 render_sidebar_controls(st)
@@ -7079,8 +7097,29 @@ render_sidebar_controls(st)
 # SIDEBAR STATUS / NAVIGATION / ACCESS
 # =====================================
 
+# Authenticated Short Story sidebar presentation only. Allocate visual slots now
+# while keeping every original widget and callback in its original execution order.
+_wbs_sidebar_stage_host = st.sidebar
+_wbs_sidebar_action_host = st.sidebar
+_wbs_sidebar_access_host = st.sidebar
+_wbs_sidebar_status_details = None
+if _startup_access_active:
+    _wbs_sidebar_stage_host = st.sidebar.container(key="wbs_authenticated_short_story_sidebar")
+    _wbs_sidebar_status_host = st.sidebar.container(key="wbs_reference_status_group")
+    _wbs_sidebar_status_details = _wbs_sidebar_status_host.container()
+    _wbs_sidebar_action_host = _wbs_sidebar_status_host
+else:
+    # Preserve the approved navigation/status order before sign-in too. These
+    # are presentation slots only; account verification and widget callbacks
+    # retain their original execution order and security boundary.
+    _wbs_sidebar_stage_host = st.sidebar.container(key="wbs_startup_stage_sidebar")
+    _wbs_sidebar_status_host = st.sidebar.container(key="wbs_reference_status_group")
+    _wbs_sidebar_status_details = _wbs_sidebar_status_host.container()
+    _wbs_sidebar_action_host = _wbs_sidebar_status_host
+    _wbs_sidebar_access_host = st.sidebar.container(key="wbs_startup_account_setup")
+
 st.markdown(ACCESS_STYLE, unsafe_allow_html=True)
-with st.sidebar.expander(
+with _wbs_sidebar_access_host.expander(
     "License / Trial",
     key="wbs_license_trial",
     expanded=False,
@@ -7203,6 +7242,7 @@ def wbs_clear_new_project_ui_state():
             st.session_state.pop(state_key, None)
     from core.new_project import clear_author_content
     clear_author_content(st.session_state)
+    st.session_state.pop('_wbs_editorial_pending_report', None)
     st.session_state.format_template_values = {}
     st.session_state.quill_starting_direction = ""
     st.session_state.pop("wbs_pending_stage_change", None)
@@ -7212,7 +7252,7 @@ def wbs_clear_new_project_ui_state():
     st.session_state.pop("_wbs_loaded_saved_session_id", None)
     st.session_state.pop("_wbs_loaded_quill_concept", None)
 
-with st.sidebar.container(key="wbs_sidebar_action_group"):
+with _wbs_sidebar_action_host.container(key="wbs_sidebar_action_group"):
     if st.button("⚠️ Start New Project", key="global_reset", use_container_width=True, type="secondary"):
         wbs_clear_new_project_ui_state()
         st.session_state.pop("_wbs_unlocked_saved_stage", None)
@@ -7311,7 +7351,11 @@ with st.sidebar.container(key="wbs_sidebar_action_group"):
         st.session_state.rewrite_target_length = "Keep Current Length"
         st.rerun()
 
-    render_sidebar_api_notice(st)
+    if _startup_access_active:
+        render_sidebar_api_notice(st)
+    else:
+        with _wbs_sidebar_access_host.expander("API setup", key="wbs_startup_api_setup", expanded=False):
+            render_sidebar_api_notice(st)
 
     # Preserve the existing center-title revision hint using the exact active row.
     from sidebar.project_status import active_revision
@@ -8056,7 +8100,7 @@ def wbs_apply_layout_refresh_css():
     )
 
 
-with st.sidebar.container(key="wbs_reference_stage_navigation"):
+with _wbs_sidebar_stage_host.container(key="wbs_reference_stage_navigation"):
     st.markdown(
         """
         <div style="
@@ -8073,7 +8117,7 @@ with st.sidebar.container(key="wbs_reference_stage_navigation"):
                 Navigate your project through each creative production room.
             </p>
         </div>
-        """,
+        """.replace('The Writer Studios', 'THE WRITING STUDIO' if st.session_state.get('active_format_id')=='biography_memoir' else 'The Writer Studios').replace('<h2 style=', '<h2 id="wbs-biography-navigation-heading" style=' if st.session_state.get('active_format_id')=='biography_memoir' else '<h2 style=') + ('<style>#wbs-biography-navigation-heading{font:500 18px/1.3 Arial,sans-serif!important;color:#38A9F5!important;-webkit-text-fill-color:#38A9F5!important;text-align:center!important;white-space:nowrap!important}#wbs-biography-navigation-heading::after{content:none!important;display:none!important}</style>' if st.session_state.get('active_format_id')=='biography_memoir' else ''),
         unsafe_allow_html=True,
     )
 
@@ -8199,7 +8243,7 @@ with st.sidebar.container(key="wbs_reference_stage_navigation"):
         st.button(f"6. {stage_8_label}", key="nav_export_locked", disabled=True, use_container_width=True)
 
 
-_wbs_reference_status_group=st.sidebar.container(key="wbs_reference_status_group")
+_wbs_reference_status_group = _wbs_sidebar_status_details if _wbs_sidebar_status_details is not None else st.sidebar.container(key="wbs_reference_status_group")
 with _wbs_reference_status_group:
     from sidebar.project_status import render_project_status
     render_project_status(st, globals())

@@ -176,8 +176,11 @@ def _review(context):
     except (ValueError,TypeError) as exc:
         st.warning(str(exc));plan=[]
     if spec.get('explicit_page_turns'):
-        from formats.childrens_picture_book.page_turns import render_pages
-        render_pages(st,state)
+        # Picture Book Editorial retains validation and saved layout data;
+        # pagination controls and duplicate physical previews belong elsewhere.
+        if not (state['active_format_id']=='childrens_picture_book' and context.get('_picture_stage')==4):
+            from formats.childrens_picture_book.page_turns import render_pages
+            render_pages(st,state)
     else:
         from core.publication_layout import render_preview
         if state['active_format_id']=='novel_prose_novella':

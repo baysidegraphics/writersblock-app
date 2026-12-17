@@ -1,0 +1,945 @@
+{
+  "short_story": {
+    "id": "wbs.publisher.short_story",
+    "version": "1.0.0",
+    "format_id": "short_story",
+    "name": "Short Story",
+    "criteria": [
+      {
+        "id": "originality_and_premise_effectiveness",
+        "label": "Originality and premise effectiveness",
+        "weight": 15
+      },
+      {
+        "id": "plot_structure_and_narrative_progression",
+        "label": "Plot structure and narrative progression",
+        "weight": 20
+      },
+      {
+        "id": "character_development",
+        "label": "Character development",
+        "weight": 15
+      },
+      {
+        "id": "prose_quality_and_narrative_voice",
+        "label": "Prose quality and narrative voice",
+        "weight": 15
+      },
+      {
+        "id": "conflict_and_emotional_engagement",
+        "label": "Conflict and emotional engagement",
+        "weight": 10
+      },
+      {
+        "id": "pacing_and_narrative_economy",
+        "label": "Pacing and narrative economy",
+        "weight": 10
+      },
+      {
+        "id": "ending_and_thematic_resolution",
+        "label": "Ending and thematic resolution",
+        "weight": 10
+      },
+      {
+        "id": "manuscript_professionalism",
+        "label": "Manuscript professionalism",
+        "weight": 5
+      }
+    ],
+    "instructions": "Evaluate the effectiveness of a complete, concentrated fictional narrative.\n\nConsider the relationship between premise, conflict, character development and resolution.\n\nDo not penalize the manuscript for lacking novel-length development.",
+    "market": [
+      "Short fiction readership.",
+      "Genre suitability.",
+      "Literary magazines and anthologies.",
+      "Digital publication opportunities.",
+      "Potential collection inclusion."
+    ],
+    "checklist": [
+      "Complete manuscript.",
+      "Appropriate word count.",
+      "Consistent narrative voice.",
+      "Corrected grammar and spelling.",
+      "Genre and publication suitability.",
+      "Synopsis or submission summary.",
+      "Professional manuscript presentation."
+    ],
+    "professional_requirements": [
+      "Complete manuscript.",
+      "Appropriate word count.",
+      "Consistent narrative voice.",
+      "Corrected grammar and spelling.",
+      "Genre and publication suitability.",
+      "Synopsis or submission summary.",
+      "Professional manuscript presentation."
+    ],
+    "editorial_recommendation_focus": [
+      "Originality and premise effectiveness",
+      "Plot structure and narrative progression",
+      "Character development",
+      "Prose quality and narrative voice",
+      "Conflict and emotional engagement",
+      "Pacing and narrative economy",
+      "Ending and thematic resolution",
+      "Manuscript professionalism"
+    ]
+  },
+  "novel_prose_novella": {
+    "id": "wbs.publisher.novel_prose_novella",
+    "version": "1.0.0",
+    "format_id": "novel_prose_novella",
+    "name": "Novel / Novella",
+    "criteria": [
+      {
+        "id": "originality_and_premise_effectiveness",
+        "label": "Originality and premise effectiveness",
+        "weight": 10
+      },
+      {
+        "id": "overall_plot_and_chapter_architecture",
+        "label": "Overall plot and chapter architecture",
+        "weight": 20
+      },
+      {
+        "id": "character_development_and_progression",
+        "label": "Character development and progression",
+        "weight": 20
+      },
+      {
+        "id": "prose_quality_and_narrative_voice",
+        "label": "Prose quality and narrative voice",
+        "weight": 15
+      },
+      {
+        "id": "conflict_tension_and_subplot_integration",
+        "label": "Conflict, tension and subplot integration",
+        "weight": 10
+      },
+      {
+        "id": "pacing_and_sustained_reader_engagement",
+        "label": "Pacing and sustained reader engagement",
+        "weight": 10
+      },
+      {
+        "id": "thematic_development_and_resolution",
+        "label": "Thematic development and resolution",
+        "weight": 10
+      },
+      {
+        "id": "manuscript_professionalism",
+        "label": "Manuscript professionalism",
+        "weight": 5
+      }
+    ],
+    "instructions": "Evaluate the complete extended narrative.\n\nConsider chapter progression, sustained character arcs, subplot integration, continuity and the effectiveness of the final resolution.\n\nRespect the selected Novel or Novella length requirements.",
+    "market": [
+      "Genre readership.",
+      "Comparable readership positioning.",
+      "Literary agent suitability.",
+      "Traditional and independent publishing.",
+      "Series potential where applicable."
+    ],
+    "checklist": [
+      "Complete manuscript.",
+      "Consistent chapter structure.",
+      "Resolved narrative and character arcs.",
+      "Appropriate manuscript length.",
+      "Synopsis.",
+      "Query letter readiness.",
+      "Professional manuscript formatting."
+    ],
+    "professional_requirements": [
+      "Complete manuscript.",
+      "Consistent chapter structure.",
+      "Resolved narrative and character arcs.",
+      "Appropriate manuscript length.",
+      "Synopsis.",
+      "Query letter readiness.",
+      "Professional manuscript formatting."
+    ],
+    "editorial_recommendation_focus": [
+      "Originality and premise effectiveness",
+      "Overall plot and chapter architecture",
+      "Character development and progression",
+      "Prose quality and narrative voice",
+      "Conflict, tension and subplot integration",
+      "Pacing and sustained reader engagement",
+      "Thematic development and resolution",
+      "Manuscript professionalism"
+    ]
+  },
+  "poetry": {
+    "id": "wbs.publisher.poetry",
+    "version": "1.0.0",
+    "format_id": "poetry",
+    "name": "Poetry",
+    "criteria": [
+      {
+        "id": "originality_and_poetic_expression",
+        "label": "Originality and poetic expression",
+        "weight": 20
+      },
+      {
+        "id": "imagery_and_figurative_language",
+        "label": "Imagery and figurative language",
+        "weight": 15
+      },
+      {
+        "id": "emotional_and_intellectual_impact",
+        "label": "Emotional and intellectual impact",
+        "weight": 20
+      },
+      {
+        "id": "rhythm_sound_and_musicality",
+        "label": "Rhythm, sound and musicality",
+        "weight": 15
+      },
+      {
+        "id": "form_and_structural_effectiveness",
+        "label": "Form and structural effectiveness",
+        "weight": 10
+      },
+      {
+        "id": "precision_and_economy_of_language",
+        "label": "Precision and economy of language",
+        "weight": 10
+      },
+      {
+        "id": "thematic_cohesion",
+        "label": "Thematic cohesion",
+        "weight": 5
+      },
+      {
+        "id": "professional_presentation",
+        "label": "Professional presentation",
+        "weight": 5
+      }
+    ],
+    "instructions": "Evaluate poetic effectiveness rather than conventional storytelling.\n\nRespect the selected poetic form, including free verse, structured verse, narrative poetry and experimental poetry.\n\nDo not penalize deliberate unconventional grammar, absence of rhyme or nontraditional structure when artistically appropriate.",
+    "market": [
+      "Literary journals.",
+      "Poetry collections.",
+      "Chapbooks.",
+      "Performance poetry suitability.",
+      "Thematic publication opportunities."
+    ],
+    "checklist": [
+      "Complete poem or collection.",
+      "Intentional line and stanza structure.",
+      "Consistent presentation.",
+      "Appropriate titles.",
+      "Collection sequencing where applicable.",
+      "Submission-specific formatting."
+    ],
+    "professional_requirements": [
+      "Complete poem or collection.",
+      "Intentional line and stanza structure.",
+      "Consistent presentation.",
+      "Appropriate titles.",
+      "Collection sequencing where applicable.",
+      "Submission-specific formatting."
+    ],
+    "editorial_recommendation_focus": [
+      "Originality and poetic expression",
+      "Imagery and figurative language",
+      "Emotional and intellectual impact",
+      "Rhythm, sound and musicality",
+      "Form and structural effectiveness",
+      "Precision and economy of language",
+      "Thematic cohesion",
+      "Professional presentation"
+    ]
+  },
+  "screenplay": {
+    "id": "wbs.publisher.screenplay",
+    "version": "1.0.0",
+    "format_id": "screenplay",
+    "name": "Screenplay",
+    "criteria": [
+      {
+        "id": "originality_and_cinematic_premise",
+        "label": "Originality and cinematic premise",
+        "weight": 15
+      },
+      {
+        "id": "screenplay_structure_and_progression",
+        "label": "Screenplay structure and progression",
+        "weight": 20
+      },
+      {
+        "id": "character_development",
+        "label": "Character development",
+        "weight": 15
+      },
+      {
+        "id": "dialogue_and_dramatic_subtext",
+        "label": "Dialogue and dramatic subtext",
+        "weight": 15
+      },
+      {
+        "id": "visual_storytelling",
+        "label": "Visual storytelling",
+        "weight": 15
+      },
+      {
+        "id": "conflict_tension_and_pacing",
+        "label": "Conflict, tension and pacing",
+        "weight": 10
+      },
+      {
+        "id": "cinematic_resolution",
+        "label": "Cinematic resolution",
+        "weight": 5
+      },
+      {
+        "id": "professional_screenplay_formatting",
+        "label": "Professional screenplay formatting",
+        "weight": 5
+      }
+    ],
+    "instructions": "Evaluate the manuscript as a cinematic production script.\n\nConsider whether the story is communicated effectively through observable action, dialogue and visual storytelling.\n\nEvaluate appropriate scene construction, dramatic progression and character motivation.\n\nRespect the selected screenplay length and structure.\n\nDo not apply conventional prose-writing standards.",
+    "market": [
+      "Film and television audience suitability.",
+      "Genre positioning.",
+      "Production scale.",
+      "Apparent production feasibility.",
+      "Screenplay competition suitability.",
+      "Producer or agent submission considerations."
+    ],
+    "checklist": [
+      "Complete screenplay.",
+      "Professional screenplay formatting.",
+      "Consistent sluglines.",
+      "Character cue consistency.",
+      "Appropriate script length.",
+      "Logline.",
+      "Synopsis or treatment.",
+      "Submission-ready document."
+    ],
+    "professional_requirements": [
+      "Complete screenplay.",
+      "Professional screenplay formatting.",
+      "Consistent sluglines.",
+      "Character cue consistency.",
+      "Appropriate script length.",
+      "Logline.",
+      "Synopsis or treatment.",
+      "Submission-ready document."
+    ],
+    "editorial_recommendation_focus": [
+      "Originality and cinematic premise",
+      "Screenplay structure and progression",
+      "Character development",
+      "Dialogue and dramatic subtext",
+      "Visual storytelling",
+      "Conflict, tension and pacing",
+      "Cinematic resolution",
+      "Professional screenplay formatting"
+    ]
+  },
+  "stage_play": {
+    "id": "wbs.publisher.stage_play",
+    "version": "1.0.0",
+    "format_id": "stage_play",
+    "name": "Stage Play / Theatre Script",
+    "criteria": [
+      {
+        "id": "originality_and_dramatic_premise",
+        "label": "Originality and dramatic premise",
+        "weight": 15
+      },
+      {
+        "id": "act_and_scene_structure",
+        "label": "Act and scene structure",
+        "weight": 15
+      },
+      {
+        "id": "character_development_and_interaction",
+        "label": "Character development and interaction",
+        "weight": 15
+      },
+      {
+        "id": "dialogue_and_dramatic_subtext",
+        "label": "Dialogue and dramatic subtext",
+        "weight": 20
+      },
+      {
+        "id": "dramatic_conflict_and_tension",
+        "label": "Dramatic conflict and tension",
+        "weight": 10
+      },
+      {
+        "id": "stage_action_and_theatrical_effectiveness",
+        "label": "Stage action and theatrical effectiveness",
+        "weight": 10
+      },
+      {
+        "id": "pacing_and_dramatic_resolution",
+        "label": "Pacing and dramatic resolution",
+        "weight": 10
+      },
+      {
+        "id": "professional_theatrical_formatting",
+        "label": "Professional theatrical formatting",
+        "weight": 5
+      }
+    ],
+    "instructions": "Evaluate the script as a theatrical performance manuscript.\n\nConsider spoken dialogue, dramatic interaction, entrances, exits, stage directions and theatrical effectiveness.\n\nDo not introduce cinematic camera or shot requirements.",
+    "market": [
+      "Theatre audience suitability.",
+      "Cast and staging requirements.",
+      "Community and professional theatre suitability.",
+      "Festival and competition opportunities.",
+      "Apparent staging feasibility."
+    ],
+    "checklist": [
+      "Complete theatrical script.",
+      "Act and scene identification.",
+      "Character and cast information.",
+      "Consistent dialogue presentation.",
+      "Appropriate stage directions.",
+      "Estimated performance duration.",
+      "Synopsis and production notes."
+    ],
+    "professional_requirements": [
+      "Complete theatrical script.",
+      "Act and scene identification.",
+      "Character and cast information.",
+      "Consistent dialogue presentation.",
+      "Appropriate stage directions.",
+      "Estimated performance duration.",
+      "Synopsis and production notes."
+    ],
+    "editorial_recommendation_focus": [
+      "Originality and dramatic premise",
+      "Act and scene structure",
+      "Character development and interaction",
+      "Dialogue and dramatic subtext",
+      "Dramatic conflict and tension",
+      "Stage action and theatrical effectiveness",
+      "Pacing and dramatic resolution",
+      "Professional theatrical formatting"
+    ]
+  },
+  "youtube_shorts": {
+    "id": "wbs.publisher.youtube_shorts",
+    "version": "1.0.0",
+    "format_id": "youtube_shorts",
+    "name": "YouTube Shorts",
+    "criteria": [
+      {
+        "id": "opening_hook_effectiveness",
+        "label": "Opening hook effectiveness",
+        "weight": 20
+      },
+      {
+        "id": "content_originality_and_relevance",
+        "label": "Content originality and relevance",
+        "weight": 15
+      },
+      {
+        "id": "message_clarity",
+        "label": "Message clarity",
+        "weight": 15
+      },
+      {
+        "id": "audience_engagement_and_retention_potential",
+        "label": "Audience engagement and retention potential",
+        "weight": 15
+      },
+      {
+        "id": "visual_storytelling",
+        "label": "Visual storytelling",
+        "weight": 10
+      },
+      {
+        "id": "pacing_and_target_duration_suitability",
+        "label": "Pacing and target duration suitability",
+        "weight": 15
+      },
+      {
+        "id": "closing_effectiveness",
+        "label": "Closing effectiveness",
+        "weight": 5
+      },
+      {
+        "id": "script_and_production_readiness",
+        "label": "Script and production readiness",
+        "weight": 5
+      }
+    ],
+    "instructions": "Evaluate the script as short-form video content.\n\nConsider immediate audience engagement, clarity, concise delivery and visual communication.\n\nRespect the target duration established during Concept Development.\n\nDo not evaluate informational content as conventional fiction.\n\nDo not claim actual audience retention, engagement rates or predicted viewing statistics.",
+    "market": [
+      "Intended viewing audience.",
+      "Subject and content positioning.",
+      "Short-form video suitability.",
+      "Potential audience relevance.",
+      "Production requirements."
+    ],
+    "checklist": [
+      "Complete script.",
+      "Strong opening hook.",
+      "Clear central message.",
+      "Appropriate estimated duration.",
+      "Visual and narration cues.",
+      "Effective closing.",
+      "Production-ready script presentation."
+    ],
+    "professional_requirements": [
+      "Complete script.",
+      "Strong opening hook.",
+      "Clear central message.",
+      "Appropriate estimated duration.",
+      "Visual and narration cues.",
+      "Effective closing.",
+      "Production-ready script presentation."
+    ],
+    "editorial_recommendation_focus": [
+      "Opening hook effectiveness",
+      "Content originality and relevance",
+      "Message clarity",
+      "Audience engagement and retention potential",
+      "Visual storytelling",
+      "Pacing and target duration suitability",
+      "Closing effectiveness",
+      "Script and production readiness"
+    ]
+  },
+  "audiobook": {
+    "id": "wbs.publisher.audiobook",
+    "version": "1.0.0",
+    "format_id": "audiobook",
+    "name": "Audiobook",
+    "criteria": [
+      {
+        "id": "narrative_effectiveness_and_structure",
+        "label": "Narrative effectiveness and structure",
+        "weight": 15
+      },
+      {
+        "id": "character_development",
+        "label": "Character development",
+        "weight": 10
+      },
+      {
+        "id": "narration_quality_and_listening_flow",
+        "label": "Narration quality and listening flow",
+        "weight": 20
+      },
+      {
+        "id": "dialogue_and_character_voice",
+        "label": "Dialogue and character voice",
+        "weight": 15
+      },
+      {
+        "id": "dramatic_pacing_and_listener_engagement",
+        "label": "Dramatic pacing and listener engagement",
+        "weight": 15
+      },
+      {
+        "id": "audio_enhancement_cue_effectiveness",
+        "label": "Audio enhancement cue effectiveness",
+        "weight": 10
+      },
+      {
+        "id": "emotional_and_atmospheric_effectiveness",
+        "label": "Emotional and atmospheric effectiveness",
+        "weight": 10
+      },
+      {
+        "id": "professional_audiobook_manuscript_formatting",
+        "label": "Professional audiobook manuscript formatting",
+        "weight": 5
+      }
+    ],
+    "instructions": "Evaluate the manuscript as a spoken-word listening experience.\n\nConsider narration flow, character differentiation, dialogue effectiveness, listening comprehension and dramatic pacing.\n\nEvaluate audio enhancement cues where applicable. Do not penalize projects intentionally excluding sound effects or music.\n\nRespect established series continuity.\n\nDo not represent manuscript evaluation as an assessment of recorded audio.",
+    "market": [
+      "Intended listeners.",
+      "Audiobook genre suitability.",
+      "Narration and performance requirements.",
+      "Estimated recording duration.",
+      "Audio production considerations.",
+      "Distribution suitability.",
+      "Series potential."
+    ],
+    "checklist": [
+      "Complete audiobook manuscript.",
+      "Clear character and narrator identification.",
+      "Consistent dialogue presentation.",
+      "Appropriate enhancement cue placement.",
+      "Pronunciation guidance where necessary.",
+      "Estimated recording duration.",
+      "Professional recording-script formatting."
+    ],
+    "professional_requirements": [
+      "Complete audiobook manuscript.",
+      "Clear character and narrator identification.",
+      "Consistent dialogue presentation.",
+      "Appropriate enhancement cue placement.",
+      "Pronunciation guidance where necessary.",
+      "Estimated recording duration.",
+      "Professional recording-script formatting."
+    ],
+    "editorial_recommendation_focus": [
+      "Narrative effectiveness and structure",
+      "Character development",
+      "Narration quality and listening flow",
+      "Dialogue and character voice",
+      "Dramatic pacing and listener engagement",
+      "Audio enhancement cue effectiveness",
+      "Emotional and atmospheric effectiveness",
+      "Professional audiobook manuscript formatting"
+    ]
+  },
+  "childrens_picture_book": {
+    "id": "wbs.publisher.childrens_picture_book",
+    "version": "1.0.0",
+    "format_id": "childrens_picture_book",
+    "name": "Children’s Picture Book",
+    "criteria": [
+      {
+        "id": "target_age_appropriateness",
+        "label": "Target-age appropriateness",
+        "weight": 15
+      },
+      {
+        "id": "story_originality_and_appeal",
+        "label": "Story originality and appeal",
+        "weight": 15
+      },
+      {
+        "id": "language_clarity_and_reading_level",
+        "label": "Language clarity and reading level",
+        "weight": 15
+      },
+      {
+        "id": "read_aloud_rhythm_and_effectiveness",
+        "label": "Read-aloud rhythm and effectiveness",
+        "weight": 15
+      },
+      {
+        "id": "character_and_emotional_engagement",
+        "label": "Character and emotional engagement",
+        "weight": 10
+      },
+      {
+        "id": "page_turn_effectiveness",
+        "label": "Page-turn effectiveness",
+        "weight": 10
+      },
+      {
+        "id": "text_and_illustration_relationship",
+        "label": "Text and illustration relationship",
+        "weight": 15
+      },
+      {
+        "id": "page_structure_and_manuscript_presentation",
+        "label": "Page structure and manuscript presentation",
+        "weight": 5
+      }
+    ],
+    "instructions": "Evaluate the manuscript against its selected reading age, reading level and book structure.\n\nReview actual saved page turns, selected book dimensions, active page count and illustration layout assignments.\n\nEvaluate whether text distribution and illustration placeholders support the story.\n\nDo not require completed illustrations.\n\nDo not penalize illustration placeholders.\n\nPreserve the approved illustration-ready manuscript workflow.",
+    "market": [
+      "Intended reading age.",
+      "Parent and caregiver appeal.",
+      "Read-aloud suitability.",
+      "Children's publishing positioning.",
+      "Educational or emotional value.",
+      "Illustration requirements."
+    ],
+    "checklist": [
+      "Complete age-appropriate story.",
+      "Selected book dimensions.",
+      "Selected page count.",
+      "Established page turns.",
+      "Appropriate text distribution.",
+      "Assigned illustration positions.",
+      "Complete illustration-ready manuscript."
+    ],
+    "professional_requirements": [
+      "Complete age-appropriate story.",
+      "Selected book dimensions.",
+      "Selected page count.",
+      "Established page turns.",
+      "Appropriate text distribution.",
+      "Assigned illustration positions.",
+      "Complete illustration-ready manuscript."
+    ],
+    "editorial_recommendation_focus": [
+      "Target-age appropriateness",
+      "Story originality and appeal",
+      "Language clarity and reading level",
+      "Read-aloud rhythm and effectiveness",
+      "Character and emotional engagement",
+      "Page-turn effectiveness",
+      "Text and illustration relationship",
+      "Page structure and manuscript presentation"
+    ]
+  },
+  "podcast_script": {
+    "id": "wbs.publisher.podcast_script",
+    "version": "1.0.0",
+    "format_id": "podcast_script",
+    "name": "Podcast Script",
+    "criteria": [
+      {
+        "id": "subject_relevance_and_originality",
+        "label": "Subject relevance and originality",
+        "weight": 15
+      },
+      {
+        "id": "opening_hook_and_introduction",
+        "label": "Opening hook and introduction",
+        "weight": 10
+      },
+      {
+        "id": "episode_structure_and_progression",
+        "label": "Episode structure and progression",
+        "weight": 15
+      },
+      {
+        "id": "host_presentation_and_conversational_flow",
+        "label": "Host presentation and conversational flow",
+        "weight": 15
+      },
+      {
+        "id": "information_clarity_and_internal_consistency",
+        "label": "Information clarity and internal consistency",
+        "weight": 15
+      },
+      {
+        "id": "listener_engagement_and_pacing",
+        "label": "Listener engagement and pacing",
+        "weight": 15
+      },
+      {
+        "id": "transitions_and_closing_effectiveness",
+        "label": "Transitions and closing effectiveness",
+        "weight": 10
+      },
+      {
+        "id": "professional_recording_script_presentation",
+        "label": "Professional recording-script presentation",
+        "weight": 5
+      }
+    ],
+    "instructions": "Distinguish between interview, discussion, documentary, educational and solo-host formats.\n\nDo not require guest interaction in a solo-host podcast.\n\nEvaluate internal factual consistency without falsely claiming independent fact verification.\n\nDo not represent script evaluation as an assessment of recorded audio.",
+    "market": [
+      "Intended listeners.",
+      "Subject positioning.",
+      "Episode relevance.",
+      "Series potential.",
+      "Recording and production considerations.",
+      "Distribution suitability."
+    ],
+    "checklist": [
+      "Complete episode script.",
+      "Clear host and speaker identification.",
+      "Appropriate episode structure.",
+      "Interview questions where applicable.",
+      "Segment transitions.",
+      "Estimated episode duration.",
+      "Recording-ready script."
+    ],
+    "professional_requirements": [
+      "Complete episode script.",
+      "Clear host and speaker identification.",
+      "Appropriate episode structure.",
+      "Interview questions where applicable.",
+      "Segment transitions.",
+      "Estimated episode duration.",
+      "Recording-ready script."
+    ],
+    "editorial_recommendation_focus": [
+      "Subject relevance and originality",
+      "Opening hook and introduction",
+      "Episode structure and progression",
+      "Host presentation and conversational flow",
+      "Information clarity and internal consistency",
+      "Listener engagement and pacing",
+      "Transitions and closing effectiveness",
+      "Professional recording-script presentation"
+    ]
+  },
+  "biography_memoir": {
+    "id": "wbs.publisher.biography_memoir",
+    "version": "1.0.0",
+    "format_id": "biography_memoir",
+    "name": "Biography / Autobiography / Memoir",
+    "criteria": [
+      {
+        "id": "subject_significance_and_narrative_purpose",
+        "label": "Subject significance and narrative purpose",
+        "weight": 10
+      },
+      {
+        "id": "chronological_and_structural_coherence",
+        "label": "Chronological and structural coherence",
+        "weight": 15
+      },
+      {
+        "id": "factual_consistency_and_source_transparency",
+        "label": "Factual consistency and source transparency",
+        "weight": 20
+      },
+      {
+        "id": "character_and_personal_development",
+        "label": "Character and personal development",
+        "weight": 10
+      },
+      {
+        "id": "narrative_voice_and_authenticity",
+        "label": "Narrative voice and authenticity",
+        "weight": 15
+      },
+      {
+        "id": "emotional_engagement",
+        "label": "Emotional engagement",
+        "weight": 10
+      },
+      {
+        "id": "thematic_depth_and_reflection",
+        "label": "Thematic depth and reflection",
+        "weight": 10
+      },
+      {
+        "id": "ethical_privacy_and_attribution_considerations",
+        "label": "Ethical, privacy and attribution considerations",
+        "weight": 5
+      },
+      {
+        "id": "professional_manuscript_presentation",
+        "label": "Professional manuscript presentation",
+        "weight": 5
+      }
+    ],
+    "instructions": "Distinguish between Biography, Autobiography and Memoir according to project configuration.\n\nEvaluate chronology, narrative authenticity, internal factual consistency and the relationship between documented events and personal recollection.\n\nIdentify unsupported factual claims requiring independent verification.\n\nDo not invent historical facts, source material or supporting evidence.\n\nDo not claim legal clearance, historical accuracy or verified permissions unless actually established.",
+    "market": [
+      "Subject readership.",
+      "Historical or cultural relevance.",
+      "Memoir and nonfiction positioning.",
+      "Personal-interest readership.",
+      "Educational and documentary potential."
+    ],
+    "checklist": [
+      "Complete manuscript.",
+      "Consistent chronology.",
+      "Source and reference information.",
+      "Quotations and attribution review.",
+      "Privacy and permissions review.",
+      "Factual verification requirements.",
+      "Professional manuscript presentation."
+    ],
+    "professional_requirements": [
+      "Complete manuscript.",
+      "Consistent chronology.",
+      "Source and reference information.",
+      "Quotations and attribution review.",
+      "Privacy and permissions review.",
+      "Factual verification requirements.",
+      "Professional manuscript presentation."
+    ],
+    "editorial_recommendation_focus": [
+      "Subject significance and narrative purpose",
+      "Chronological and structural coherence",
+      "Factual consistency and source transparency",
+      "Character and personal development",
+      "Narrative voice and authenticity",
+      "Emotional engagement",
+      "Thematic depth and reflection",
+      "Ethical, privacy and attribution considerations",
+      "Professional manuscript presentation"
+    ]
+  },
+  "childrens_interactive_educational": {
+    "id": "wbs.publisher.childrens_interactive_educational",
+    "version": "1.0.0",
+    "format_id": "childrens_interactive_educational",
+    "name": "Children’s Interactive Educational Books",
+    "criteria": [
+      {
+        "id": "age_and_developmental_appropriateness",
+        "label": "Age and developmental appropriateness",
+        "weight": 15
+      },
+      {
+        "id": "educational_objective_effectiveness",
+        "label": "Educational objective effectiveness",
+        "weight": 20
+      },
+      {
+        "id": "instructional_clarity_and_accuracy",
+        "label": "Instructional clarity and accuracy",
+        "weight": 15
+      },
+      {
+        "id": "interactive_activity_effectiveness",
+        "label": "Interactive activity effectiveness",
+        "weight": 15
+      },
+      {
+        "id": "engagement_and_motivation",
+        "label": "Engagement and motivation",
+        "weight": 10
+      },
+      {
+        "id": "learning_progression_and_reinforcement",
+        "label": "Learning progression and reinforcement",
+        "weight": 10
+      },
+      {
+        "id": "accessibility_and_inclusive_presentation",
+        "label": "Accessibility and inclusive presentation",
+        "weight": 5
+      },
+      {
+        "id": "child_safety_and_emotional_suitability",
+        "label": "Child safety and emotional suitability",
+        "weight": 5
+      },
+      {
+        "id": "professional_educational_manuscript_presentation",
+        "label": "Professional educational manuscript presentation",
+        "weight": 5
+      }
+    ],
+    "instructions": "Evaluate the manuscript according to its selected age group and educational objectives.\n\nConsider instructional progression, activity instructions, comprehension, learning reinforcement and developmental suitability.\n\nIdentify educational inaccuracies or inappropriate activities requiring professional review.\n\nDo not claim verified educational outcomes or curriculum accreditation.\n\nDo not apply conventional fictional storytelling criteria.",
+    "market": [
+      "Intended age group.",
+      "Parent and educator suitability.",
+      "Educational subject positioning.",
+      "Activity-book market suitability.",
+      "Home and classroom application."
+    ],
+    "checklist": [
+      "Clearly identified learning objectives.",
+      "Age-appropriate language.",
+      "Complete learning units.",
+      "Clear interactive activity instructions.",
+      "Correct answers or guidance where applicable.",
+      "Appropriate learning progression.",
+      "Safety and accessibility review.",
+      "Professional educational manuscript presentation."
+    ],
+    "professional_requirements": [
+      "Clearly identified learning objectives.",
+      "Age-appropriate language.",
+      "Complete learning units.",
+      "Clear interactive activity instructions.",
+      "Correct answers or guidance where applicable.",
+      "Appropriate learning progression.",
+      "Safety and accessibility review.",
+      "Professional educational manuscript presentation."
+    ],
+    "editorial_recommendation_focus": [
+      "Age and developmental appropriateness",
+      "Educational objective effectiveness",
+      "Instructional clarity and accuracy",
+      "Interactive activity effectiveness",
+      "Engagement and motivation",
+      "Learning progression and reinforcement",
+      "Accessibility and inclusive presentation",
+      "Child safety and emotional suitability",
+      "Professional educational manuscript presentation"
+    ]
+  }
+}

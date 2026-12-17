@@ -64,11 +64,7 @@ def run(namespace):
         with quill:
             from core.format_services import coach
             coach(context)
-    from core.save_continue import clean,requirements
-    with st.container(key='wbs_theatre_navigation',border=True):
-        with st.container(key='wbs_theatre_final_save_row',horizontal=True,horizontal_alignment='center',gap='small'):
-            clicked=st.button('SAVE',type='primary',key='theatre_stage6_save',disabled=bool(s.get('demo_mode')) or not(clean(context,'final_manuscript') and requirements(context,'final_manuscript') and context['wbs_editorial_ready_for_assessment']()))
-        if clicked and final_save(context):st.rerun()
+
 
 EXTRA_CSS="""
 .st-key-wbs_theatre_final_panel{background:#E3DACA!important;border-color:#A79D8C!important;border-radius:12px;padding:12px!important;}

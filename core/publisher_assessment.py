@@ -28,38 +28,12 @@ def read_saved_revision(client, project_id, user_id, revision_id, format_id):
 
 
 def create_assessment(client, backend, *, project_id, user_id, revision_id,
-                      format_id, format_name, expected_source):
-    row, snapshot, source = read_saved_revision(client, project_id, user_id, revision_id, format_id)
-    if source != expected_source:
-        raise ValueError('The saved manuscript changed. Reload before assessment.')
-    if backend is None:
-        raise ValueError('The existing writing engine is unavailable.')
-    mode = (f'Publisher and Market Readiness Assessment for {format_name}. '
-            'Report only; never rewrite, extend or replace manuscript text. '
-            'Assess audience and category fit, structure, originality, presentation, '
-            'strengths, submission readiness and concrete next steps for this format. '
-            'Separate evidence in the manuscript from uncertain market judgments. '
-            'Do not invent sales figures, guarantees, publisher interest or quotations.')
-    report = backend.run_revision_pass(source, mode, snapshot.get('tone_style') or '', snapshot.get('author_style') or '')
-    if not isinstance(report, str) or not report.strip() or 'LOCAL FALLBACK' in report.upper():
-        raise ValueError('No usable publisher assessment was returned. Nothing was saved.')
-    # Verify exact text and version once more before storing the separate artifact.
-    current, _, current_source = read_saved_revision(client, project_id, user_id, revision_id, format_id)
-    if current_source != source or current.get('version_number') != row.get('version_number'):
-        raise ValueError('The saved revision changed during assessment. Nothing was saved.')
-    artifact = dict(format_id=format_id, revision_id=str(revision_id),
-                    source_signature=get_text_signature(source), report=report,
-                    version_number=row.get('version_number'))
-    result = client.table('writersblock_project_drafts').insert({
-        'project_id': str(project_id), 'user_id': str(user_id),
-        'draft_type': 'publisher_assessment',
-        'version_number': row['version_number'],
-        'draft_title': f'Publisher Assessment — {format_name}',
-        'draft_content': json.dumps(artifact, ensure_ascii=False),
-    }).execute()
-    if not getattr(result, 'data', None):
-        raise RuntimeError('The database did not confirm the assessment save.')
-    return artifact
+                      format_id, format_name, expected_source, approval_check=None):
+    """Retained entry point; the generic revision-pass assessment path is retired."""
+    from core.publisher_evaluation_service import create_structured_assessment
+    return create_structured_assessment(client, backend, project_id=project_id, user_id=user_id,
+        revision_id=revision_id, format_id=format_id, format_name=format_name, title=format_name,
+        expected_source=expected_source, approval_check=approval_check)
 
 
 def render_stage5(st, *, supabase, backend, project_id, user_id, title,
@@ -72,7 +46,7 @@ def render_stage5(st, *, supabase, backend, project_id, user_id, title,
         st.header('5. Publisher & Market Readiness')
     if show_revision_caption:st.caption(f'{format_name} · Optional assessment of the saved editorial revision')
     try:
-        _, _, source = read_saved_revision(supabase, project_id, user_id, revision_id, format_id)
+        _, snapshot, source = read_saved_revision(supabase, project_id, user_id, revision_id, format_id)
         if source != str(st.session_state.get('current_draft_output') or ''):
             raise ValueError('The open manuscript differs from its saved revision. Save or reload before assessment.')
         # Visiting this verified revision unlocks the optional next stage. An
@@ -83,44 +57,68 @@ def render_stage5(st, *, supabase, backend, project_id, user_id, title,
             st.rerun()
         from core.publisher_history import report_history, render_history
         from core.publisher_evaluation import planned_api_calls
-        from core.publisher_evaluation_service import create_structured_assessment
+        from core.publisher_evaluation_service import create_structured_assessment, current_methodology_history
         from core.publisher_presentation import render_publisher_submission_checklist
+        from core.publisher_metadata import assessment_metadata
+        metadata = assessment_metadata(snapshot, format_id)
+        if metadata != assessment_metadata(st.session_state, format_id):
+            raise ValueError('The open assessment settings differ from the saved revision. Save or reload before assessment.')
         history = report_history(supabase, project_id=project_id, user_id=user_id,
-            revision_id=revision_id, format_id=format_id, source=source)
-        render_history(st, history, title=title, revision_id=revision_id, format_id=format_id)
-        render_publisher_submission_checklist(st, project_id=project_id,
-            format_id=format_id, format_name=format_name)
-        accepted = False
-        if not history:
-            calls = planned_api_calls(source)
-            st.warning(f'A new assessment uses approximately {calls} AI request(s) and incurs provider token usage. Reopening a saved report makes no AI requests.')
-            accepted = st.checkbox('I understand this is an optional paid-API assessment and not a sales guarantee.',
-                key=f'wbs_stage5_consent_{format_id}_{revision_id}')
+            revision_id=revision_id, format_id=format_id, source=source, metadata=metadata)
+        current_history = current_methodology_history(supabase, project_id=project_id, user_id=user_id, revision_id=revision_id, format_id=format_id, source=source, metadata=metadata)
+        def approval_current():
+            from core.integrity_review import ready
+            try:return bool(callable(approval_check) and approval_check() and ready(st.session_state))
+            except (ValueError,RuntimeError,PermissionError):return False
+        approved=approval_current()
+        from core.publisher_controls import run_controls
+        requested=run_controls(st,source=source,approved=approved,current_history=current_history,
+            consent_key=f'wbs_stage5_consent_{format_id}_{revision_id}',button_key=f'wbs_publisher_assess_{format_id}_{revision_id}')
+        accepted=bool(st.session_state.get(f'wbs_stage5_consent_{format_id}_{revision_id}'))
+        from contextlib import nullcontext
+        with st.container(key='wbs_ss_assessment_section' if format_id=='short_story' else 'wbs_bio_assessment_section',border=False) if format_id in {'short_story','biography_memoir'} else nullcontext():
+            render_history(st, history, title=title, revision_id=revision_id, format_id=format_id)
+            if not history:st.info('No saved Publisher Assessment for this revision. Run an assessment after editorial approval and API consent.')
+        with st.container(key='wbs_ss_checklist_section' if format_id=='short_story' else 'wbs_bio_checklist_section',border=False) if format_id in {'short_story','biography_memoir'} else nullcontext():
+            render_publisher_submission_checklist(st, project_id=project_id,
+                format_id=format_id, format_name=format_name)
         if on_save_ready is not None:
             def save_assessment():
-                if history:
+                if not approval_current():
+                    st.warning('Approve the current saved Stage 4 revision before running or saving a new Publisher Assessment.');return False
+                if current_history:
+                    from core.publisher_evaluation_service import verify_existing_assessment
+                    try:
+                        current = verify_existing_assessment(supabase, project_id=project_id, user_id=user_id,
+                            revision_id=revision_id, format_id=format_id, expected_source=source,
+                            approval_check=approval_current, expected_metadata=assessment_metadata(st.session_state, format_id))
+                    except (ValueError, PermissionError, RuntimeError) as exc:
+                        st.warning(str(exc));return False
+                    if not current:
+                        st.warning('The saved assessment is no longer current. Reload before saving.');return False
                     st.success('The publisher assessment is already saved for this revision.');return True
                 if st.session_state.get('demo_mode') or not accepted:
                     st.warning('Check the assessment agreement before clicking SAVE.');return False
                 try:
                     create_structured_assessment(supabase, backend, project_id=project_id,
                         user_id=user_id, revision_id=revision_id, format_id=format_id,
-                        format_name=format_name, title=title, expected_source=source, approval_check=approval_check)
+                        format_name=format_name, title=title, expected_source=source, approval_check=approval_current, expected_metadata=assessment_metadata(st.session_state, format_id))
                 except Exception as exc:
                     st.warning(str(exc));return False
                 st.success('Publisher assessment saved for this revision.');return True
             on_save_ready(save_assessment)
+            if requested and approved and accepted and not current_history:
+                if save_assessment():st.rerun()
             return
-        if st.button('Generate And Save Publisher Assessment', key=f'wbs_publisher_assess_{format_id}_{revision_id}',
-                     disabled=bool(st.session_state.get('demo_mode')) or bool(history) or not accepted,
-                     use_container_width=True) and accepted and not history:
+        if requested and approved and accepted and not current_history:
             artifact = create_structured_assessment(supabase, backend, project_id=project_id,
                 user_id=user_id, revision_id=revision_id, format_id=format_id,
-                format_name=format_name, title=title, expected_source=source, approval_check=approval_check)
+                format_name=format_name, title=title, expected_source=source, approval_check=approval_current, expected_metadata=metadata)
             st.success('Publisher assessment saved for this revision.')
             if on_saved:on_saved()
             st.rerun()
         if on_saved and st.button('Skip Optional Assessment — Final Manuscript',key='wbs_skip_optional_assessment',use_container_width=True):
             on_saved()
     except Exception as exc:
-        st.warning(str(exc))
+        from core.publisher_controls import warning
+        warning(st,str(exc))

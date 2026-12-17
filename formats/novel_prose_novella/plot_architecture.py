@@ -31,15 +31,14 @@ def render(context):
     _wbs_show_novel_plots = st.session_state.get('_wbs_stage2_novel_visible') == _wbs_plot_display_identity or _wbs_saved_novel_paths
     if not _wbs_show_novel_plots and _wbs_saved_novel_choice:
         _wbs_existing_choice = str(st.session_state.get('chosen_option') or '').split(':', 1)[0].strip()
-        st.success(f'Saved selection: {_wbs_existing_choice}')
-        st.subheader(_wbs_existing_choice.replace('Option ', 'Plot '))
-        st.info(str(st.session_state.get('chosen_option_text') or ''))
+        st.markdown(f'<div class="wbs-novel-saved-plot-heading" data-saved-option="{_wbs_existing_choice[-1]}">Saved: Option {_wbs_existing_choice[-1]}</div>',unsafe_allow_html=True)
+        st.markdown(str(st.session_state.get('chosen_option_text') or ''))
         if st.button('Continue to Scene Scripting', key='wbs_stage2_saved_choice_only_continue', type='primary', use_container_width=True):
             wbs_request_stage_change('Plot Architect')
     elif not _wbs_show_novel_plots:
         for _wbs_i, _wbs_col in enumerate(st.columns(3, gap='medium'), 1):
             with _wbs_col:
-                st.subheader(f'Plot {_wbs_i}')
+                st.markdown(f'<h5 class="wbs-plot-option-title">Option {chr(64+_wbs_i)}</h5>',unsafe_allow_html=True)
     elif not sandbox_slates:
         pass
     else:
@@ -51,9 +50,8 @@ def render(context):
         _wbs_valid = _wbs_choice in ('Option A', 'Option B', 'Option C') and bool(_wbs_text.strip()) and (_wbs_text == str(sandbox_slates.get(_wbs_choice) or '') or _wbs_saved_novel_choice)
         _wbs_review = bool(_wbs_valid and st.session_state.get('_wbs_active_saved_session_row_id') and (not st.session_state.get('_wbs_stage2_choose_new')))
         if _wbs_review:
-            st.success(f'Saved selection: {_wbs_choice}')
-            st.markdown(f'### {_wbs_choice}')
-            st.info(_wbs_text)
+            st.markdown(f'<div class="wbs-novel-saved-plot-heading" data-saved-option="{_wbs_choice[-1]}">Saved: Option {_wbs_choice[-1]}</div>',unsafe_allow_html=True)
+            st.markdown(_wbs_text)
             _wbs_next, _wbs_new = st.columns(2, gap='small')
             with _wbs_next:
                 if st.button('Continue to Scene Scripting', key='wbs_stage2_saved_continue', type='primary', use_container_width=True):
@@ -64,14 +62,17 @@ def render(context):
                     st.session_state.pop('_wbs_stage2_pending_path', None)
                     st.rerun()
         else:
+            st.markdown('<p class="wbs-novel-plot-instruction">Select a plot. Nothing changes until you click SAVE.</p>',unsafe_allow_html=True)
+            if _wbs_choice in ('Option A','Option B','Option C'):
+                st.markdown(f'<div class="wbs-novel-saved-plot-heading" data-saved-option="{_wbs_choice[-1]}">Saved: Option {_wbs_choice[-1]}</div>',unsafe_allow_html=True)
             _wbs_cols = st.columns(3)
             for _wbs_i, (_wbs_col, (_wbs_opt, _wbs_name, _wbs_subtitle)) in enumerate(zip(_wbs_cols, _wbs_stage2_options), 1):
                 with _wbs_col, st.container(key=f'wbs_format_plot_card_{_wbs_opt[-1]}',border=False):
-                    st.subheader(_wbs_opt)
+                    st.markdown(f'<h5 class="wbs-plot-option-title">{_wbs_opt}</h5>', unsafe_allow_html=True)
                     st.markdown(f'**{_wbs_name}**')
                     st.markdown(_wbs_subtitle)
                     st.markdown(sandbox_slates.get(_wbs_opt, ''))
-                    if st.button(f'Select Plot {_wbs_i}', key=f'wbs_stage2_select_{_wbs_opt[-1]}', type='primary' if st.session_state.get('_wbs_stage2_pending_path') == _wbs_opt else 'secondary', use_container_width=True):
+                    if st.button(f'Select Path {_wbs_opt[-1]}', key=f'wbs_stage2_select_{_wbs_opt[-1]}', type='primary' if st.session_state.get('_wbs_stage2_pending_path') == _wbs_opt else 'secondary', use_container_width=True):
                         st.session_state['_wbs_stage2_pending_path'] = _wbs_opt
                         st.rerun()
             _wbs_pending = st.session_state.get('_wbs_stage2_pending_path')
