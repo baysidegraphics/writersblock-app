@@ -7122,7 +7122,7 @@ st.markdown(ACCESS_STYLE, unsafe_allow_html=True)
 with _wbs_sidebar_access_host.expander(
     "License / Trial",
     key="wbs_license_trial",
-    expanded=False,
+    expanded=bool(st.session_state.get('_wbs_activation_expired')),
 ):
     active_access = st.session_state.get("licensed_mode") or st.session_state.get("demo_mode")
 

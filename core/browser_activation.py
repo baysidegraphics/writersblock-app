@@ -1,7 +1,7 @@
 """Browser bridge for opaque 24-hour activation handles, never Auth tokens."""
 import streamlit as st
-from core.authentication import AuthController, AuthenticationError
-from core.remembered_activation import ActivationStore, ActivationExpired
+from core.authentication import AuthController
+from core.remembered_activation import ActivationStore
 
 
 @st.cache_resource(show_spinner=False)
@@ -51,9 +51,12 @@ def restore_browser_activation(st, auth):
     if auth.subject and auth.account and not auth._activation_handle:
         try:
             store.issue(auth)
-        except (AuthenticationError, ActivationExpired):
+        except PermissionError:
+            # Cached stores can outlive a module reload and its exception class.
+            # Every permission denial still ends access and clears the handle.
             auth.sign_out()
             st.session_state['_wbs_browser_clear'] = True
+            st.session_state['_wbs_activation_expired'] = True
     handle = auth._activation_handle or ''
     clearing = bool(st.session_state.get('_wbs_browser_clear'))
     op = 'clear' if clearing else 'write' if handle else 'read'
@@ -86,7 +89,8 @@ def restore_browser_activation(st, auth):
                 bind_workspace(st.session_state, auth)
                 st.session_state['_wbs_browser_read'] = True
                 st.rerun()
-            except (AuthenticationError, ActivationExpired):
+            except PermissionError:
                 auth.sign_out()
                 st.session_state['_wbs_browser_clear'] = True
+                st.session_state['_wbs_activation_expired'] = True
                 st.rerun()
