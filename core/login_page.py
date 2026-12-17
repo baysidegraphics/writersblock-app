@@ -20,6 +20,12 @@ def render(st, auth, context):
         '<strong>WritersBlock Studios</strong><em>…because “Now what?” is not a plot!</em>'
         '</div></div>', unsafe_allow_html=True,
     )
+    route = str(st.query_params.get('access', '')).strip().lower()
+    if route in {'login', 'trial'} and st.session_state.get('_wbs_login_entry_route') != route:
+        st.session_state['access_mode_choice'] = (
+            '7-Day Limited Free Trial' if route == 'trial' else 'Licensed User Email'
+        )
+        st.session_state['_wbs_login_entry_route'] = route
     if st.session_state.get('access_mode_choice') is None:
         st.session_state['access_mode_choice'] = 'Licensed User Email'
     with st.container(key='wbs_login_account'):
@@ -35,7 +41,7 @@ def render(st, auth, context):
         def choose_trial():
             st.session_state['access_mode_choice'] = '7-Day Limited Free Trial'
         with trial:
-            st.button('Start 7-Day Free Trial', key='wbs_login_start_trial',
+            st.button('Free Trial Registration', key='wbs_login_start_trial', type='primary',
                       on_click=choose_trial, use_container_width=True)
         with paid:
             st.link_button('Paid Registration', 'https://writersblockstudios.com/overview.html#pricing',
