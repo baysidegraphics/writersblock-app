@@ -7047,7 +7047,14 @@ def is_demo_access_valid(user_row: dict):
     return True, ""
 
 # Revalidate evaluation access before the rest of the app processes this rerun.
-sync_access_state(st.session_state, _wbs_auth, is_license_access_valid, is_demo_access_valid)
+if not sync_access_state(st.session_state, _wbs_auth, is_license_access_valid, is_demo_access_valid):
+    # Login Now uses this same entrypoint. Render the approved verification
+    # interface before any writing-workspace controls for signed-out sessions.
+    render_site_header(st, show_opening=False)
+    st.markdown(ACCESS_STYLE, unsafe_allow_html=True)
+    with st.container(key="wbs_license_trial"):
+        render_auth_access(st, _wbs_auth, globals())
+    st.stop()
 enforce_evaluation_session()
 
 # ==========================================
