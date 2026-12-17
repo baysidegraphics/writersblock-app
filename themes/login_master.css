@@ -1,0 +1,36 @@
+
+[data-testid=stAppViewContainer]{background:linear-gradient(#00102133,#00102133),url('__BACKGROUND__') center bottom/cover fixed!important;color:#f5f5f5;}
+[data-testid=stHeader]{background:transparent!important;height:0!important;}
+[data-testid=stToolbar]{display:none!important;}
+[data-testid=stSidebar]{display:none!important;}
+[data-testid=stMainBlockContainer]{max-width:720px!important;padding:116px 28px 30px!important;}
+html,body,p,input,button,label{font-family:'Segoe UI',Arial,sans-serif!important;}
+.wbs-login-brand{position:absolute;top:12px;left:42px;display:flex;align-items:center;gap:22px;z-index:10;color:#f5f5f5;}
+.wbs-login-brand img{height:86px;width:94px;object-fit:contain;}
+.wbs-login-brand-copy{border-left:1px solid #adb2ba;padding-left:23px;}
+.wbs-login-brand strong{display:block;font-size:28px;font-weight:700;letter-spacing:-.7px;}
+.wbs-login-brand em{font-size:16px;font-weight:400;}
+.st-key-wbs_login_account,.st-key-wbs_login_gemini{background:linear-gradient(125deg,#071a2bec,#04121fed)!important;border:1px solid #38b8f8!important;border-radius:23px!important;padding:22px 48px!important;box-shadow:inset 0 0 17px #1687be33,0 0 10px #1687be22!important;margin-bottom:10px;}
+.wbs-login-title{text-align:center;font-size:34px;font-weight:700;line-height:1.2;margin:0 0 10px;}
+.wbs-login-title::after{content:'';display:block;margin:11px auto 15px;width:52%;height:3px;background:linear-gradient(90deg,transparent,#ff1d35,white,#ff1d35,transparent);box-shadow:0 0 8px #f008;}
+.wbs-login-description{text-align:center;font-size:16px;color:#e4e8ef;margin:0 0 15px;font-weight:400;}
+[data-testid=stWidgetLabel] p{color:#e8edf3!important;font-weight:400!important;font-size:14px;}
+[data-testid=stTextInput] [data-baseweb=base-input],[data-testid=stTextInput] [data-baseweb=input]{background:#0a1723!important;color:#f5f5f5!important;border-radius:9px!important;border-color:#7b8e9e!important;}
+[data-testid=stTextInput] input{background:transparent!important;color:#f5f5f5!important;-webkit-text-fill-color:#f5f5f5!important;font:400 16px/1.4 'Segoe UI',sans-serif!important;min-height:47px!important;}
+[data-testid=stTextInput] input::placeholder{color:#adb2ba!important;-webkit-text-fill-color:#adb2ba!important;}
+[data-testid=stForm]{border:0!important;padding:0!important;}
+button{border-radius:9px!important;color:#fff!important;}
+button[kind=primaryFormSubmit],button[kind=primary]{background:linear-gradient(#ff2331,#d9000d 60%,#b9000d)!important;border:1px solid #ff3b47!important;box-shadow:0 0 13px #ed092534!important;min-height:48px!important;}
+button[kind=primaryFormSubmit] p,button[kind=primary] p{font-size:19px!important;font-weight:650!important;}
+button[kind=secondaryFormSubmit]{background:transparent!important;border:1px solid #393c42!important;color:#d6e9ff!important;min-height:38px!important;}
+[data-testid=stLinkButton] a{background:transparent!important;border:0!important;color:#77caff!important;padding:0!important;text-decoration:underline!important;}
+[data-testid=stRadio] label{background:transparent!important;color:#f5f5f5!important;}
+[data-testid=stRadio] p{color:#e4e8ef!important;font-size:14px!important;font-weight:400!important;}
+.wbs-login-note{display:flex;align-items:center;justify-content:center;gap:14px;color:#f5f5f5;background:#061a2be6;border:1px solid #38b8f8;border-radius:18px;padding:17px 20px;text-align:center;font-size:15px;box-shadow:inset 0 0 12px #1687be44;}
+.wbs-login-note span{color:#70dcff;font-size:23px;}
+.wbs-login-preview-note{text-align:center;color:#adb2ba;font-size:12px;margin-top:8px;}
+[data-testid=stAlert] p{font-weight:400!important;}
+@media(max-width:800px){.wbs-login-brand{left:20px;gap:12px;}.wbs-login-brand strong{font-size:21px;}.wbs-login-brand img{width:68px;height:68px;}.wbs-login-brand em{font-size:13px;}[data-testid=stMainBlockContainer]{padding-top:110px!important;}.st-key-wbs_login_account,.st-key-wbs_login_gemini{padding:22px!important;}.wbs-login-title{font-size:27px;}}
+
+/* Brand is anchored to the viewport, outside both login panels. */
+.wbs-login-brand{position:fixed!important;top:12px!important;left:42px!important;}

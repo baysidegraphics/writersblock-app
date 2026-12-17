@@ -63,7 +63,7 @@ def render_trial_notice(st,context,*,active=False):
     st.warning(message)
 
 
-def render_auth_access(st,auth,context):
+def render_auth_access(st,auth,context,*,login_page=False):
     """Original entry controls; email possession is verified inline before access."""
     import time
     if st.session_state.pop('_wbs_clear_email_code',False):
@@ -92,7 +92,8 @@ def render_auth_access(st,auth,context):
             email=st.text_input('Email for 7-Day Limited Free Trial' if trial else 'Email Used for Writer Edition Purchase',
                 key='trial_email_input' if trial else 'licensed_email_input',placeholder='you@example.com' if trial else None)
             code=st.text_input('Email verification code',type='default',autocomplete='one-time-code',key='wbs_auth_email_code') if pending else ''
-            activate=st.form_submit_button('Start / Resume 7-Day Trial' if trial else 'Activate License',use_container_width=True,key='wbs_reference_activate_license')
+            label = ('Login Now  →' if pending else 'Send Verification Code') if login_page else ('Start / Resume 7-Day Trial' if trial else 'Activate License')
+            activate=st.form_submit_button(label,use_container_width=True,key='wbs_reference_activate_license',**({'type':'primary'} if login_page else {}))
             resend=st.form_submit_button('Resend email code',use_container_width=True) if pending else False
         if activate or resend:
             try:
