@@ -7107,7 +7107,20 @@ _wbs_sidebar_stage_host = st.sidebar
 _wbs_sidebar_action_host = st.sidebar
 _wbs_sidebar_access_host = st.sidebar
 _wbs_sidebar_status_details = None
-if _startup_access_active:
+_wbs_master_sidebar = st.session_state.get('active_format_id') in WBS_FORMAT_IDS
+_wbs_sidebar_format_id = st.session_state.get('active_format_id')
+if _wbs_master_sidebar:
+    _ss_sidebar_css = (APP_FOLDER / 'themes' / 'project_management.css').read_text(encoding='utf-8')
+    _ss_sidebar_scope = 'body:has(.wbs-master-theme[data-format])' + ':not(#wbs-short-story-sidebar88)' * 134
+    st.markdown('<style>' + _ss_sidebar_css.replace('@ssSidebar', _ss_sidebar_scope) + '</style>', unsafe_allow_html=True)
+    _wbs_management_panel = st.sidebar.container(key='wbs_ss_project_management')
+    _wbs_sidebar_action_host = _wbs_management_panel.expander('PROJECT MANAGEMENT', expanded=st.session_state.get('_wbs_project_management_open', True), key='wbs_project_management_expander_' + str(st.session_state.get('_wbs_project_management_generation', 0)))
+    _wbs_sidebar_stage_host = st.sidebar.container(key='wbs_authenticated_short_story_sidebar' if _startup_access_active else 'wbs_startup_stage_sidebar')
+    _wbs_sidebar_status_host = st.sidebar.container(key='wbs_reference_status_group')
+    _wbs_sidebar_status_details = _wbs_sidebar_status_host.container()
+    if not _startup_access_active:
+        _wbs_sidebar_access_host = st.sidebar.container(key='wbs_startup_account_setup')
+elif _startup_access_active:
     _wbs_sidebar_stage_host = st.sidebar.container(key="wbs_authenticated_short_story_sidebar")
     _wbs_sidebar_status_host = st.sidebar.container(key="wbs_reference_status_group")
     _wbs_sidebar_status_details = _wbs_sidebar_status_host.container()
@@ -7256,9 +7269,23 @@ def wbs_clear_new_project_ui_state():
     st.session_state.pop("_wbs_loaded_saved_session_id", None)
     st.session_state.pop("_wbs_loaded_quill_concept", None)
 
+def _wbs_project_choice_changed():
+    if st.session_state.get("wbs_project_choice") == "Start New Project":
+        st.session_state["_wbs_project_start_requested"] = True
+        st.session_state["_wbs_project_management_open"] = False
+        st.session_state["_wbs_project_management_generation"] = int(st.session_state.get("_wbs_project_management_generation", 0)) + 1
+
+
 with _wbs_sidebar_action_host.container(key="wbs_sidebar_action_group"):
-    if st.button("⚠️ Start New Project", key="global_reset", use_container_width=True, type="secondary"):
+    if _wbs_master_sidebar:
+        st.radio("Project action", ["Start New Project", "Load Saved Project"],
+                 index=None, key="wbs_project_choice", label_visibility="collapsed",
+                 on_change=_wbs_project_choice_changed)
+        if st.session_state.get("wbs_project_choice") == "Start New Project":
+            st.markdown("Go to Concept Development  \nto start your new project")
+    if (_wbs_master_sidebar and st.session_state.pop("_wbs_project_start_requested", False)) or (not _wbs_master_sidebar and st.button("⚠️ Start New Project", key="global_reset", use_container_width=True, type="secondary")):
         wbs_clear_new_project_ui_state()
+        st.session_state.pop("wbs_project_story_selector", None)
         st.session_state.pop("_wbs_unlocked_saved_stage", None)
         st.session_state.project_stage = "Intake"
         st.session_state.project_title = ""
@@ -7301,11 +7328,11 @@ with _wbs_sidebar_action_host.container(key="wbs_sidebar_action_group"):
         st.session_state.pop("_wbs_loaded_saved_session_id", None)
         st.session_state.pop("_wbs_loaded_manuscript_version_id", None)
         st.session_state.pop("_wbs_draft_scope_id", None)
-        st.session_state.active_format_id = "novel_prose_novella"
-        st.session_state.format_type = "Novel / Prose"
-        st.session_state.active_format_template = get_wbs_format_template("novel_prose_novella")
-        st.session_state.quill_format_instructions = get_wbs_quill_instructions("novel_prose_novella")
-        st.session_state.quill_format_name = get_wbs_format_display_name("novel_prose_novella")
+        st.session_state.active_format_id = _wbs_sidebar_format_id if _wbs_master_sidebar else "novel_prose_novella"
+        st.session_state.format_type = WBS_LEGACY_FORMAT_BY_TEMPLATE_ID.get(_wbs_sidebar_format_id, get_wbs_format_display_name(_wbs_sidebar_format_id)) if _wbs_master_sidebar else "Novel / Prose"
+        st.session_state.active_format_template = get_wbs_format_template(_wbs_sidebar_format_id) if _wbs_master_sidebar else get_wbs_format_template("novel_prose_novella")
+        st.session_state.quill_format_instructions = get_wbs_quill_instructions(_wbs_sidebar_format_id) if _wbs_master_sidebar else get_wbs_quill_instructions("novel_prose_novella")
+        st.session_state.quill_format_name = get_wbs_format_display_name(_wbs_sidebar_format_id) if _wbs_master_sidebar else get_wbs_format_display_name("novel_prose_novella")
         st.session_state.pop("wbs_format_template_selector", None)
         st.session_state.dialogue_style = "Story-Driven / Automatic"
         st.session_state.audiobook_length = "30 Minutes"
@@ -7366,235 +7393,247 @@ with _wbs_sidebar_action_host.container(key="wbs_sidebar_action_group"):
     _saved_status_items = get_saved_projects_versions_dropdown_items() if st.session_state.get("licensed_mode") else []
     _active_version_number = active_revision(globals()) or 0
 
-    with st.expander("Open Saved Project", expanded=False, key="wbs_reference_saved_projects"):
-        if st.session_state.get("active_format_id")=="poetry":
-            render_save_as_named_version_control("poetry_sidebar_versions")
-        if st.session_state.get("demo_mode"):
-            st.caption("These features remain visible during the 7-Day Limited Free Trial but unlock with the full Writer Edition.")
+    if not _wbs_master_sidebar or st.session_state.get("wbs_project_choice") == "Load Saved Project":
+        with (st.container(key='wbs_ss_saved_project_controls') if _wbs_master_sidebar else st.expander("Open Saved Project", expanded=False, key="wbs_reference_saved_projects")):
+            if st.session_state.get("active_format_id")=="poetry":
+                render_save_as_named_version_control("poetry_sidebar_versions")
+            if st.session_state.get("demo_mode"):
+                st.caption("These features remain visible during the 7-Day Limited Free Trial but unlock with the full Writer Edition.")
 
-            if st.button("💾 Saved Projects 🔒", key="trial_saved_projects_notice", use_container_width=True):
-                full_version_only_notice("Saved Projects")
+                if st.button("💾 Saved Projects 🔒", key="trial_saved_projects_notice", use_container_width=True):
+                    full_version_only_notice("Saved Projects")
 
-            if st.button("🗂️ Saved Versions 🔒", key="trial_saved_versions_notice", use_container_width=True):
-                full_version_only_notice("Saved Versions")
-        else:
-            saved_items = _saved_status_items
-
-            if not saved_items:
-                st.caption("No saved projects or versions found.")
+                if st.button("🗂️ Saved Versions 🔒", key="trial_saved_versions_notice", use_container_width=True):
+                    full_version_only_notice("Saved Versions")
             else:
-                saved_lookup = {}
-                saved_labels = []
-                for item in saved_items:
-                    label = item["label"]
-                    unique_label = label
-                    suffix = 2
-                    while unique_label in saved_lookup:
-                        unique_label = f"{label} ({suffix})"
-                        suffix += 1
-                    saved_labels.append(unique_label)
-                    saved_lookup[unique_label] = item
-                # Update widget selection only BEFORE the selectbox is constructed.
-                recent_id = st.session_state.pop("_wbs_saved_session_to_select", "")
-                if recent_id:
+                saved_items = _saved_status_items
+
+                if not saved_items:
+                    st.caption("No stories saved" if _wbs_master_sidebar else "No saved projects or versions found.")
+                else:
+                    saved_lookup = {}
+                    saved_labels = []
                     for item in saved_items:
-                        if (item.get("type") == "project_session"
-                                and str(item.get("row", {}).get("id") or "") == recent_id):
-                            st.session_state["sidebar_saved_projects_versions_selector"] = next(
-                                label for label, mapped in saved_lookup.items() if mapped is item
+                        label = item["label"]
+                        unique_label = label
+                        suffix = 2
+                        while unique_label in saved_lookup:
+                            unique_label = f"{label} ({suffix})"
+                            suffix += 1
+                        saved_labels.append(unique_label)
+                        saved_lookup[unique_label] = item
+                    # Update widget selection only BEFORE the selectbox is constructed.
+                    recent_id = st.session_state.pop("_wbs_saved_session_to_select", "")
+                    if recent_id:
+                        for item in saved_items:
+                            if (item.get("type") == "project_session"
+                                    and str(item.get("row", {}).get("id") or "") == recent_id):
+                                st.session_state["sidebar_saved_projects_versions_selector"] = next(
+                                    label for label, mapped in saved_lookup.items() if mapped is item
+                                )
+                                break
+                    selected_key = "sidebar_saved_projects_versions_selector"
+                    if st.session_state.get(selected_key) not in saved_labels:
+                        st.session_state[selected_key] = saved_labels[0]
+
+                    selected_saved_label = st.selectbox(
+                        "Open A Saved Project" if _wbs_master_sidebar else "Saved Projects / Versions:",
+                        saved_labels,
+                        index=None if _wbs_master_sidebar else 0,
+                        key="wbs_project_story_selector" if _wbs_master_sidebar else "sidebar_saved_projects_versions_selector",
+                        on_change=(lambda: st.session_state.__setitem__("_wbs_project_load_requested", True)) if _wbs_master_sidebar else None,
+                        placeholder="Select a saved story",
+                        label_visibility="collapsed" if _wbs_master_sidebar else "visible",
+                    )
+
+                    selected_saved_item = saved_lookup.get(selected_saved_label)
+                    if selected_saved_item:
+                        chosen_project_id = str((selected_saved_item.get("row") or {}).get("project_id") or "")
+                        selected_title = str(selected_saved_label).split(" — V-", 1)[0].strip()
+                        live_project_id = str(get_active_project_id() or "")
+                        live_title = get_project_title()
+                        if not _wbs_master_sidebar and (chosen_project_id != live_project_id or (selected_title and selected_title != live_title)):
+                            st.caption("Selected saved item is not the active story. Click **Load Saved Project** to open it.")
+
+                    # Detect a legacy cross-linked project BEFORE the writer tries to
+                    # load it. This check is read-only and never changes series,
+                    # manuscript, title, or version records.
+                    if selected_saved_item and selected_saved_item.get("type") == "project_session":
+                        _row = selected_saved_item.get("row") or {}
+                        try:
+                            _snapshot = json.loads(_row.get("draft_content") or "{}")
+                        except (ValueError, TypeError):
+                            _snapshot = {}
+                        _entry_title = str((_snapshot if isinstance(_snapshot, dict) else {}).get("project_title") or "").strip()
+                        _parent_title = get_project_title_from_project_id(_row.get("project_id"))
+                        if _entry_title and _parent_title and _entry_title.casefold() != _parent_title.casefold():
+                            st.error(
+                                f'Saved entry "{_entry_title}" is linked to database project '
+                                f'"{_parent_title}". Loading has been blocked to prevent '
+                                'mixing projects. No data was saved or changed.'
                             )
-                            break
-                selected_key = "sidebar_saved_projects_versions_selector"
-                if st.session_state.get(selected_key) not in saved_labels:
-                    st.session_state[selected_key] = saved_labels[0]
 
-                selected_saved_label = st.selectbox(
-                    "Saved Projects / Versions:",
-                    saved_labels,
-                    key="sidebar_saved_projects_versions_selector",
-                )
+                    _selected_row = (selected_saved_item or {}).get("row") or {}
+                    _selected_kind = (selected_saved_item or {}).get("type")
+                    _loaded_row_key = "_wbs_loaded_manuscript_version_id" if _selected_kind == "manuscript_version" else "_wbs_loaded_saved_session_id"
+                    _selected_is_loaded = bool(
+                        _selected_row.get("id")
+                        and str(_selected_row.get("id")) == str(st.session_state.get(_loaded_row_key) or "")
+                        and str(_selected_row.get("project_id") or "") == str(get_active_project_id() or "")
+                        and str(st.session_state.get("_wbs_loaded_project_title") or "") == get_project_title()
+                    )
+                    _saved_load_label = ('Project Loaded' if _wbs_master_sidebar else 'Saved Project Loaded') if _selected_is_loaded else ('Load Project' if _wbs_master_sidebar else 'Load Saved Project')
+                    if (st.session_state.pop("_wbs_project_load_requested", False) if _wbs_master_sidebar else st.button(_saved_load_label, key="sidebar_load_saved_item", type="secondary" if _selected_is_loaded else "primary", use_container_width=True)):
+                        if selected_saved_item and selected_saved_item["type"] == "project_session":
+                            _identity_ok, _identity_message = wbs_saved_project_identity_preflight(
+                                selected_saved_item["row"]
+                            )
+                            if not _identity_ok:
+                                st.error(_identity_message)
+                                st.stop()
+                            if load_saved_project_session_to_state(selected_saved_item["row"]):
+                                st.session_state.pop("_wbs_loaded_manuscript_version_id", None)
+                                st.session_state["_wbs_loaded_saved_session_id"] = str(selected_saved_item["row"].get("id") or "")
+                                st.session_state["_wbs_loaded_project_id"] = str(selected_saved_item["row"].get("project_id") or "")
+                                st.session_state["_wbs_loaded_project_title"] = get_project_title()
+                                st.session_state.pop("_wbs_stage3_clean_editor", None)
+                                st.session_state.pop("_wbs_stage3_clean_source", None)
+                                if _wbs_master_sidebar:
+                                    st.session_state["_wbs_project_management_open"] = False
+                                    st.session_state["_wbs_project_management_generation"] = int(st.session_state.get("_wbs_project_management_generation", 0)) + 1
+                                st.success("Saved project loaded.")
+                                st.rerun()
 
-                selected_saved_item = saved_lookup.get(selected_saved_label)
-                if selected_saved_item:
-                    chosen_project_id = str((selected_saved_item.get("row") or {}).get("project_id") or "")
-                    selected_title = str(selected_saved_label).split(" — V-", 1)[0].strip()
-                    live_project_id = str(get_active_project_id() or "")
-                    live_title = get_project_title()
-                    if (chosen_project_id != live_project_id or (selected_title and selected_title != live_title)):
-                        st.caption("Selected saved item is not the active story. Click **Load Saved Project** to open it.")
+                        elif selected_saved_item and selected_saved_item["type"] == "manuscript_version":
+                            selected_version = selected_saved_item["row"]
+                            selected_project_id = selected_version.get("project_id")
 
-                # Detect a legacy cross-linked project BEFORE the writer tries to
-                # load it. This check is read-only and never changes series,
-                # manuscript, title, or version records.
-                if selected_saved_item and selected_saved_item.get("type") == "project_session":
-                    _row = selected_saved_item.get("row") or {}
-                    try:
-                        _snapshot = json.loads(_row.get("draft_content") or "{}")
-                    except (ValueError, TypeError):
-                        _snapshot = {}
-                    _entry_title = str((_snapshot if isinstance(_snapshot, dict) else {}).get("project_title") or "").strip()
-                    _parent_title = get_project_title_from_project_id(_row.get("project_id"))
-                    if _entry_title and _parent_title and _entry_title.casefold() != _parent_title.casefold():
-                        st.error(
-                            f'Saved entry "{_entry_title}" is linked to database project '
-                            f'"{_parent_title}". Loading has been blocked to prevent '
-                            'mixing projects. No data was saved or changed.'
-                        )
+                            # A manuscript checkpoint stores manuscript text, while the
+                            # project-session snapshot stores Concept Development settings.
+                            # Restore both so Step 1 always reflects the saved project.
+                            branch_name = get_manuscript_branch_name(selected_version)
+                            saved_project_state = get_latest_saved_project_session_for_project(
+                                selected_project_id,
+                                version_name=branch_name,
+                                checkpoint_created_at=selected_version.get("created_at"),
+                                checkpoint_version=selected_version.get("version_number"),
+                                checkpoint_text=selected_version.get("manuscript_content"),
+                            )
+                            if not saved_project_state:
+                                st.error(
+                                    "Cannot safely load this manuscript version: its matching "
+                                    "saved project session was not found. The current project "
+                                    "has NOT been replaced or mixed with another story."
+                                )
+                                st.stop()
+                            # Validate the selected record and title BEFORE applying any
+                            # saved state. A previous project must survive a failed load.
+                            loaded_project_title = str(
+                                get_project_title_from_project_id(selected_project_id)
+                                or selected_version.get("project_title")
+                                or ""
+                            ).strip()
+                            if not selected_project_id or not loaded_project_title:
+                                st.error("The selected manuscript has no valid project identity. Load cancelled.")
+                                st.stop()
+                            if str(saved_project_state.get("project_id") or "") != str(selected_project_id):
+                                st.error("The saved session belongs to a different project. Load cancelled.")
+                                st.stop()
+                            _identity_ok, _identity_message = wbs_saved_project_identity_preflight(
+                                saved_project_state
+                            )
+                            if not _identity_ok:
+                                st.error(_identity_message)
+                                st.stop()
+                            if not load_saved_project_session_to_state(saved_project_state):
+                                st.error("The manuscript was not loaded because its project session failed validation.")
+                                st.stop()
+                            if str(st.session_state.get("current_project_id") or "") != str(selected_project_id):
+                                st.error("Project ID mismatch. The manuscript was not applied.")
+                                st.stop()
 
-                _selected_row = (selected_saved_item or {}).get("row") or {}
-                _selected_kind = (selected_saved_item or {}).get("type")
-                _loaded_row_key = "_wbs_loaded_manuscript_version_id" if _selected_kind == "manuscript_version" else "_wbs_loaded_saved_session_id"
-                _selected_is_loaded = bool(
-                    _selected_row.get("id")
-                    and str(_selected_row.get("id")) == str(st.session_state.get(_loaded_row_key) or "")
-                    and str(_selected_row.get("project_id") or "") == str(get_active_project_id() or "")
-                    and str(st.session_state.get("_wbs_loaded_project_title") or "") == get_project_title()
-                )
-                if st.button("Saved Project Loaded" if _selected_is_loaded else "Load Saved Project", key="sidebar_load_saved_item", type="secondary" if _selected_is_loaded else "primary", use_container_width=True):
-                    if selected_saved_item and selected_saved_item["type"] == "project_session":
-                        _identity_ok, _identity_message = wbs_saved_project_identity_preflight(
-                            selected_saved_item["row"]
-                        )
-                        if not _identity_ok:
-                            st.error(_identity_message)
-                            st.stop()
-                        if load_saved_project_session_to_state(selected_saved_item["row"]):
-                            st.session_state.pop("_wbs_loaded_manuscript_version_id", None)
-                            st.session_state["_wbs_loaded_saved_session_id"] = str(selected_saved_item["row"].get("id") or "")
-                            st.session_state["_wbs_loaded_project_id"] = str(selected_saved_item["row"].get("project_id") or "")
-                            st.session_state["_wbs_loaded_project_title"] = get_project_title()
-                            st.session_state.pop("_wbs_stage3_clean_editor", None)
-                            st.session_state.pop("_wbs_stage3_clean_source", None)
-                            st.success("Saved project loaded.")
+                            # A checkpoint title is bound to its parent project, never to
+                            # the previously open project or a stale input widget.
+                            st.session_state.current_project_id = selected_project_id
+                            st.session_state.project_version_name = branch_name
+                            st.session_state.project_title = loaded_project_title
+                            st.session_state["_wbs_loaded_project_id"] = str(selected_project_id)
+                            st.session_state["_wbs_loaded_project_title"] = loaded_project_title
+                            st.session_state["_wbs_loaded_saved_session_id"] = str(saved_project_state.get("id") or "")
+                            # This checkpoint ID gives stage navigation a read-only,
+                            # user-scoped way to verify project provenance after a rerun.
+                            st.session_state["_wbs_loaded_manuscript_version_id"] = str(selected_version.get("id") or "")
+                            st.session_state.current_draft_output = str(selected_version.get("manuscript_content") or "")
+                            st.session_state.manuscript_version = int(selected_version.get("version_number") or 0)
+
+                            # The exact checkpoint selected by the writer becomes the
+                            # protected source available in Step 1 for transformation.
+                            st.session_state.saved_version_source_text = str(
+                                selected_version.get("manuscript_content") or ""
+                            ).strip()
+                            st.session_state.saved_version_source_name = branch_name
+                            st.session_state.saved_version_source_word_count = count_words(
+                                st.session_state.saved_version_source_text
+                            )
+                            st.session_state.version_source_mode = "Saved Manuscript"
+                            clear_concept_widget_state_for_loaded_project()
+                            loaded_status, loaded_stage = get_manuscript_version_status_stage(selected_version)
+                            st.session_state.current_manuscript_save_status = loaded_status
+                            st.session_state.current_manuscript_save_stage = loaded_stage
+                            st.session_state.current_manuscript_save_version = int(selected_version.get("version_number") or 0)
+                            st.session_state.rewritten_manuscript = ""
+                            st.session_state.rewrite_applied_message = ""
+                            # Exact writer-selected checkpoint, no phantom version on reload.
+                            st.session_state["_wbs_last_saved_work_signature"] = wbs_save_state_signature()
+                            st.session_state["_wbs_last_saved_project_id"] = str(selected_project_id)
+                            st.session_state.show_saved_version_manager = False
+
+                            # Open at Concept but unlock review of all reached stages.
+                            # This applies even when the earlier session is unavailable.
+                            st.session_state["_wbs_unlocked_saved_stage"] = max(
+                                int(st.session_state.get("_wbs_unlocked_saved_stage") or 1),
+                                5 if loaded_status == "FINAL" else 4,
+                            )
+                            st.session_state.project_stage = "Intake"
+                            st.session_state.export_view = False
+
+                            if _wbs_master_sidebar:
+                                st.session_state["_wbs_project_management_open"] = False
+                                st.session_state["_wbs_project_management_generation"] = int(st.session_state.get("_wbs_project_management_generation", 0)) + 1
+                            st.success(f"Saved {loaded_status.lower()} loaded. Review Concept Development.")
                             st.rerun()
 
-                    elif selected_saved_item and selected_saved_item["type"] == "manuscript_version":
-                        selected_version = selected_saved_item["row"]
-                        selected_project_id = selected_version.get("project_id")
+                    if selected_saved_item and selected_saved_item["type"] == "manuscript_version":
+                        try:
+                            selected_version = selected_saved_item["row"]
+                            selected_saved_text = str(selected_version.get("manuscript_content") or "")
 
-                        # A manuscript checkpoint stores manuscript text, while the
-                        # project-session snapshot stores Concept Development settings.
-                        # Restore both so Step 1 always reflects the saved project.
-                        branch_name = get_manuscript_branch_name(selected_version)
-                        saved_project_state = get_latest_saved_project_session_for_project(
-                            selected_project_id,
-                            version_name=branch_name,
-                            checkpoint_created_at=selected_version.get("created_at"),
-                            checkpoint_version=selected_version.get("version_number"),
-                            checkpoint_text=selected_version.get("manuscript_content"),
-                        )
-                        if not saved_project_state:
-                            st.error(
-                                "Cannot safely load this manuscript version: its matching "
-                                "saved project session was not found. The current project "
-                                "has NOT been replaced or mixed with another story."
-                            )
-                            st.stop()
-                        # Validate the selected record and title BEFORE applying any
-                        # saved state. A previous project must survive a failed load.
-                        loaded_project_title = str(
-                            get_project_title_from_project_id(selected_project_id)
-                            or selected_version.get("project_title")
-                            or ""
-                        ).strip()
-                        if not selected_project_id or not loaded_project_title:
-                            st.error("The selected manuscript has no valid project identity. Load cancelled.")
-                            st.stop()
-                        if str(saved_project_state.get("project_id") or "") != str(selected_project_id):
-                            st.error("The saved session belongs to a different project. Load cancelled.")
-                            st.stop()
-                        _identity_ok, _identity_message = wbs_saved_project_identity_preflight(
-                            saved_project_state
-                        )
-                        if not _identity_ok:
-                            st.error(_identity_message)
-                            st.stop()
-                        if not load_saved_project_session_to_state(saved_project_state):
-                            st.error("The manuscript was not loaded because its project session failed validation.")
-                            st.stop()
-                        if str(st.session_state.get("current_project_id") or "") != str(selected_project_id):
-                            st.error("Project ID mismatch. The manuscript was not applied.")
-                            st.stop()
+                            saved_doc = Document()
+                            saved_doc.add_heading(f"WritersBlock Studios Saved Manuscript - {selected_saved_label}", level=1)
 
-                        # A checkpoint title is bound to its parent project, never to
-                        # the previously open project or a stale input widget.
-                        st.session_state.current_project_id = selected_project_id
-                        st.session_state.project_version_name = branch_name
-                        st.session_state.project_title = loaded_project_title
-                        st.session_state["_wbs_loaded_project_id"] = str(selected_project_id)
-                        st.session_state["_wbs_loaded_project_title"] = loaded_project_title
-                        st.session_state["_wbs_loaded_saved_session_id"] = str(saved_project_state.get("id") or "")
-                        # This checkpoint ID gives stage navigation a read-only,
-                        # user-scoped way to verify project provenance after a rerun.
-                        st.session_state["_wbs_loaded_manuscript_version_id"] = str(selected_version.get("id") or "")
-                        st.session_state.current_draft_output = str(selected_version.get("manuscript_content") or "")
-                        st.session_state.manuscript_version = int(selected_version.get("version_number") or 0)
+                            for paragraph in selected_saved_text.split("\n\n"):
+                                clean_paragraph = paragraph.strip()
+                                if clean_paragraph:
+                                    p = saved_doc.add_paragraph(clean_paragraph)
+                                    p.paragraph_format.space_after = Pt(8)
+                                    p.paragraph_format.line_spacing = 1.15
 
-                        # The exact checkpoint selected by the writer becomes the
-                        # protected source available in Step 1 for transformation.
-                        st.session_state.saved_version_source_text = str(
-                            selected_version.get("manuscript_content") or ""
-                        ).strip()
-                        st.session_state.saved_version_source_name = branch_name
-                        st.session_state.saved_version_source_word_count = count_words(
-                            st.session_state.saved_version_source_text
-                        )
-                        st.session_state.version_source_mode = "Saved Manuscript"
-                        clear_concept_widget_state_for_loaded_project()
-                        loaded_status, loaded_stage = get_manuscript_version_status_stage(selected_version)
-                        st.session_state.current_manuscript_save_status = loaded_status
-                        st.session_state.current_manuscript_save_stage = loaded_stage
-                        st.session_state.current_manuscript_save_version = int(selected_version.get("version_number") or 0)
-                        st.session_state.rewritten_manuscript = ""
-                        st.session_state.rewrite_applied_message = ""
-                        # Exact writer-selected checkpoint, no phantom version on reload.
-                        st.session_state["_wbs_last_saved_work_signature"] = wbs_save_state_signature()
-                        st.session_state["_wbs_last_saved_project_id"] = str(selected_project_id)
-                        st.session_state.show_saved_version_manager = False
+                            saved_docx_buffer = BytesIO()
+                            saved_doc.save(saved_docx_buffer)
 
-                        # Open at Concept but unlock review of all reached stages.
-                        # This applies even when the earlier session is unavailable.
-                        st.session_state["_wbs_unlocked_saved_stage"] = max(
-                            int(st.session_state.get("_wbs_unlocked_saved_stage") or 1),
-                            5 if loaded_status == "FINAL" else 4,
-                        )
-                        st.session_state.project_stage = "Intake"
-                        st.session_state.export_view = False
-
-                        st.success(f"Saved {loaded_status.lower()} loaded. Review Concept Development.")
-                        st.rerun()
-
-                if selected_saved_item and selected_saved_item["type"] == "manuscript_version":
-                    try:
-                        selected_version = selected_saved_item["row"]
-                        selected_saved_text = str(selected_version.get("manuscript_content") or "")
-
-                        saved_doc = Document()
-                        saved_doc.add_heading(f"WritersBlock Studios Saved Manuscript - {selected_saved_label}", level=1)
-
-                        for paragraph in selected_saved_text.split("\n\n"):
-                            clean_paragraph = paragraph.strip()
-                            if clean_paragraph:
-                                p = saved_doc.add_paragraph(clean_paragraph)
-                                p.paragraph_format.space_after = Pt(8)
-                                p.paragraph_format.line_spacing = 1.15
-
-                        saved_docx_buffer = BytesIO()
-                        saved_doc.save(saved_docx_buffer)
-
-                        _download_scope = (str(get_current_user_id()), str(selected_version.get("project_id")), str(selected_version.get("id")))
-                        if st.session_state.get("_wbs_sidebar_download_clicked") != _download_scope:
-                            st.download_button(
-                                label="Download Selected Version (.docx)",
-                                data=saved_docx_buffer.getvalue(),
-                                file_name="saved_manuscript_version.docx",
-                                mime="application/vnd.openxmlformats-officedocument.wordprocessingml.document",
-                                key="sidebar_download_selected_version",
-                                on_click=lambda scope=_download_scope: st.session_state.__setitem__("_wbs_sidebar_download_clicked", scope),
-                                use_container_width=True,
-                            )
-                    except Exception as e:
-                        st.caption(f"Download unavailable: {e}")
+                            _download_scope = (str(get_current_user_id()), str(selected_version.get("project_id")), str(selected_version.get("id")))
+                            if st.session_state.get("_wbs_sidebar_download_clicked") != _download_scope:
+                                st.download_button(
+                                    label="Download Selected Version (.docx)",
+                                    data=saved_docx_buffer.getvalue(),
+                                    file_name="saved_manuscript_version.docx",
+                                    mime="application/vnd.openxmlformats-officedocument.wordprocessingml.document",
+                                    key="sidebar_download_selected_version",
+                                    on_click=lambda scope=_download_scope: st.session_state.__setitem__("_wbs_sidebar_download_clicked", scope),
+                                    use_container_width=True,
+                                )
+                        except Exception as e:
+                            st.caption(f"Download unavailable: {e}")
 
 
 
@@ -8161,7 +8200,12 @@ with _wbs_sidebar_stage_host.container(key="wbs_reference_stage_navigation"):
     can_use_rewrite = access_allows("rewrite")
 
     if st.session_state.project_stage == "Intake":
-        st.button("1. Concept Development", key="nav_intake_active", use_container_width=True, type="primary")
+        _ss_project_selected = (
+            st.session_state.get("wbs_project_choice") == "Start New Project"
+            or bool(st.session_state.get("wbs_project_story_selector"))
+        )
+        _concept_highlight = not _wbs_master_sidebar or _ss_project_selected
+        st.button("1. Concept Development", key="nav_intake_active" if _concept_highlight else "nav_intake", use_container_width=True, type="primary" if _concept_highlight else "secondary")
     else:
         if st.button("1. Concept Development", key="nav_intake", use_container_width=True):
             wbs_request_stage_change("Intake")

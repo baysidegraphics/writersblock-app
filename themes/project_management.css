@@ -1,0 +1,59 @@
+/* Owner-approved shared project sidebar for all writing formats. */
+@ssSidebar .st-key-wbs_ss_project_management [data-testid=stExpander] > details{background:#141517!important;border:1px solid #20BFFF!important;border-radius:12px!important;}
+@ssSidebar .st-key-wbs_ss_project_management details > summary{background:transparent!important;border:0!important;padding:12px 10px!important;}
+@ssSidebar .st-key-wbs_ss_project_management details > summary [data-testid=stMarkdownContainer]{flex:1!important;text-align:center!important;}
+@ssSidebar .st-key-wbs_ss_project_management details > summary p{font:400 18px/1.3 Arial,sans-serif!important;color:#38A9F5!important;-webkit-text-fill-color:#38A9F5!important;}
+@ssSidebar .st-key-wbs_ss_project_management [data-testid=stExpanderDetails]{padding:8px 10px 14px!important;}
+@ssSidebar .st-key-wbs_ss_project_management .st-key-wbs_sidebar_action_group,
+@ssSidebar .st-key-wbs_ss_saved_project_controls{background:transparent!important;border:0!important;padding:0!important;margin:0!important;box-shadow:none!important;}
+@ssSidebar .st-key-wbs_ss_project_management .st-key-wbs_ss_saved_project_controls{order:1!important;}
+@ssSidebar .st-key-wbs_ss_project_management [data-testid=stWidgetLabel] p{font:400 14px/20px Arial,sans-serif!important;color:#F5F5F5!important;-webkit-text-fill-color:#F5F5F5!important;}
+@ssSidebar .st-key-wbs_sidebar_project_status [data-testid=stMarkdownContainer] > div:not(:first-child),
+@ssSidebar .st-key-wbs_sidebar_project_status [data-testid=stMarkdownContainer] > div:not(:first-child) :is(strong,b,span),
+@ssSidebar .st-key-wbs_sidebar_project_status [data-testid=stMarkdownContainer] > div:first-child > span{font:400 14px/20px Arial,sans-serif!important;}
+@ssSidebar .st-key-wbs_project_image_library_navigation{display:none!important;}
+
+/* Shared typography master for the three writing sidebar panels. */
+@ssSidebar{--wbs-ss-sidebar-family:Arial,sans-serif;--wbs-ss-sidebar-text-size:14px;--wbs-ss-sidebar-title-size:18px;--wbs-ss-sidebar-white:#FFFFFF;--wbs-ss-sidebar-blue:#00AEF0;}
+@ssSidebar :is(.st-key-wbs_ss_project_management,.st-key-wbs_reference_stage_navigation,.st-key-wbs_reference_status_group){font:400 var(--wbs-ss-sidebar-text-size)/20px var(--wbs-ss-sidebar-family)!important;}
+@ssSidebar :is(.st-key-wbs_ss_project_management,.st-key-wbs_reference_stage_navigation,.st-key-wbs_reference_status_group) :is(button,p,a,label,input,select,strong,b,span,[role=combobox],[data-baseweb=select] div,[data-testid=stMarkdownContainer] div):not([data-testid=stIconMaterial]){font-family:var(--wbs-ss-sidebar-family)!important;font-size:var(--wbs-ss-sidebar-text-size)!important;font-weight:400!important;line-height:20px!important;}
+@ssSidebar :is(.st-key-wbs_ss_project_management,.st-key-wbs_reference_stage_navigation,.st-key-wbs_reference_status_group) :is(p,a,label,button,button span,[data-baseweb=select] div){color:var(--wbs-ss-sidebar-white)!important;-webkit-text-fill-color:var(--wbs-ss-sidebar-white)!important;}
+@ssSidebar :is(.st-key-wbs_ss_project_management,.st-key-wbs_reference_stage_navigation,.st-key-wbs_reference_status_group) button:disabled,
+@ssSidebar :is(.st-key-wbs_ss_project_management,.st-key-wbs_reference_stage_navigation,.st-key-wbs_reference_status_group) button:disabled :is(p,span){color:#B7ABAD!important;-webkit-text-fill-color:#B7ABAD!important;}
+
+/* Titles share one size, family, regular weight and blue. */
+@ssSidebar .st-key-wbs_ss_project_management.st-key-wbs_ss_project_management details > summary [data-testid=stMarkdownContainer] p,
+@ssSidebar .st-key-wbs_reference_status_group .st-key-wbs_sidebar_project_status [data-testid=stMarkdownContainer] > div:first-child > strong{font:400 var(--wbs-ss-sidebar-title-size)/1.3 var(--wbs-ss-sidebar-family)!important;color:var(--wbs-ss-sidebar-blue)!important;-webkit-text-fill-color:var(--wbs-ss-sidebar-blue)!important;}
+@ssSidebar .st-key-wbs_reference_stage_navigation.st-key-wbs_reference_stage_navigation h2{font-size:0!important;}
+@ssSidebar .st-key-wbs_reference_stage_navigation.st-key-wbs_reference_stage_navigation h2::after{font:400 var(--wbs-ss-sidebar-title-size)/1.3 var(--wbs-ss-sidebar-family)!important;color:var(--wbs-ss-sidebar-blue)!important;-webkit-text-fill-color:var(--wbs-ss-sidebar-blue)!important;}
+
+/* Native stage buttons retain their highlight/disabled states and icon column. */
+@ssSidebar .st-key-wbs_reference_stage_navigation button{justify-content:flex-start!important;text-align:left!important;}
+@ssSidebar .st-key-wbs_reference_stage_navigation button > div,
+@ssSidebar .st-key-wbs_reference_stage_navigation button > div > span,
+@ssSidebar .st-key-wbs_reference_stage_navigation button [data-testid=stMarkdownContainer]{width:100%!important;justify-content:flex-start!important;text-align:left!important;}
+@ssSidebar .st-key-wbs_reference_stage_navigation button p{text-align:left!important;}
+@ssSidebar .st-key-wbs_reference_stage_navigation button::before{font-family:var(--wbs-ss-sidebar-family)!important;font-size:14px!important;font-weight:400!important;width:14px!important;height:14px!important;filter:brightness(0) invert(1)!important;}
+
+/* Information labels are white; the value text and value spans are blue. */
+@ssSidebar .st-key-wbs_reference_status_group .st-key-wbs_sidebar_project_status [data-testid=stMarkdownContainer] > div:not(:first-child),
+@ssSidebar .st-key-wbs_reference_status_group .st-key-wbs_sidebar_project_status [data-testid=stMarkdownContainer] > div:not(:first-child) span,
+@ssSidebar .st-key-wbs_reference_status_group .st-key-wbs_sidebar_project_status [data-testid=stMarkdownContainer] > div:first-child > span{color:var(--wbs-ss-sidebar-blue)!important;-webkit-text-fill-color:var(--wbs-ss-sidebar-blue)!important;}
+@ssSidebar .st-key-wbs_reference_status_group .st-key-wbs_sidebar_project_status [data-testid=stMarkdownContainer] > div:not(:first-child) > strong{color:var(--wbs-ss-sidebar-white)!important;-webkit-text-fill-color:var(--wbs-ss-sidebar-white)!important;}
+
+/* Saved-project field alignment is independent of the left-aligned stages. */
+@ssSidebar .st-key-wbs_project_story_selector [data-testid=stWidgetLabel],
+@ssSidebar .st-key-wbs_project_story_selector [data-testid=stWidgetLabel] > span,
+@ssSidebar .st-key-wbs_project_story_selector [data-testid=stWidgetLabel] [data-testid=stMarkdownContainer]{width:100%!important;justify-content:center!important;text-align:center!important;}
+@ssSidebar .st-key-wbs_project_story_selector [data-testid=stWidgetLabel] p{text-align:center!important;}
+@ssSidebar .st-key-wbs_project_story_selector [data-baseweb=select] > div > div:first-child{justify-content:center!important;text-align:center!important;}
+@ssSidebar .st-key-wbs_project_story_selector [data-baseweb=select] [value]{justify-content:center!important;text-align:center!important;}
+@ssSidebar:has(.st-key-wbs_project_story_selector [role=combobox][aria-expanded=true]) :is([role=listbox],[role=option],[role=option] div,[role=option] span){font:400 var(--wbs-ss-sidebar-text-size)/20px var(--wbs-ss-sidebar-family)!important;}
+@ssSidebar .st-key-wbs_ss_project_management .st-key-wbs_project_choice [role=radiogroup]{align-items:center!important;}
+@ssSidebar .st-key-wbs_ss_project_management .st-key-wbs_project_choice label{width:210px!important;justify-content:flex-start!important;}
+@ssSidebar .st-key-wbs_ss_project_management .st-key-wbs_project_choice{margin:0 auto!important;}
+@ssSidebar .st-key-wbs_ss_project_management .st-key-wbs_sidebar_action_group > div > [data-testid=stMarkdown]{text-align:center!important;}
+@ssSidebar .st-key-wbs_ss_project_management .st-key-sidebar_download_selected_version{display:none!important;}
+@ssSidebar .st-key-wbs_ss_project_management .st-key-wbs_project_story_selector [data-baseweb=select] [value]{text-align:center!important;justify-content:center!important;}
+/* Project action choices use the approved charcoal control background. */
+@ssSidebar .st-key-wbs_ss_project_management .st-key-wbs_project_choice label{background:#242629!important;}
