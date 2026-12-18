@@ -91,7 +91,8 @@ def writing_format(context,fmt):
     options=[name for name,_ in selectable_formats(fmt)]
     saved=bool(context['get_active_project_id']())
     if 'wbs_format_template_selector' not in state:state['wbs_format_template_selector']=fmt
-    selected=st.selectbox('Writing Format',options,index=options.index(fmt),format_func=get_format_display_name,
+    from core.format_picker import select
+    selected=select(st,fmt,
         key=context['get_active_format_widget_key']('writing_format_display') if saved else 'wbs_format_template_selector')
     if selected!=fmt:
         if saved:
@@ -185,7 +186,7 @@ def render(context,fmt,*,series_only_when_selected=True):
                 left,right=st.columns([3,2],gap='small',vertical_alignment='top')
                 with left:title(context,fmt)
                 with right:subtitle(context,fmt)
-                _,format_column,_=st.columns([1,2,1],gap='small')
+                _,format_column,_=st.columns([1,6,1],gap='small')
                 with format_column:writing_format(context,fmt)
                 chosen=project_type(context,fmt)
                 if not series_only_when_selected or chosen=='Book in a Series':

@@ -183,13 +183,14 @@ def select_format(context,fmt):
     from wbs_format_guard import FORMAT_LEGACY
     st=context['st'];state=st.session_state
     if 'wbs_format_template_selector' not in state:state['wbs_format_template_selector']=fmt
-    control,spacer=st.columns([1.6,1.25],gap='small')
+    control,spacer=st.columns([6,1],gap='small')
     with control:
         if state.get('current_project_id'):
             st.markdown('**'+get_format_display_name(fmt)+'**');return
         from template_registry import selectable_formats
         options=[name for name,_ in selectable_formats(fmt)]
-        selected=st.selectbox('Choose Writing Format',options,index=options.index(fmt),format_func=get_format_display_name,key='wbs_format_template_selector',label_visibility='collapsed')
+        from core.format_picker import select
+        selected=select(st,fmt,key='wbs_format_template_selector',label='Choose Writing Format',label_visibility='collapsed')
     if selected!=fmt:
         state.update(active_format_id=selected,format_type=FORMAT_LEGACY[selected],
             active_format_template=get_template(selected),quill_format_instructions=get_quill_instructions(selected),
