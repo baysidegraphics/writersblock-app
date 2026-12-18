@@ -27,6 +27,14 @@ import re
 import time
 import os
 import sys
+# Refresh cached selector presentation after a live code update, without
+# restarting authentication or clearing any customer's session/project state.
+from importlib import reload as _reload_format_presentation
+for _format_presentation_name in ('core.format_services', 'core.project_basics'):
+    _format_presentation_module = sys.modules.get(_format_presentation_name)
+    if (_format_presentation_module is not None
+            and getattr(_format_presentation_module, 'GROUPED_FORMAT_PICKER_VERSION', None) != 96):
+        _reload_format_presentation(_format_presentation_module)
 import json
 import html
 import urllib.request

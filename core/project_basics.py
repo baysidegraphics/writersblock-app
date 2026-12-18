@@ -6,6 +6,8 @@ series. Existing explicit controls retain those responsibilities.
 """
 from core.format_services import data,put_data
 
+GROUPED_FORMAT_PICKER_VERSION = 96
+
 SUBTITLE_KEY='project_subtitle'
 PROJECT_BASICS_STYLE = """<style>
 /* Approved Project Basics and Development headers only; no sidebar/Quill rules. */

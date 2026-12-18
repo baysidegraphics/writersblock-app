@@ -4,6 +4,8 @@ from importlib import import_module
 import hashlib
 import json
 
+GROUPED_FORMAT_PICKER_VERSION = 96
+
 
 def data(state, fmt):
     if state.get('active_format_id') != fmt: raise ValueError('Cross-format state access refused')
