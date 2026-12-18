@@ -1,9 +1,11 @@
 
-[data-testid=stAppViewContainer]{background:linear-gradient(#00102133,#00102133),url('__BACKGROUND__') center bottom/cover fixed!important;color:#f5f5f5;}
+[data-testid=stAppViewContainer]{background:linear-gradient(#00102133,#00102133),url('__BACKGROUND__') right bottom/auto max(calc(100vh + 240px),calc(100vw * .5628 + 120px)) fixed no-repeat!important;color:#f5f5f5;}
 [data-testid=stHeader]{background:transparent!important;height:0!important;}
 [data-testid=stToolbar]{display:none!important;}
 [data-testid=stSidebar]{display:none!important;}
 [data-testid=stMainBlockContainer]{max-width:720px!important;padding:116px 28px 30px!important;}
+/* Keep nonvisual style/activation elements out of the login panel's spacing. */
+[data-testid=stMainBlockContainer] > [data-testid=stVerticalBlock] > [data-testid=stElementContainer]:is(:has(style),:has(.wbs-login-brand),.st-key-wbs_activation_bridge){position:absolute!important;margin:0!important;}
 html,body,p,input,button,label{font-family:'Segoe UI',Arial,sans-serif!important;}
 .wbs-login-brand{position:absolute;top:12px;left:42px;display:flex;align-items:center;gap:22px;z-index:10;color:#f5f5f5;}
 .wbs-login-brand img{height:86px;width:94px;object-fit:contain;}
