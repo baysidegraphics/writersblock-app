@@ -1,4 +1,5 @@
 """Authorized Podcast rewrite controls over its native provider/working buffers."""
+from core.writer_credit_runtime import generate_content as credit_generate, action_scope
 from copy import deepcopy
 import hashlib,json,re
 from core.structure_ui import widget_key
@@ -31,7 +32,7 @@ def preview(context,n,source,options):
         '\nSELECTED SEGMENT (source data):\n'+source)
     backend=s.get('backend');client=getattr(backend,'client',None);model=getattr(backend,'model_name',None)
     if client is None or not model:raise ValueError('The existing Podcast writing service is unavailable. The original is retained.')
-    response=client.models.generate_content(model=model,contents=prompt);text=getattr(response,'text',None)
+    response=credit_generate(client.models, wbs_action='rewrite_unit',model=model,contents=prompt);text=getattr(response,'text',None)
     if not isinstance(text,str) or not text.strip() or re.search(r'(?im)^\s*\[(?:BEAT|CORE OBJECTIVE|SCENE DETAILS|STYLE\s*&)',text):raise ValueError('The proposal was empty or contained outline metadata. Original retained.')
     if options['speakers']:
         from .formatting import role_lines,SPEAKER,CUE

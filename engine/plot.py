@@ -2,6 +2,7 @@
 
 The method bodies are copied without rewriting.
 """
+from core.writer_credit_runtime import generate_content as credit_generate, action_scope
 import os
 import re
 import json
@@ -83,7 +84,7 @@ sections headed exactly '### Option A', '### Option B', and '### Option C'.
             if not self.client:
                 raise ValueError("Gemini API key is missing. Add Google Studio API Key.txt beside app.py.")
 
-            response = self.client.models.generate_content(
+            response = credit_generate(self.client.models, wbs_action='plot_options',
                 model=self.model_name,
                 contents=prompt,
             )
@@ -248,7 +249,7 @@ text only and no commentary about the scene, beat, narrative or writing process.
         if not self.client:
             raise ValueError("Gemini API key is missing. Scene generation was not saved.")
         last_issues = []
-        for attempt in range(2):
+        for attempt in range(1):
             request = prompt
             if attempt:
                 request += (
@@ -257,7 +258,7 @@ text only and no commentary about the scene, beat, narrative or writing process.
                       "actual story events, character action and dialogue, never descriptions "
                       "of what the narrative does. Keep all planning in the other tags."
                 )
-            response = self.client.models.generate_content(
+            response = credit_generate(self.client.models, wbs_action='outline',
                 model=self.model_name,
                 contents=request,
                 config=types.GenerateContentConfig(),

@@ -2,6 +2,7 @@
 
 The method bodies are copied without rewriting.
 """
+from core.writer_credit_runtime import generate_content as credit_generate, action_scope
 import os
 import re
 import json
@@ -47,7 +48,7 @@ Return the report with these sections:
             if not self.client:
                 raise ValueError("Gemini API key is missing. Add Google Studio API Key.txt beside app.py.")
 
-            response = self.client.models.generate_content(
+            response = credit_generate(self.client.models, wbs_action='editorial_assessment',
                 model=self.model_name,
                 contents=prompt,
                 config=types.GenerateContentConfig(),
@@ -215,7 +216,7 @@ Rewritten Manuscript Text:
             if not self.client:
                 raise ValueError("Gemini API key is missing. Add Google Studio API Key.txt beside app.py.")
 
-            response = self.client.models.generate_content(
+            response = credit_generate(self.client.models, wbs_action=('full_short_story_rewrite' if getattr(self, '_wbs_credit_state', {}).get('active_format_id') == 'short_story' and str(scene_choice).lower() == 'full manuscript' else 'rewrite_unit'),
                 model=self.model_name,
                 contents=prompt,
                 config=types.GenerateContentConfig(

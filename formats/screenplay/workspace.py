@@ -1,4 +1,5 @@
 """Screenplay Stages 2/3, retaining existing plot and checkpoint mechanisms."""
+from core.writer_credit_runtime import generate_content as credit_generate, action_scope
 from copy import deepcopy
 from html import escape
 import hashlib,json
@@ -105,7 +106,7 @@ def generate(context,n):
                 prompt+='\nTARGET SCENE LENGTH: '+('Aim for about '+str(target_words)+' words.' if target_words else length)+'\nDIALOGUE TREATMENT: '+str(dialogue_rule)
                 if preserve:prompt+='\nPreserve the current scene heading and character names exactly. Do not add, remove or rename characters.'
                 if exact:prompt+='\nFollow the author direction exactly. Make only the specifically requested changes; do not add creative embellishments.'
-                response=client.models.generate_content(model=model,contents=prompt);proposed=json.loads(getattr(response,'text',''))
+                response=credit_generate(client.models, wbs_action='rewrite_unit',model=model,contents=prompt);proposed=json.loads(getattr(response,'text',''))
                 from .formatting import validate
                 validate(proposed);s[key(s,'proposal')]=(n,signature,proposed)
             except Exception as exc:st.error(str(exc))

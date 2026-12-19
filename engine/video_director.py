@@ -2,6 +2,7 @@
 
 The method bodies are copied without rewriting.
 """
+from core.writer_credit_runtime import generate_content as credit_generate, action_scope
 import os
 import re
 import json
@@ -119,7 +120,7 @@ RULES:
             if not self.client:
                 raise ValueError("Gemini API key is missing. Add Google Studio API Key.txt beside app.py.")
 
-            response = self.client.models.generate_content(
+            response = credit_generate(self.client.models, wbs_action='quill',
                 model=self.model_name,
                 contents=prompt,
                 config=types.GenerateContentConfig(),
@@ -188,7 +189,7 @@ STRICT RULES:
             if not self.client:
                 raise ValueError("Gemini API key is missing. Add Google Studio API Key.txt beside app.py.")
 
-            response = self.client.models.generate_content(
+            response = credit_generate(self.client.models, wbs_action='production_unit',
                 model=self.model_name,
                 contents=self._video_director_contents(prompt, images),
                 config=types.GenerateContentConfig(),
@@ -277,7 +278,7 @@ STRICT RULES:
             if not self.client:
                 raise ValueError("Gemini API key is missing. Add Google Studio API Key.txt beside app.py.")
 
-            response = self.client.models.generate_content(
+            response = credit_generate(self.client.models, wbs_action='production_unit',
                 model=self.model_name,
                 contents=self._video_director_contents(prompt, images),
                 config=types.GenerateContentConfig(
@@ -324,7 +325,7 @@ cinematic quality, whimsy, authority, intimacy, or enthusiasm as appropriate.
             if not self.client:
                 raise ValueError("Gemini API key is missing. Add Google Studio API Key.txt beside app.py.")
 
-            response = self.client.models.generate_content(
+            response = credit_generate(self.client.models, wbs_action='quill',
                 model=self.model_name,
                 contents=prompt,
                 config=types.GenerateContentConfig(),

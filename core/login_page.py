@@ -37,6 +37,8 @@ def render(st, auth, context):
         render_auth_access(st, auth, context, login_page=True)
     with st.container(key='wbs_login_registration'):
         st.markdown('<div class="wbs-login-description">New to WritersBlock Studios?</div>', unsafe_allow_html=True)
+        from core.personal_api_ui import trial_disclosure
+        trial_disclosure(st)
         trial, paid = st.columns(2)
         def choose_trial():
             st.session_state['access_mode_choice'] = '7-Day Limited Free Trial'

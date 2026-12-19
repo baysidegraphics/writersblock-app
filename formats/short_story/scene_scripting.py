@@ -1,4 +1,5 @@
 """short_story: scene scripting. Existing engine and widget contracts retained."""
+from core.writer_credit_runtime import generate_content as credit_generate, action_scope
 
 def _render_content(context):
     DIALOGUE_STYLE_INSTRUCTIONS = context['DIALOGUE_STYLE_INSTRUCTIONS']
@@ -187,6 +188,8 @@ def _render_content(context):
             _ss_exact = st.checkbox('Direct Script Change / Obey My Instructions Exactly', key=f'wbs_ss_direct_{_ss_selected}', help='Apply only the requested changes, without creative additions.')
             _ss_rewrite_direction = st.text_area('Specific Rewrite Direction (optional)', key=f'wbs_ss_rewrite_direction_{_ss_selected}', height=130, placeholder='Describe the change you want to this scene.')
         _ss_control_values = (_ss_mode, _ss_length, _ss_custom_words, _ss_dialogue, _ss_exact)
+        from core.membership_access import trial_saving
+        _ss_trial_saving=trial_saving(st.session_state)
         _ss_config_key = (str(_ss_identity), _ss_selected)
         _ss_previous_configs = dict(st.session_state.get('_wbs_ss_last_configs') or {})
         _ss_previous_config = _ss_previous_configs.get(str(_ss_config_key))
@@ -195,7 +198,7 @@ def _render_content(context):
         st.session_state['_wbs_ss_last_configs'] = _ss_previous_configs
         _ss_request_signature = get_text_signature(repr((_ss_selected, _ss_working, _ss_control_values, _ss_rewrite_direction)))
         with st.container(key='wbs_scene_rewrite_preview', border=True):
-            _ss_preview_clicked = st.button('Preview Rewritten Storyline', key=f'wbs_ss_preview_{_ss_selected}', use_container_width=True)
+            _ss_preview_clicked = st.button('Preview Rewritten Storyline', key=f'wbs_ss_preview_{_ss_selected}', use_container_width=True,disabled=_ss_trial_saving)
             _ss_previous_proposal = st.session_state.get('_wbs_ss_rewrite_preview')
             _ss_rewrite_again = False
             if isinstance(_ss_previous_proposal, (tuple, list)) and len(_ss_previous_proposal) == 4 and (_ss_previous_proposal[0] == _ss_selected) and (_ss_previous_proposal[3] == _ss_request_signature):
@@ -231,7 +234,7 @@ def _render_content(context):
                         _ss_directive = "Follow the writer's change instructions EXACTLY. Do not add creative changes or alter unrelated passages. " if _ss_exact else 'Revise this scene according to the selected rewrite mode. '
                         _ss_prompt = 'You are rewriting ONLY ONE scene of an existing FOUR-scene short story. ' + _ss_directive + f"Return ONLY finished narrative prose. No titles, scene numbers, meta-commentary, objectives, formatting tags, or writing directions. Preserve voice, characters, tense, plot continuity, and key events unless the writer explicitly requests otherwise. Mode: {_ss_mode}. Length: {_ss_target} Dialogue: {_ss_dialogue_rule}. Writer direction: {_ss_rewrite_direction or 'Improve the prose while preserving the story.'}\n\nSCENE {_ss_selected} ORIGINAL:\n{_ss_working}"
                         with st.spinner('Preparing rewrite preview...'):
-                            _ss_res = _client.models.generate_content(model=_model, contents=_ss_prompt)
+                            _ss_res = credit_generate(_client.models, wbs_action='full_short_story_rewrite',model=_model, contents=_ss_prompt)
                         _ss_proposed = str(getattr(_ss_res, 'text', '') or '').strip()
                         if not _ss_proposed or re.search('(?im)^\\s*\\[(BEAT|CORE OBJECTIVE|STYLE)', _ss_proposed):
                             raise ValueError('The writer did not return clean story prose')
@@ -244,7 +247,7 @@ def _render_content(context):
             with st.expander('Edit Scene Text Manually', expanded=False):
                 _ss_manual_edit = st.text_area(f'Compare final revisions in Scene {_ss_selected}: {_ss_title}', height=220, key=_ss_widget_key)
                 st.caption(f'Working words: {count_words(_ss_manual_edit):,}')
-                if st.button(f'Save Scene {_ss_selected} to Current Revision', key=f'wbs_ss_save_{_ss_selected}', use_container_width=True, disabled=bool(st.session_state.get('demo_mode'))):
+                if st.button(f'Save Scene {_ss_selected} to Current Revision', key=f'wbs_ss_save_{_ss_selected}', use_container_width=True, disabled=bool(st.session_state.get('demo_mode') and not _ss_trial_saving)):
                     try:
                         wbs_ss_save_scene_to_current_revision(_ss_selected, _ss_manual_edit)
                     except Exception as exc:
@@ -339,7 +342,7 @@ def _render_content(context):
                             try:
                                 require_product_access('drafting')
                                 _ss_prompt = f'Write ONLY Scene {_ss_target_scene} of a FOUR-SCENE short story. Return ONLY complete, finished narrative prose in natural paragraphs. No tags, titles, writing directives, recap or explanations. Preserve characters, continuity, voice, dialogue style and tense. Do not repeat earlier scenes. Aim for 200–350 words unless the scene requires otherwise.\n\nDIALOGUE: {get_dialogue_development_packet()}\nDEVELOPMENT: {get_active_format_development_context()}\nSCENE PLAN (internal only):\n{_ss_beat}\n\nPRECEDING MANUSCRIPT:\n{scene_manuscript(_ss_blocks)}'
-                                _ss_response = _ss_client.models.generate_content(model=_ss_model, contents=_ss_prompt)
+                                _ss_response = credit_generate(_ss_client.models, wbs_action='full_short_story_rewrite',model=_ss_model, contents=_ss_prompt)
                                 _ss_text = str(getattr(_ss_response, 'text', '') or '').strip()
                                 if not _ss_text or re.search('(?im)^\\s*\\[(BEAT|CORE OBJECTIVE|STYLE)', _ss_text):
                                     raise ValueError('The generator did not return clean scene prose')

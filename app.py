@@ -1,3 +1,4 @@
+from core.writer_credit_runtime import generate_content as credit_generate, action_scope
 # WBS_INDUSTRY_STANDARD_FINAL_DOCX_2026_09_09
 # WBS_FINAL_OUTPUT_CONVERSION_ENGINE_2026_09_09
 # WBS_NEUTRAL_DEVELOPMENT_DOCUMENT_2026_09_09
@@ -60,6 +61,7 @@ from docx.oxml import OxmlElement
 from docx.oxml.ns import qn
 from gemini_backend import GeminiWriterBackend
 from core.authentication import session_controller, AuthenticationError
+from core.membership_access import stage_allowed as membership_stage_allowed,trial_saving
 from core.auth_ui import sync_access_state, render_auth_access, render_trial_notice, ACCESS_STYLE
 from quill import render_quill_for_current_stage
 from core.workflow_runtime import active_scene_functions
@@ -805,6 +807,11 @@ def save_current_project_session_to_supabase(version_name=None, save_as_new_vers
     Never edit an existing snapshot and never silently rename the parent project.
     Stage checkpoint callers use this same protection in ALL formats.
     """
+    from core.membership_access import trial_checkpoint
+    if trial_saving(st.session_state):
+        try:return trial_checkpoint(globals(),save_as_new_version=save_as_new_version)
+        except (ValueError,RuntimeError,PermissionError) as exc:
+            st.error(str(exc));return None
     user_id = get_current_user_id()
     if not user_id:
         st.error("No user found.")
@@ -3911,7 +3918,7 @@ LOCATION REFERENCE:
 --- END MANUSCRIPT ---
 """.strip()
 
-    response = client.models.generate_content(
+    response = credit_generate(client.models, wbs_action='editorial_assessment',
         model=model_name,
         contents=prompt,
     )
@@ -6640,6 +6647,8 @@ book's present-day plot unless the author explicitly asks for that continuation.
 
 def access_allows(required_stage: str):
     """Licensed users and active trial users can move through the full writing workflow."""
+    stage={'sandbox':2,'plot':3,'drafting':3,'safety':4,'revision':3,'rewrite':3}.get(required_stage,1)
+    if not membership_stage_allowed(st.session_state,stage):return False
     if st.session_state.get("licensed_mode"):
         return True
 
@@ -6651,6 +6660,8 @@ def access_allows(required_stage: str):
 
 
 def require_product_access(required_stage=None):
+    if required_stage and not access_allows(required_stage):
+        st.warning('This action is outside your membership. Your saved work is preserved.');st.stop()
     if st.session_state.get("licensed_mode"):
         return True
 
@@ -7062,6 +7073,10 @@ if not sync_access_state(st.session_state, _wbs_auth, is_license_access_valid, i
     st.stop()
 enforce_evaluation_session()
 
+# Personal API use and membership permissions are independent of Writer Credits.
+from core.personal_api import configure as configure_personal_api
+configure_personal_api(st, _wbs_auth)
+
 # ==========================================
 # WBS PROGRAM / ADD-ON STATE
 # ==========================================
@@ -7398,14 +7413,22 @@ with _wbs_sidebar_action_host.container(key="wbs_sidebar_action_group"):
 
     # Preserve the existing center-title revision hint using the exact active row.
     from sidebar.project_status import active_revision
-    _saved_status_items = get_saved_projects_versions_dropdown_items() if st.session_state.get("licensed_mode") else []
+    _saved_status_items = get_saved_projects_versions_dropdown_items() if (st.session_state.get("licensed_mode") or trial_saving(st.session_state)) else []
+    if trial_saving(st.session_state):
+        _trial_items=[]
+        for _item in _saved_status_items:
+            if _item.get('type')!='project_session':continue
+            try:_trial_snapshot=json.loads((_item.get('row') or {}).get('draft_content') or '{}')
+            except (ValueError,TypeError):continue
+            if _trial_snapshot.get('active_format_id')=='short_story':_trial_items.append(_item)
+        _saved_status_items=_trial_items[:1]
     _active_version_number = active_revision(globals()) or 0
 
     if not _wbs_master_sidebar or st.session_state.get("wbs_project_choice") == "Load Saved Project":
         with (st.container(key='wbs_ss_saved_project_controls') if _wbs_master_sidebar else st.expander("Open Saved Project", expanded=False, key="wbs_reference_saved_projects")):
             if st.session_state.get("active_format_id")=="poetry":
                 render_save_as_named_version_control("poetry_sidebar_versions")
-            if st.session_state.get("demo_mode"):
+            if st.session_state.get("demo_mode") and not trial_saving(st.session_state):
                 st.caption("These features remain visible during the 7-Day Limited Free Trial but unlock with the full Writer Edition.")
 
                 if st.button("💾 Saved Projects 🔒", key="trial_saved_projects_notice", use_container_width=True):
@@ -7776,6 +7799,9 @@ def wbs_request_stage_change(destination, export_view=None):
     current = st.session_state.get("project_stage", "Intake")
     current_export = bool(st.session_state.get("export_view", False))
     target_export = (current_export if export_view is None else bool(export_view)) if destination == "Isolation Guardrail" else False
+    from core.membership_access import stage_number
+    if not membership_stage_allowed(st.session_state,stage_number(destination,target_export)):
+        st.warning('This stage is outside your membership. Your saved project remains available in its eligible stages.');return
     if current == destination and current_export == target_export:
         return
     # Stop cross-project leakage before stage 2/3/4 displays cached story text.
@@ -8243,7 +8269,7 @@ with _wbs_sidebar_stage_host.container(key="wbs_reference_stage_navigation"):
                         and not (st.session_state.project_stage == "Isolation Guardrail" and st.session_state.get("export_view", False)))
     if _is_draft_review:
         st.button("4. Editorial & Publisher Review", key="nav_guard_active", use_container_width=True, type="primary")
-    elif can_navigate_to_guardrail:
+    elif can_navigate_to_guardrail and can_use_safety:
         if st.button("4. Editorial & Publisher Review", key="nav_guard", use_container_width=True):
             wbs_request_stage_change("Isolation Guardrail", export_view=False)
     else:
@@ -8256,6 +8282,7 @@ with _wbs_sidebar_stage_host.container(key="wbs_reference_stage_navigation"):
     _wbs_saved_review_access = saved_project_review(st.session_state)
     _wbs_stage5_ready = (
         not st.session_state.get("demo_mode")
+        and membership_stage_allowed(st.session_state,5)
         and bool(get_active_project_id())
         and (_wbs_saved_review_access or wbs_editorial_ready_for_assessment())
     )
@@ -8282,11 +8309,12 @@ with _wbs_sidebar_stage_host.container(key="wbs_reference_stage_navigation"):
     stage_8_label = "Final Manuscript Save/Print/Export" if st.session_state.get("active_format_id")=="poetry" else ("Manuscript Review" if st.session_state.get("demo_mode") else "Final Manuscript")
     # A Publisher assessment is optional. The exact saved editorial approval is
     # sufficient; merely visiting the optional screen is not an approval gate.
-    _wbs_stage6_ready = _wbs_stage5_ready
+    _wbs_stage6_ready = _wbs_stage5_ready and membership_stage_allowed(st.session_state,6)
     # Previously saved FINAL checkpoints must remain accessible after upgrading,
     # even if the older record predates the optional assessment stage.
     _wbs_legacy_final_exists = (
         str(st.session_state.get("current_manuscript_save_status") or "").upper() == "FINAL"
+        and membership_stage_allowed(st.session_state,6)
         and bool(get_active_project_id())
         and wbs_stage4_final_access_ready()
     )

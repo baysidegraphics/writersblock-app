@@ -1,4 +1,5 @@
 """Stage 5: capability/token preflight followed by one generation attempt."""
+from core.writer_credit_runtime import generate_content as credit_generate, action_scope
 import json
 from core.publisher_profiles import get_profile, SCORING_RUBRIC
 from core.publisher_metadata import applicability, canonical, required_unverified
@@ -91,7 +92,7 @@ def _request_model(backend, prompt, capacity):
     if client is None or not model:
         raise ValueError('The assessment AI is not configured.')
     try:
-        response = client.models.generate_content(model=capacity['resolved_model'], contents=prompt,
+        response = credit_generate(client.models, wbs_action='publisher_assessment',model=capacity['resolved_model'], contents=prompt,
             config={'response_mime_type': 'application/json',
                     'max_output_tokens': capacity['output_budget'],
                     'http_options': {'retry_options': {'attempts': 1}}})

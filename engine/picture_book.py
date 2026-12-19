@@ -2,6 +2,7 @@
 
 The method bodies are copied without rewriting.
 """
+from core.writer_credit_runtime import generate_content as credit_generate, action_scope
 import os
 import re
 import json
@@ -78,7 +79,7 @@ Return exactly 16 spread objects numbered 1 through 16, covering pages 1-2 throu
             if not self.client:
                 raise ValueError("Gemini API key is missing. Add Google Studio API Key.txt beside app.py.")
 
-            response = self.client.models.generate_content(
+            response = credit_generate(self.client.models, wbs_action='page_turn_preview',
                 model=self.model_name,
                 contents=prompt,
                 config=types.GenerateContentConfig(

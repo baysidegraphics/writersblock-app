@@ -20,6 +20,7 @@ Design rules
   large chat interface.
 """
 from __future__ import annotations
+from core.writer_credit_runtime import generate_content as credit_generate, action_scope
 from dataclasses import dataclass
 from functools import lru_cache
 import html
@@ -574,7 +575,7 @@ def _revise_existing_quill_concept(state: MutableMapping[str, Any], request: str
             context_fields.append(f'{key}: {value}')
     instructions = f"You are Quill, the WritersBlock Studios writing collaborator. The writer is revising the CURRENT suggested starting concept in Step 1, not requesting workflow instructions or entry into Scripting. The development setup was already selected. Never ask the writer to fill it again. Revise the existing concept according to the latest feedback. Retain the original premise, characters and key intent unless the writer asks otherwise. Honor the original genre, age range, tone and other available development settings. Return ONLY a natural, polished third-person synopsis in 100–180 words. Use character actions, stakes and events, not editorial observations. Never say 'this story explores', 'the narrative should', 'the story should', 'the premise', 'the audience', 'the writer', or 'the theme'. No headings, commentary, stage instructions, analysis or status.\n\nWriting format: {format_name}\nExisting concept:\n{original}\n\nWriter's requested change:\n{request}\n\nDevelopment details:\n{setup_context}\n" + '\n'.join(context_fields)
     try:
-        result = client.models.generate_content(model=model, contents=instructions)
+        result = credit_generate(client.models, wbs_action='quill',model=model, contents=instructions)
         revised = str(getattr(result, 'text', '') or '').strip()
         if not revised:
             raise ValueError('No revised concept returned')
@@ -595,6 +596,7 @@ def render_quill_studio_coach(*, agent: Any=None, bridge: Optional[QuillRuntimeB
       - Clicking QUILL opens a compact popover coach.
       - Existing WritersBlock controls remain authoritative.
     """
+    credit_manager = None  # Disabled in the personal-key launch.
     if st_module is None:
         import streamlit as st_module
     st = st_module

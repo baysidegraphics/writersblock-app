@@ -1,4 +1,5 @@
 """Single-attempt Quill provider calls with bounded context/output and usage ledger."""
+from core.writer_credit_runtime import generate_content as credit_generate, action_scope
 import time
 class ProviderFailure(RuntimeError):
     def __init__(self,category,status=None,diagnostics=None):
@@ -24,14 +25,14 @@ def request(state,question):
     from google.genai import types
     config=types.GenerateContentConfig(max_output_tokens=2048,http_options=types.HttpOptions(timeout=20000,retry_options=types.HttpRetryOptions(attempts=1)))
     row={'time':now,'scope':request_scope,'model':str(model),'attempted':False,'status':'PENDING','input_tokens':0,'output_tokens':0,'thoughts_tokens':0,'total_tokens':0,'usage_reported':False}
-    manager=state.get('_wbs_quill_credit_manager');logger=state.get('_wbs_quill_usage_logger');user=scope(state)[0];charge=None
+    manager=None;logger=state.get('_wbs_quill_usage_logger');user=scope(state)[0];charge=None
     state['_wbs_quill_provider_active']=ticket
     try:
         if manager is not None and user:
             try:charge=manager.spend(user,'quill_question',project_id=request_scope[1] or None,note='Quill author request')
             except Exception:raise ProviderFailure('CREDIT_UNAVAILABLE') from None
         row['attempted']=True
-        response=client.models.generate_content(model=model,contents=prompt,config=config)
+        response=credit_generate(client.models, wbs_action='quill',model=model,contents=prompt,config=config)
         usage=getattr(response,'usage_metadata',None)
         row.update(input_tokens=int(getattr(usage,'prompt_token_count',0) or 0),output_tokens=int(getattr(usage,'candidates_token_count',0) or 0),thoughts_tokens=int(getattr(usage,'thoughts_token_count',0) or 0),total_tokens=int(getattr(usage,'total_token_count',0) or 0),usage_reported=usage is not None)
         if scope(state)!=request_scope or fingerprint(state)!=request_hash:raise ProviderFailure('STALE_PROJECT_RESPONSE')

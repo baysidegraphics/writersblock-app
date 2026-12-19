@@ -2,6 +2,7 @@
 
 The method bodies are copied without rewriting.
 """
+from core.writer_credit_runtime import generate_content as credit_generate, action_scope
 import os
 import re
 import json
@@ -90,7 +91,7 @@ Do not use markdown code blocks.
             if not self.client:
                 raise ValueError("Gemini API key is missing. Add Google Studio API Key.txt beside app.py.")
 
-            response = self.client.models.generate_content(
+            response = credit_generate(self.client.models, wbs_action='draft_unit',
                 model=self.model_name,
                 contents=prompt,
                 config=types.GenerateContentConfig(

@@ -21,6 +21,7 @@ Design rules
 """
 
 from __future__ import annotations
+from core.writer_credit_runtime import generate_content as credit_generate, action_scope
 
 from dataclasses import dataclass
 import html
@@ -787,7 +788,7 @@ def _revise_existing_quill_concept(state: MutableMapping[str, Any], request: str
         f"Development details:\n{setup_context}\n" + "\n".join(context_fields)
     )
     try:
-        result = client.models.generate_content(model=model, contents=instructions)
+        result = credit_generate(client.models, wbs_action='quill',model=model, contents=instructions)
         revised = str(getattr(result, "text", "") or "").strip()
         if not revised:
             raise ValueError("No revised concept returned")
@@ -826,6 +827,7 @@ def render_quill_studio_coach(
       - Clicking QUILL opens a compact popover coach.
       - Existing WritersBlock controls remain authoritative.
     """
+    credit_manager = None  # Disabled in the personal-key launch.
     if st_module is None:
         import streamlit as st_module  # type: ignore
 

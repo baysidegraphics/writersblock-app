@@ -308,7 +308,10 @@ def save(context,stage,mode):
         if callback is None:
             st.warning('Load the verified publisher assessment page before saving.');return False
         return callback()
-    if mode not in MODES or state.get('demo_mode'):return False
+    from core.membership_access import trial_saving
+    if mode not in MODES or (state.get('demo_mode') and not trial_saving(state)):return False
+    if trial_saving(state) and mode==MODES[1]:
+        st.warning('Trial updates its one saved project; additional revisions require paid access.');return False
     if stage=='editorial_review' and state.get('active_format_id')=='novel_prose_novella':
         try:
             from formats.novel_prose_novella.review_controls import save_approval
@@ -411,10 +414,14 @@ def render(context,stage,*,footer_outside_content=False):
             columns=raw.columns([1.5,.65,1.7]) if stage!='final_manuscript' else raw.columns([1.5,.65])
             ident=scope(state,stage)
             mode=MODES[0]  # Default save action; retain the existing SAVE/Continue columns.
-            with columns[1]:clicked=raw.button('SAVE',key=ident+'_save',type='primary',use_container_width=True,disabled=bool(state.get('demo_mode')))
+            from core.membership_access import trial_saving
+            with columns[1]:clicked=raw.button('SAVE',key=ident+'_save',type='primary',use_container_width=True,disabled=bool(state.get('demo_mode') and not trial_saving(state)))
             if clicked and save(context,stage,mode):raw.rerun()
             if stage!='final_manuscript' and not (stage=='editorial_review' and state.get('active_format_id')=='short_story'):
                 ready=continuation_ready(context,stage) or (stage in {'editorial_review','publisher_assessment'} and saved_project_review(state))
+                from core.membership_access import stage_allowed,stage_number
+                target=STAGES[stage][1]
+                if target:ready=ready and stage_allowed(state,stage_number(target,stage=='publisher_assessment'))
                 with columns[2]:go=raw.button('Continue To Final Manuscript' if stage=='publisher_assessment' and state.get('active_format_id')=='short_story' else 'Continue to Next Stage →',key=ident+'_continue',use_container_width=True,disabled=not ready)
                 if go:continue_stage(context,stage)
             elif stage=='editorial_review' and state.get('active_format_id')=='short_story':

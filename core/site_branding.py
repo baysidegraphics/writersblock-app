@@ -20,7 +20,10 @@ def render_site_header(st, *, show_opening=False):
     st.markdown((assets / "short_story" / "header-navigation.html").read_text(encoding="utf-8") + '<span class="wbs-master-theme" data-format="' + str(st.session_state.get("active_format_id") or "") + '" style="display:none"></span>', unsafe_allow_html=True)
 
 def render_sidebar_api_notice(st):
-    st.markdown(SIDEBAR_API_NOTICE, unsafe_allow_html=True)
+    st.markdown('A personal Google Gemini API key is required before AI use for Trial, Developer and Studio. '
+                '[API setup instructions](https://writersblockstudios.com/google-api-key-setup.html). '
+                'Google usage charges apply separately.')
+
 
 CSS += '<style>\nbody [data-testid="stMainBlockContainer"] button[aria-label^="Help for"]:not(div[data-testid="stColumn"]:has(.wbs-quill-v18-marker) *),\nbody [data-testid="stMainBlockContainer"] button[aria-label^="Help for"]:not(div[data-testid="stColumn"]:has(.wbs-quill-v18-marker) *) svg{color:#185c32!important;stroke:#185c32!important;opacity:1!important;}\n</style>'
 

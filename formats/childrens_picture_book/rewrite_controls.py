@@ -1,4 +1,5 @@
 """Picture-book page controls, using the existing page-turn save and rewrite path."""
+from core.writer_credit_runtime import generate_content as credit_generate, action_scope
 from copy import deepcopy
 from .page_turns import author_source, working_key, pages, rewrite_page, TOKEN, save
 from core.structure_ui import widget_key
@@ -43,7 +44,7 @@ def preview(context, source, numbers, options):
                 f'Project development: {development}. Maximum words per page: {limit or "project requirements"}. '
                 f'Author direction: {options["direction"]}. '
                 f'Book context:\n{source}\n\nSELECTED PAGE {number}:\n{pages(source)[number-1]}')
-            response = client.models.generate_content(model=model, contents=instruction)
+            response = credit_generate(client.models, wbs_action='rewrite_unit',model=model, contents=instruction)
             replacements.append(str(getattr(response, 'text', '') or ''))
     proposal = source
     for number, replacement in zip(numbers, replacements):

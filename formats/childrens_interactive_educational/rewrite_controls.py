@@ -1,4 +1,5 @@
 """Authorized educational proposals; acceptance changes an editor buffer only."""
+from core.writer_credit_runtime import generate_content as credit_generate, action_scope
 from collections import Counter
 from copy import deepcopy
 import hashlib,json,re
@@ -67,7 +68,7 @@ def generate(backend,original,source_records,settings):
       'Retain exact questions, choices, destinations, source references and [Insert Image: description], [Insert Image] and [Page Turn] markers in their existing relative positions. Do not insert line or paragraph breaks merely around a marker. '
       'Do not alter the structured teaching records. Do not invent facts, answers, sources, learning outcomes or claims of independent accuracy. Flag unsupported/conflicting teaching content in review_notes outside the prose for author review. '
       'Never omit material to meet a length limit. Do not return an incomplete or summarized unit.\nAUTHOR MATERIAL:\n'+json.dumps(packet,ensure_ascii=False))
-    response=client.models.generate_content(model=model,contents=prompt,config={'response_mime_type':'application/json'})
+    response=credit_generate(client.models, wbs_action='rewrite_unit',model=model,contents=prompt,config={'response_mime_type':'application/json'})
     candidates=getattr(response,'candidates',None) or []
     if not candidates or any(str(getattr(getattr(c,'finish_reason',None),'name',getattr(c,'finish_reason',None))).split('.')[-1]!='STOP' for c in candidates):
         raise ProposalError('The writing service did not confirm a complete response. No partial proposal was accepted.')

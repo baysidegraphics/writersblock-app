@@ -180,7 +180,7 @@ def _legacy_render(context):
                             st.session_state.rewritten_manuscript = f'Script rewrite fallback output.\n\nBackend error: {e}\n\nThe script rewrite request was received, but the AI backend did not return usable text.'
                             st.session_state.rewrite_preview_id += 1
                         st.rerun()
-            st.caption('If you are satisfied with the current manuscript, skip rewriting and proceed unchanged. No AI rewrite is run and no rewrite credits are used.')
+            st.caption('If you are satisfied with the current manuscript, skip rewriting and proceed unchanged. No AI rewrite request is sent.')
             if st.button('SKIP REWRITE — PROCEED TO FINAL OUTPUT ➡️', key='skip_rewrite_to_final_output', type='primary', use_container_width=True):
                 st.session_state.rewritten_manuscript = ''
                 st.session_state.rewrite_applied_message = 'Rewrite skipped. Current manuscript preserved unchanged.'

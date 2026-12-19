@@ -1,4 +1,5 @@
 """Universal Concept Development layout, used only by the two extension formats."""
+from core.writer_credit_runtime import generate_content as credit_generate, action_scope
 from core.starting_storyline_preview import source_option_label
 from core.concept_sections import render_word_count
 from copy import deepcopy
@@ -125,7 +126,7 @@ def _quill_proposal(context,fmt,template):
                     'Do not claim working clickable output. Return only the proposal.\nFORMAT RULES:\n'+template.get('description','')+'\n'+str(state.get('quill_format_instructions') or '')+
                     '\nAUTHOR MATERIAL:\n'+json.dumps(packet,ensure_ascii=False,default=str))
             try:
-                response=client.models.generate_content(model=model,contents=prompt)
+                response=credit_generate(client.models, wbs_action='concept',model=model,contents=prompt)
                 suggestion=str(getattr(response,'text','') or '')
                 if not suggestion.strip() or count_words(suggestion)>1000:raise ValueError('No usable concept within the 1,000-word limit was returned.')
                 state[_proposal_key(context,fmt)]={'text':suggestion,'signature':approval_signature(dict(state),fmt)}

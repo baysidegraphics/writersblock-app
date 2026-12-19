@@ -1,4 +1,5 @@
 """Owner-approved four-step Picture Book Stage 3. Existing engines/save gates retained."""
+from core.writer_credit_runtime import generate_content as credit_generate, action_scope
 from copy import deepcopy
 from html import escape
 import hashlib,json
@@ -32,7 +33,7 @@ def preview(context,source,plan,options):
                 f"Preserve page turns and illustration layouts: {options['preserve']}. "
                 +('Retain every existing page boundary in its current sequence. Do not add or remove page-turn markers. ' if options['preserve'] else 'Page turns may change only as required by the author. Do not delete story content to fit an allocation. ')
                 +f"Author direction: {options['direction']}\n\nCOMPLETE EXISTING STORY:\n{source}")
-        response=client.models.generate_content(model=model,contents=prompt)
+        response=credit_generate(client.models, wbs_action='page_turn_preview',model=model,contents=prompt)
         replacement=str(getattr(response,'text','') or '')
     if not replacement.strip():raise ValueError('No replacement story was supplied. Original retained.')
     if options['preserve'] and len(pages(replacement))!=len(pages(source)):

@@ -1,4 +1,5 @@
 """Poetry adaptations of the established source, planning and proposal workflow."""
+from core.writer_credit_runtime import generate_content as credit_generate, action_scope
 from core.starting_storyline_preview import source_option_label
 from copy import deepcopy
 from hashlib import sha256
@@ -11,7 +12,7 @@ def request(context,prompt):
     backend=context['st'].session_state.get('backend')
     client=getattr(backend,'client',None);model=getattr(backend,'model_name',None)
     if client is None or not model:raise RuntimeError('The WritersBlock AI service is unavailable.')
-    response=client.models.generate_content(model=model,contents=prompt)
+    response=credit_generate(client.models, wbs_action='draft_unit',model=model,contents=prompt)
     text=getattr(response,'text',None)
     if not isinstance(text,str) or not text.strip():raise ValueError('The model returned no content. Nothing was changed.')
     return text

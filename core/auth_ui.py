@@ -52,8 +52,9 @@ ACCESS_STYLE='''<style>
 
 def render_trial_notice(st,context,*,active=False):
     """Trial-only explanation; no activation or account changes."""
-    text=('Full Registration unlocks manuscript print/download, Saved Projects and Saved Versions.' if active else
-          'Explore the complete writing workflow for 7 days. Manuscript print/download, Saved Projects and Saved Versions require Full Registration.')
+    text=('Seven days of Short Story development in Stages 1–3. Save and reopen one project; it is preserved for paid continuation. '
+          'Additional revisions, importing, AI rewrites, editorial/publisher assessments, printing and exports require eligible paid access. '
+          'A personal Google Gemini API key is required before AI use; Google usage charges apply separately.')
     message='**7-Day Trial — Limited Access**\n\n'+text
     url=str(context.get('PURCHASE_URL') or '')
     if url.startswith(('https://buy.stripe.com/','https://checkout.stripe.com/')):

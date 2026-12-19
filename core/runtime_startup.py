@@ -8,15 +8,9 @@ def load_local_environment():
     load_dotenv(dotenv_path=Path(__file__).resolve().parents[1]/'.env',override=False)
 
 def configured_key(secrets,environ=None):
-    environ=os.environ if environ is None else environ
-    value=environ.get('GEMINI_API_KEY','')
-    if not str(value or '').strip():
-        try:value=secrets.get('GEMINI_API_KEY','')
-        except Exception:value=''
-    value=str(value or '').strip()
-    if value and (any(ord(c)<33 or ord(c)>126 for c in value) or '"' in value or "'" in value):
-        raise ValueError('Writing service configuration is invalid. Contact the application owner.')
-    return value
+    # Commercial launch never uses a WBS/env/file Gemini credential.
+    return ''
+
 
 def customer_backend(state,secrets,environ=None,client_factory=None):
     from gemini_backend import GeminiWriterBackend

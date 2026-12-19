@@ -1,4 +1,5 @@
 """stage_play: scene scripting. Existing engine and widget contracts retained."""
+from core.writer_credit_runtime import generate_content as credit_generate, action_scope
 
 def _legacy_render(context):
     DIALOGUE_STYLE_INSTRUCTIONS = context['DIALOGUE_STYLE_INSTRUCTIONS']
@@ -208,7 +209,7 @@ def _legacy_render(context):
                     _instruction = f"Rewrite the following FINISHED MANUSCRIPT SCENE according to the writer's instructions. Return only replacement story prose, no headers, beat markers, meta commentary, writing instructions or explanation. Preserve story continuity, characters, format, voice and existing scene length unless requested otherwise. Mode: {_mode}. Target length: {_target}. Dialogue: {_dialogue_rule}. Writer's direction: {rewrite_direction or 'Improve this scene.'}\n\nEXISTING MANUSCRIPT SCENE:\n{_draft_scene}"
                 _scene_word_rewrite = bool(_selected_number and _custom_words and (not _rewrite_existing_draft) and False)
                 try:
-                    _response = client.models.generate_content(model=model, contents=_instruction)
+                    _response = credit_generate(client.models, wbs_action='rewrite_unit',model=model, contents=_instruction)
                     _preview = str(getattr(_response, 'text', '') or '').strip()
                     if _rewrite_existing_draft:
                         _valid = bool(_preview) and (not re.search('(?im)^\\s*\\[(?:BEAT|CORE OBJECTIVE|STYLE\\s*&\\s*SYNTAX DIRECTIVE)', _preview))

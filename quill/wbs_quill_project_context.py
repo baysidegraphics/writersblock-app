@@ -5,6 +5,7 @@ Version: 1.0
 """
 
 from __future__ import annotations
+from core.writer_credit_runtime import generate_content as credit_generate, action_scope
 
 import hashlib
 import re
@@ -564,7 +565,7 @@ def contextual_ai_answer(state: Mapping[str, Any], user_text: str) -> Optional[s
         return None
 
     try:
-        response = client.models.generate_content(
+        response = credit_generate(client.models, wbs_action='quill',
             model=model_name,
             contents=build_ai_prompt(state, user_text),
         )

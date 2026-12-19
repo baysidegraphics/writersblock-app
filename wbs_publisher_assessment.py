@@ -5,6 +5,7 @@ manuscript; writes only publisher_assessment report rows. The optional
 submission checklist is display/session-state only: it never edits the story.
 """
 from __future__ import annotations
+from core.writer_credit_runtime import generate_content as credit_generate, action_scope
 
 from datetime import datetime, timezone
 from hashlib import sha256
@@ -127,7 +128,7 @@ def _request_model(backend, prompt: str) -> str:
     model_name = getattr(backend, "model_name", None)
     if client is None or not model_name:
         raise RuntimeError("WritersBlock's assessment AI is not configured.")
-    response = client.models.generate_content(model=model_name, contents=prompt)
+    response = credit_generate(client.models, wbs_action='publisher_assessment',model=model_name, contents=prompt)
     answer = str(getattr(response, "text", "") or "").strip()
     if not answer:
         raise RuntimeError("The assessment AI did not return content. No report was saved.")

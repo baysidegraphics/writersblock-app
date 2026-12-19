@@ -119,12 +119,18 @@ def project_status(namespace):
     if not state.get('current_project_id'):
         title=str(state.get('project_title_input') or title or '').strip()
     total=planned_scenes(snapshot)
-    return {'Project Title':str(title or 'Untitled Project'),
+    model = {'Project Title':str(title or 'Untitled Project'),
             'Writing Format':namespace['get_wbs_format_display_name'](state['active_format_id']),
             'Current Revision':'V-'+str(number) if number else ('Unverified' if state.get('current_project_id') else 'Unsaved'),
             'Saved Word Count':word_text,
             'Completed Scenes':str(summary.scene_count)+' of '+(str(total) if total is not None else '—'),
             'indicator':'Saved' if saved else 'Unsaved'}
+    from core.membership_access import edition
+    from core.membership_policy import MEMBERSHIPS
+    tier=edition(state)
+    if tier:model['Membership']=MEMBERSHIPS[tier].name
+    elif state.get('_wbs_personal_api_launch'):model['Membership']='Edition requires owner review'
+    return model
 
 
 def refresh_project_status(namespace):
@@ -147,5 +153,7 @@ def render_project_status(st,namespace):
     if parent is None:parent=st.sidebar
     with parent.container(key='wbs_sidebar_project_status'):
         view=st.empty()
+        from core.personal_api import personal_api_controls
+        personal_api_controls(st)
     namespace.setdefault('_wbs_project_status_views',[]).append(view)
     return refresh_project_status(namespace)

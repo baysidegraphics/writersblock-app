@@ -1,4 +1,5 @@
 """Six-stage coaching adapter for extension formats; original Quill code is untouched."""
+from core.writer_credit_runtime import generate_content as credit_generate, action_scope
 from copy import deepcopy
 from types import SimpleNamespace
 from quill.wbs_quill_runtime_bridge import QuillRuntimeBridge
@@ -62,7 +63,7 @@ class ReadOnlyBackendAgent:
         prompt=('You are Quill. Answer the author about the active writing project. Follow the supplied format instructions. '
                 'Offer proposals only; never claim to save, edit, verify external facts, navigate or implement clickable output. '
                 'For biography do not invent facts, dates, citations or quotations.\\nPROJECT CONTEXT:\\n'+json.dumps(metadata,ensure_ascii=False,default=str)+'\\nAUTHOR QUESTION:\\n'+str(request))
-        response=client.models.generate_content(model=model,contents=prompt)
+        response=credit_generate(client.models, wbs_action='quill',model=model,contents=prompt)
         text=str(getattr(response,'text','') or '')
         if not text.strip():raise ValueError('Quill returned no response.')
         return {'text':text}

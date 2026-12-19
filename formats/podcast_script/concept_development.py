@@ -1,4 +1,5 @@
 """podcast_script: concept development. Existing engine and widget contracts retained."""
+from core.writer_credit_runtime import generate_content as credit_generate, action_scope
 from core.starting_storyline_preview import source_option_label
 from core.concept_sections import render_word_count
 
@@ -218,12 +219,13 @@ def render(context):
                         prompt = f"You are Quill, writing an original STORY CONCEPT that a writer can edit. Write 100–180 words for {format_name}. Deliver a vivid, self-contained account of WHAT HAPPENS: name the protagonist, establish the situation, show the inciting event, describe concrete choices and consequences, and end with a plausible change or unresolved question. Write paragraphs of story-facing prose, not a lesson, evaluation, outline, creative brief, or discussion of theme. Keep it at concept/synopsis length, not a finished manuscript. Respect relevant development requirements without calling attention to these requirements. NEVER use meta-commentary such as 'this story explores', 'the central idea', 'the narrative should', 'the story will', 'from a first-person perspective', 'the writer', or 'the reader'. Do not add a heading. Begin immediately with the character or unfolding event.\n\nGENERATION DIRECTION: {creative_direction}\n\nDEVELOPMENT SETUP:\n{development_context}\nTone: {st.session_state.get('tone_style', '')}\nDialogue: {get_dialogue_style_display()}\nFormat guidance: {st.session_state.get('quill_format_instructions', '')}"
                         try:
                             with st.spinner('Quill is preparing a starting concept...'):
-                                suggestion = client.models.generate_content(model=model_name, contents=prompt)
-                                concept = str(getattr(suggestion, 'text', '') or '').strip()
-                                if concept and wbs_concept_contains_editorial_commentary(concept):
-                                    rewrite_prompt = f"Rewrite the following draft as a STORY SYNOPSIS, not commentary about a story. Keep its protagonist, events, conflict, and outcome intact, but express them only as things that happen in the fictional world. Use 100–180 words of fluent prose. Remove references to themes, writing, narrative structure, the reader, genre, viewpoint, and any phrases beginning 'this story', 'the central idea', or 'the narrative'. Return the revised synopsis only, without a heading.\n\nDRAFT:\n{concept}"
-                                    rewritten = client.models.generate_content(model=model_name, contents=rewrite_prompt)
-                                    concept = str(getattr(rewritten, 'text', '') or '').strip()
+                                with action_scope(client.models, 'concept'):
+                                    suggestion = credit_generate(client.models, wbs_action='concept',model=model_name, contents=prompt)
+                                    concept = str(getattr(suggestion, 'text', '') or '').strip()
+                                    if concept and wbs_concept_contains_editorial_commentary(concept):
+                                        rewrite_prompt = f"Rewrite the following draft as a STORY SYNOPSIS, not commentary about a story. Keep its protagonist, events, conflict, and outcome intact, but express them only as things that happen in the fictional world. Use 100–180 words of fluent prose. Remove references to themes, writing, narrative structure, the reader, genre, viewpoint, and any phrases beginning 'this story', 'the central idea', or 'the narrative'. Return the revised synopsis only, without a heading.\n\nDRAFT:\n{concept}"
+                                        rewritten = credit_generate(client.models, wbs_action='concept',model=model_name, contents=rewrite_prompt)
+                                        concept = str(getattr(rewritten, 'text', '') or '').strip()
                             if not concept or not ai_output_is_usable(concept) or wbs_concept_contains_editorial_commentary(concept):
                                 st.error('Quill could not produce a clean story concept. Please try again.')
                             else:

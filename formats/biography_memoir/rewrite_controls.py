@@ -1,4 +1,5 @@
 """Biography-only chapter proposals. Acceptance edits a buffer; SAVE owns persistence."""
+from core.writer_credit_runtime import generate_content as credit_generate, action_scope
 from collections import Counter
 from copy import deepcopy
 import hashlib
@@ -134,7 +135,7 @@ def generate(backend, text, records, settings):
     client, model = getattr(backend, 'client', None), getattr(backend, 'model_name', None)
     if client is None or not model:
         raise ProposalError('The writing service is unavailable. Your chapter has not been changed.')
-    response = client.models.generate_content(model=model, contents=request,
+    response = credit_generate(client.models, wbs_action='rewrite_unit',model=model, contents=request,
                                                config={'response_mime_type': 'application/json'})
     for candidate in getattr(response, 'candidates', None) or []:
         reason = getattr(candidate, 'finish_reason', None)

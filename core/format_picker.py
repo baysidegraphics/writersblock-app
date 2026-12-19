@@ -62,12 +62,13 @@ export default function(component) {
             option.setAttribute('role', 'option');
             option.setAttribute('aria-selected', String(item.id === data.current));
             option.textContent = item.label;
+            option.disabled = Boolean(item.disabled);
             option.onclick = () => {
                 menu.hidePopover();
                 button.focus();
                 setTriggerValue('selected', {value: item.id, from: data.current});
             };
-            options.push(option);
+            if (!item.disabled) options.push(option);
             section.append(option);
         }
         menu.append(section);
@@ -123,6 +124,8 @@ _picker = streamlit.components.v2.component(
 
 def select(st, current, *, key, label='Writing Format', label_visibility='visible'):
     """Render grouped choices without changing format adaptation or persistence."""
+    from core.membership_access import edition
+    trial=edition(st.session_state)=='trial'
     labels = {fmt: name for _, entries in GROUPS for fmt, name in entries}
     if current not in labels:
         # Historical hidden formats retain the native compatibility selector.
@@ -136,12 +139,12 @@ def select(st, current, *, key, label='Writing Format', label_visibility='visibl
     result = _picker(
         key=component_key, height=70,
         data={'current': current, 'menuId': component_key + '_menu',
-              'groups': [{'title': title, 'items': [{'id': fmt, 'label': name} for fmt, name in items]}
+              'groups': [{'title': title, 'items': [{'id': fmt, 'label': name,'disabled':trial and fmt!='short_story'} for fmt, name in items]}
                          for title, items in GROUPS]},
         on_selected_change=lambda: None,
     )
     event = result.selected
-    if isinstance(event, dict) and event.get('from') == current and event.get('value') in labels:
+    if isinstance(event, dict) and event.get('from') == current and event.get('value') in labels and (not trial or event.get('value')=='short_story'):
         chosen = event['value']
         st.session_state[key] = chosen
         return chosen

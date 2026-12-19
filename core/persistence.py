@@ -112,6 +112,14 @@ class OwnedQuery:
         return chained
 
     def execute(self):
+        if not (self.boundary._checkpoint_state or {}).get('_wbs_personal_api_launch') or self.operation!='insert':
+            return self._execute_owned()
+        from core.membership_access import saving_lock,persistence_quota
+        with saving_lock(self.owner):
+            persistence_quota(self.boundary,self.table_name,self.operation,self.payload)
+            return self._execute_owned()
+
+    def _execute_owned(self):
         if self.boundary._checked_owner() != self.owner:
             raise OwnershipError("Owner changed during query")
         # Existing format helpers remain unchanged. Their exact-row checkpoint

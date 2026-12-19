@@ -2,6 +2,7 @@
 
 No Stage 5 mutation, database migration, manuscript edits or automatic AI retry.
 """
+from core.writer_credit_runtime import generate_content as credit_generate, action_scope
 from datetime import datetime,timezone
 import json
 from core.editorial_scoring import (review_packet,digest,evaluate,prompt,serialize,archive,HISTORY)
@@ -64,7 +65,7 @@ def run(context):
     from core.publisher_context import preflight,NO_RETRY
     capacity=preflight(backend,request)
     try:
-        response=backend.client.models.generate_content(model=capacity['resolved_model'],contents=request,
+        response=credit_generate(backend.client.models, wbs_action='editorial_assessment',model=capacity['resolved_model'],contents=request,
             config={'response_mime_type':'application/json','temperature':0,
                     'max_output_tokens':capacity['output_budget'],'http_options':NO_RETRY})
         candidates=getattr(response,'candidates',None) or []

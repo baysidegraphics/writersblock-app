@@ -1,4 +1,5 @@
 """YouTube Stage 3: one working script buffer and existing cursor/image services."""
+from core.writer_credit_runtime import generate_content as credit_generate, action_scope
 from copy import deepcopy
 from hashlib import sha256
 import json,re
@@ -88,7 +89,7 @@ def tools(context,unit,key):
                     instruction=('Revise the selected YouTube Shorts script. Return finished script text only, preserving author content, dialogue and cues unless requested. Keep planning instructions out of the script.' if scope=='Selected Segment' else 'Revise the STORY OUTLINE only. Preserve every [BEAT N] heading and all existing field tags. Return the complete revised outline, without commentary.')
                     instruction+='\nPreserve the project target video duration: '+(duration or 'Use the existing project duration requirements.')+'\nKeep all narration, dialogue, visual directions, on-screen text, timing information and production cues appropriate to the saved project requirements.'
                     if preserve:instruction+='\nPreserve the existing message, factual claims and key content. Do not omit, contradict or invent key information.'
-                    response=client.models.generate_content(model=model,contents=instruction+'\nMode: '+mode+'\nLength: '+length+'\nDialogue / Narration Treatment: '+str(rule)+'\nAuthor direction: '+direction+'\nProject development requirements: '+json.dumps(development,ensure_ascii=False)+'\nApproved direction: '+str(s.get('chosen_option_text') or '')+'\nSOURCE:\n'+source)
+                    response=credit_generate(client.models, wbs_action='rewrite_unit',model=model,contents=instruction+'\nMode: '+mode+'\nLength: '+length+'\nDialogue / Narration Treatment: '+str(rule)+'\nAuthor direction: '+direction+'\nProject development requirements: '+json.dumps(development,ensure_ascii=False)+'\nApproved direction: '+str(s.get('chosen_option_text') or '')+'\nSOURCE:\n'+source)
                     proposal=str(getattr(response,'text','') or '')
                     if not proposal.strip():raise ValueError('The writing service returned no usable text. Original retained.')
                 if scope=='Full Storyline Outline':

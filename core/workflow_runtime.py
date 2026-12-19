@@ -89,6 +89,8 @@ def execute_format_workflow(format_id, name, namespace):
     context['_wbs_rendered_workflow']=name
     from core.format_presentation import presentation
     presentation(context,format_id,name)
+    from core.writer_credit_runtime import stage_estimates
+    stage_estimates(context['st'],name)
     from core.structure_ui import project_header
     final_view=name=='final_manuscript' or (name=='editorial_review' and context['st'].session_state.get('export_view'))
     project_header(context,show=not (format_id=='novel_prose_novella' and (name in {'plot_architecture','scene_scripting','publisher_assessment','final_manuscript'} or (name=='editorial_review' and not final_view))))
@@ -162,6 +164,13 @@ def run_workflow(name, namespace):
     from core.project_state import active_format_id
     from core.registry import get_format
     fmt = active_format_id(namespace["st"].session_state)
+    from core.membership_access import stage_allowed,stage_number
+    state=namespace['st'].session_state
+    number=stage_number(name,state.get('export_view'))
+    if name=='editorial_review' and state.get('export_view'):number=6
+    if number and not stage_allowed(state,number):
+        namespace['st'].warning('This stage is outside your membership. Your saved work is preserved; return to an eligible stage or upgrade.')
+        return
     try:
         context=format_context(fmt,namespace)
         from core.image_library import navigation,render as render_library
@@ -170,6 +179,8 @@ def run_workflow(name, namespace):
             from core.editorial_profiles import PROFILES
             if fmt in PROFILES:
                 from core.editorial_workspace import render
+                from core.writer_credit_runtime import stage_estimates
+                stage_estimates(context['st'],'editorial_review')
                 return render(context)
         return get_format(fmt).run_workflow(name, namespace)
     finally:
