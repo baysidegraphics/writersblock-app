@@ -20,6 +20,8 @@ def render(st, auth, context):
         '<strong>WritersBlock Studios</strong><em>…because “Now what?” is not a plot!</em>'
         '</div></div>', unsafe_allow_html=True,
     )
+    from core.resource_navigation import render_login_resources
+    render_login_resources(st)
     route = str(st.query_params.get('access', '')).strip().lower()
     if route in {'login', 'trial'} and st.session_state.get('_wbs_login_entry_route') != route:
         st.session_state['access_mode_choice'] = (

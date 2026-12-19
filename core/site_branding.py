@@ -16,10 +16,14 @@ def render_site_header(st, *, show_opening=False):
         if show_opening:
             st.markdown(OPENING_NOTICE, unsafe_allow_html=True)
 
-    # Navigation belongs to the authenticated workspace, never the login page.
+    # Full workspace navigation; login uses its own pre-use resource subset.
     navigation = ((assets / "short_story" / "header-navigation.html").read_text(encoding="utf-8")
                   if st.session_state.get("licensed_mode") or st.session_state.get("demo_mode") else "")
     st.markdown(navigation + '<span class="wbs-master-theme" data-format="' + str(st.session_state.get("active_format_id") or "") + '" style="display:none"></span>', unsafe_allow_html=True)
+
+    if navigation:
+        from core.resource_navigation import render_popup_support
+        render_popup_support(st)
 
 def render_sidebar_api_notice(st):
     st.markdown('A personal Google Gemini API key is required before AI use for Trial, Developer and Studio. '
