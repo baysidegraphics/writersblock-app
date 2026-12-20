@@ -38,6 +38,16 @@ for _format_presentation_name in ('core.format_services', 'core.project_basics')
     if (_format_presentation_module is not None
             and getattr(_format_presentation_module, 'GROUPED_FORMAT_PICKER_VERSION', None) != 96):
         _reload_format_presentation(_format_presentation_module)
+# Refresh only concept screens still holding the superseded premise tooltip.
+# No session state, authentication or saved-project data is reset.
+for _wbs_screen_name, _wbs_screen_module in tuple(sys.modules.items()):
+    if (_wbs_screen_name.startswith('formats.')
+            and _wbs_screen_name.endswith('.concept_development')):
+        _wbs_screen_render = getattr(_wbs_screen_module, 'render', None)
+        _wbs_screen_code = getattr(_wbs_screen_render, '__code__', None)
+        if (_wbs_screen_code is not None and
+                "The author's story blueprint. Used with Central Conflict and Subplots to develop Plot A, B and C." in _wbs_screen_code.co_consts):
+            _reload_format_presentation(_wbs_screen_module)
 import json
 import html
 import urllib.request
