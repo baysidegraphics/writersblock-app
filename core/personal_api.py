@@ -135,10 +135,12 @@ def personal_api_controls(st):
             'Manual writing and eligible project saving do not require a key.'
         )
         st.markdown(
-            '<style>.st-key-wbs_activate_personal_api button {'
-            'background-color:#c62828 !important;color:#fff !important;border:1px solid #c62828 !important;}'
-            '.st-key-wbs_activate_personal_api button:hover {'
-            'background-color:#a51f1f !important;border-color:#a51f1f !important;}</style>',
+            '<style>section[data-testid="stSidebar"] .st-key-wbs_activate_personal_api button[kind] {'
+            'background:#c62828 !important;color:#fff !important;border:1px solid #c62828 !important;}'
+            'section[data-testid="stSidebar"] .st-key-wbs_activate_personal_api button[kind]:hover {'
+            'background:#a51f1f !important;border-color:#a51f1f !important;}'
+            'section[data-testid="stSidebar"] .st-key-wbs_activate_personal_api button[kind] p {'
+            'color:#fff !important;}</style>',
             unsafe_allow_html=True,
         )
         with st.form('wbs_personal_api_'+owner):
