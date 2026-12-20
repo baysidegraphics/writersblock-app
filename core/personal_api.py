@@ -149,7 +149,7 @@ def personal_api_controls(st):
             unsafe_allow_html=True,
         )
         with st.form('wbs_personal_api_'+owner):
-            key=st.text_input('Personal Google Gemini API key',type='password',key=widget)
+            key=st.text_input('Enter Your API Key',type='password',key=widget)
             consent=st.checkbox('I authorize Gemini requests using my key and accept any Google usage charges.',value=False)
             with st.container(key='wbs_api_activation_action'):
                 use=st.form_submit_button('Activate My API Key',type='secondary' if configured else 'primary',key='wbs_activate_personal_api')
