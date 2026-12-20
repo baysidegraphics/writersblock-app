@@ -159,13 +159,17 @@ def personal_api_controls(st):
             'justify-content:center !important;text-align:center !important;}'
             ':is(.st-key-wbs_api_activation_action,.st-key-wbs_api_removal_action) button * {'
             'text-align:center !important;justify-content:center !important;}'
-            '.wbs-api-key-entry-label {text-align:center !important;width:100% !important;}'
+            '.st-key-wbs_api_key_field [data-testid="stWidgetLabel"],'
+            '.st-key-wbs_api_key_field [data-testid="stWidgetLabel"] > span,'
+            '.st-key-wbs_api_key_field [data-testid="stWidgetLabel"] [data-testid="stMarkdownContainer"] {'
+            'width:100% !important;justify-content:center !important;text-align:center !important;}'
+            '.st-key-wbs_api_key_field [data-testid="stWidgetLabel"] p {text-align:center !important;}'
             '}</style>',
             unsafe_allow_html=True,
         )
         with st.form('wbs_personal_api_'+owner):
-            st.markdown('<div class="wbs-api-key-entry-label">Enter Your API Key</div>',unsafe_allow_html=True)
-            key=st.text_input('Enter Your API Key',type='password',key=widget,label_visibility='collapsed')
+            with st.container(key='wbs_api_key_field'):
+                key=st.text_input('Enter Your API Key',type='password',key=widget)
             consent=st.checkbox('I authorize Gemini requests using my key and accept any Google usage charges.',value=False)
             with st.container(key='wbs_api_activation_action'):
                 use=st.form_submit_button('Activate My API Key',type='secondary' if configured else 'primary',key='wbs_activate_personal_api')
