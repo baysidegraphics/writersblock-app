@@ -9,7 +9,8 @@ def active_revision(namespace):
     revision=manuscript or str(state.get('_wbs_active_saved_session_row_id') or state.get('_wbs_loaded_saved_session_id') or '')
     kind='manuscript_version' if manuscript else 'project_session'
     if not project or not revision:return None
-    for item in namespace['get_saved_projects_versions_dropdown_items']():
+    from core.navigation_display import read
+    for item in read(namespace,'saved_list',namespace['get_saved_projects_versions_dropdown_items']):
         row=item.get('row') or {}
         if (item.get('type')==kind and str(row.get('id') or '')==revision
                 and str(row.get('project_id') or '')==project):
@@ -95,7 +96,8 @@ def project_status(namespace):
     from core.word_count import read_saved_content
     row=None;verified=False;word_text='0';source='No saved revision'
     try:
-        row,snapshot,content=read_saved_content(namespace)
+        from core.navigation_display import read
+        row,snapshot,content=read(namespace,'saved_status',lambda:read_saved_content(namespace))
         if row is not None:
             number=active_revision(namespace) or row['version_number'];word_text=f'{content.words:,}';source=content.source;verified=True
         else:

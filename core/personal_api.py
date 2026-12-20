@@ -117,7 +117,10 @@ class PersonalModels:
 
 def personal_api_controls(st):
     state=st.session_state
-    owner=str(state['_wbs_auth_controller'].require_owner())
+    owner=str(state['_wbs_auth_controller'].owner_id or '')
+    if not owner:
+        st.info('Sign in to configure your personal API key.')
+        return
     widget='_wbs_personal_key_input_'+owner
     if state.pop('_wbs_clear_personal_key_input',False):state.pop(widget,None)
     with st.expander('Personal API Key Setup',expanded=False):

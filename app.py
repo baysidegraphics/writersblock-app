@@ -145,6 +145,8 @@ def _wbs_saved_list_once(function):
 def _observe_saved_project_rows(table, operation, rows, owner):
     if operation!='select':
         _wbs_render_read_cache.clear()
+        from core.navigation_display import invalidate
+        invalidate(st.session_state)
 
     if observe_saved_rows(st.session_state, table, operation, rows, owner):
         refresh_scene_total_views(globals())
@@ -7315,6 +7317,9 @@ def wbs_clear_new_project_ui_state():
     st.session_state.pop("_wbs_loaded_quill_concept", None)
 
 def _wbs_project_choice_changed():
+    if st.session_state.get("wbs_project_choice") == "Load Saved Project":
+        from core.navigation_display import invalidate
+        invalidate(st.session_state)
     if st.session_state.get("wbs_project_choice") == "Start New Project":
         st.session_state["_wbs_project_start_requested"] = True
         st.session_state["_wbs_project_management_open"] = False
@@ -7436,7 +7441,10 @@ with _wbs_sidebar_action_host.container(key="wbs_sidebar_action_group"):
 
     # Preserve the existing center-title revision hint using the exact active row.
     from sidebar.project_status import active_revision
-    _saved_status_items = get_saved_projects_versions_dropdown_items() if (st.session_state.get("licensed_mode") or trial_saving(st.session_state)) else []
+    from core.navigation_display import read as _wbs_display_read
+    _needs_saved_list = not _wbs_master_sidebar or st.session_state.get("wbs_project_choice") == "Load Saved Project"
+    _saved_status_items = (_wbs_display_read(globals(), 'saved_list', get_saved_projects_versions_dropdown_items)
+                           if _needs_saved_list and (st.session_state.get("licensed_mode") or trial_saving(st.session_state)) else [])
     if trial_saving(st.session_state):
         _trial_items=[]
         for _item in _saved_status_items:
@@ -7449,6 +7457,10 @@ with _wbs_sidebar_action_host.container(key="wbs_sidebar_action_group"):
 
     if not _wbs_master_sidebar or st.session_state.get("wbs_project_choice") == "Load Saved Project":
         with (st.container(key='wbs_ss_saved_project_controls') if _wbs_master_sidebar else st.expander("Open Saved Project", expanded=False, key="wbs_reference_saved_projects")):
+            if st.button("Refresh saved list", key="wbs_refresh_saved_project_list", use_container_width=True):
+                from core.navigation_display import invalidate
+                invalidate(st.session_state)
+                st.rerun()
             if st.session_state.get("active_format_id")=="poetry":
                 render_save_as_named_version_control("poetry_sidebar_versions")
             if st.session_state.get("demo_mode") and not trial_saving(st.session_state):
