@@ -8,6 +8,8 @@ _action=ContextVar('wbs_personal_action',default=None)
 
 class PersonalAPIUnavailable(PermissionError):pass
 
+class MissingPersonalAPIKey(PersonalAPIUnavailable):pass
+
 def resolve_membership(auth,overrides=None):
     owner=str(auth.require_owner())
     row=auth.account or {}
@@ -64,13 +66,16 @@ class PersonalClient:
 class PersonalModels:
     def __init__(self,raw,state,auth,owner):
         self.raw,self.state,self.auth,self.owner=raw,state,auth,owner
+    def require_key(self):
+        personal=self.state.get('_wbs_personal_gemini') or {}
+        if (not self.raw or personal.get('owner')!=self.owner or personal.get('consent') is not True or not personal.get('key')):
+            raise MissingPersonalAPIKey('Open Project Management → Personal API Key Setup and configure your personal Google Gemini API key before using AI. No Google request was sent. Manual writing and eligible saving remain available.')
     def authorize(self,action=None):
+        # Reject a missing local key before any remote account/provider checks.
+        self.require_key()
         from core.membership_access import require_action
         owner=str(self.auth.require_owner())
         if owner!=self.owner:raise PersonalAPIUnavailable('Account changed. Configure your personal API key for the current account.')
-        personal=self.state.get('_wbs_personal_gemini') or {}
-        if not self.raw or personal.get('owner')!=owner or personal.get('consent') is not True:
-            raise PersonalAPIUnavailable('Configure your personal Google Gemini API key in Project Management → Personal API Key Setup before using AI. Google usage charges apply.')
         row=self.auth.account or {}
         record=self.state.get('_wbs_launch_membership') or {}
         tier='trial' if self.state.get('demo_mode') else str(row.get('plan_tier') or '').strip().lower()

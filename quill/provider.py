@@ -4,12 +4,24 @@ import time
 class ProviderFailure(RuntimeError):
     def __init__(self,category,status=None,diagnostics=None):
         self.category=category;self.status=status;self.diagnostics=diagnostics or {}
-        super().__init__('Quill writing service: '+category+(' (HTTP '+str(status)+')' if status else '')+'. Your saved writing is unchanged; no automatic retry was made.')
+        if category=='PERSONAL_API_KEY_REQUIRED':
+            message='Open Project Management → Personal API Key Setup and configure your personal Google Gemini API key before using AI. No Google request was sent. Your writing is unchanged.'
+        else:
+            message='Quill writing service: '+category+(' (HTTP '+str(status)+')' if status else '')+'. Your saved writing is unchanged; no automatic retry was made.'
+        super().__init__(message)
 
 def request(state,question):
     from .modular_context import ai_prompt,scope,fingerprint
     backend=state.get('_wbs_quill_test_backend') if state.get('_wbs_quill_test_mode') else state.get('backend');client=getattr(backend,'client',None);model=getattr(backend,'model_name',None)
     if client is None or not model:raise ProviderFailure('UNAVAILABLE')
+    # This local preflight runs before context construction, imports, usage
+    # bookkeeping or provider calls. Normal paid-key authorization still runs
+    # at dispatch; deterministic help remains available without a key.
+    from core.personal_api import PersonalModels,MissingPersonalAPIKey
+    if isinstance(client.models,PersonalModels):
+        try:client.models.require_key()
+        except MissingPersonalAPIKey:raise ProviderFailure('PERSONAL_API_KEY_REQUIRED') from None
+
     request_scope=scope(state);request_hash=fingerprint(state)
     import hashlib
     from uuid import uuid4

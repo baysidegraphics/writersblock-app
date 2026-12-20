@@ -125,8 +125,27 @@ from core.persistence import OwnedClient
 from core.saved_scene_state import observe_saved_rows
 from sidebar.summary import refresh_scene_total_views
 _wbs_scene_total_views = []
+# Private to this Streamlit execution, never shared across sessions/reruns.
+_wbs_render_read_cache = {}
+
+def _wbs_saved_list_once(function):
+    from functools import wraps
+    from copy import deepcopy
+    @wraps(function)
+    def read(*args, **kwargs):
+        owner=str(get_current_user_id() or '')
+        key=(function.__name__,owner,args,tuple(sorted(kwargs.items())))
+        if not owner:return function(*args,**kwargs)
+        if key not in _wbs_render_read_cache:
+            _wbs_render_read_cache[key]=deepcopy(function(*args,**kwargs))
+        return deepcopy(_wbs_render_read_cache[key])
+    return read
+
 
 def _observe_saved_project_rows(table, operation, rows, owner):
+    if operation!='select':
+        _wbs_render_read_cache.clear()
+
     if observe_saved_rows(st.session_state, table, operation, rows, owner):
         refresh_scene_total_views(globals())
 
@@ -2240,6 +2259,7 @@ def ensure_project_title_loaded():
     return False
 
 
+@_wbs_saved_list_once
 def get_all_manuscript_versions_for_user():
     user_id = get_current_user_id()
 
@@ -5674,6 +5694,7 @@ def full_date_label(dt_value=None):
     return f"{dt.month:02d}/{dt.day:02d}/{dt.year}"
 
 
+@_wbs_saved_list_once
 def get_saved_project_sessions_for_dropdown():
     user_id = get_current_user_id()
 
@@ -5695,6 +5716,7 @@ def get_saved_project_sessions_for_dropdown():
 
 
 # WBS_SIDEBAR_DRAFT_FINAL_LABELS_2026_09_08
+@_wbs_saved_list_once
 def get_saved_projects_versions_dropdown_items():
     """List all saved entries, grouped by project, most recently saved first.
 
