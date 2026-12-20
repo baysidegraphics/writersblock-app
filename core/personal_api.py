@@ -151,4 +151,12 @@ def personal_api_controls(st):
             state['_wbs_clear_personal_key_input']=True
             st.rerun()
         configured=(state.get('_wbs_personal_gemini') or {}).get('owner')==owner
-        st.caption('Personal key configured for this session.' if configured else 'Personal key required before AI use. Manual work and eligible saving remain available.')
+        if configured:
+            st.markdown(
+                '<div role="status" style="color:#86efac;border:1px solid #fff;border-radius:6px;'
+                'padding:10px 12px;margin-top:8px;font-weight:600;">'
+                '✓ Personal API key configured — ready to use Quill for this session.</div>',
+                unsafe_allow_html=True,
+            )
+        else:
+            st.caption('Personal key required before AI use. Manual work and eligible saving remain available.')
