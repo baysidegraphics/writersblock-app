@@ -3,6 +3,7 @@ from html import escape
 
 GROUPS = (
     ('ABOUT WBS & MEMBERSHIP', (
+        ('The WBS Writing Philosophy', 'writing-philosophy.html'),
         ('WritersBlock Quick Overview', 'writersblock-quick-overview.html'),
         ('7-Day Free Trial Guide', 'trial-guide.html'),
         ('Trial vs Full Version', 'trial-vs-full-version.html'),
