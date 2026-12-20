@@ -2978,8 +2978,8 @@ if "project_integrity_source_signature" not in st.session_state:
 if "project_integrity_status" not in st.session_state:
     st.session_state.project_integrity_status = ""
 
-if "show_saved_version_manager" not in st.session_state:
-    st.session_state.show_saved_version_manager = False
+# The removed sidebar manager must not reopen from an older browser session.
+st.session_state.show_saved_version_manager = False
 
 if "project_saved_notice" not in st.session_state:
     st.session_state.project_saved_notice = False
@@ -8336,19 +8336,7 @@ with _wbs_reference_status_group:
     if st.session_state.pop("_wbs_concept_recovered_for_review", False):
         st.info("Concept setup was restored from an earlier save of this same project. Review it before saving.")
 
-    if st.session_state.get("demo_mode"):
-        if st.button("📚 Saved Version Manager 🔒", key="sidebar_saved_version_manager_trial", use_container_width=True, type="secondary"):
-            full_version_only_notice("Saved Versions")
-    elif can_use_safety and (can_navigate_to_guardrail or (
-        st.session_state.get('_wbs_version_manager_returnpoint',{}).get('owner') == str(get_current_user_id() or '')
-        and st.session_state.get('_wbs_version_manager_returnpoint',{}).get('project') == str(st.session_state.get('current_project_id') or '')
-        and bool(st.session_state.get('_wbs_version_manager_returnpoint'))
-    )):
-        if st.button("📚 Saved Version Manager", key="sidebar_saved_version_manager_shortcut", use_container_width=True, type="secondary"):
-            st.session_state.show_saved_version_manager = True
-            st.rerun()
-    else:
-        st.button("🔒 Saved Version Manager", key="sidebar_saved_version_manager_locked", disabled=True, use_container_width=True, type="secondary")
+
 
 
 # ==========================================
