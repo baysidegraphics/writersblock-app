@@ -128,15 +128,23 @@ def personal_api_controls(st):
     widget='_wbs_personal_key_input_'+owner
     if state.pop('_wbs_clear_personal_key_input',False):state.pop(widget,None)
     with st.expander('Personal API Key Setup',expanded=False):
-        st.markdown('**AI access:** Trial, Developer and Studio require a personal Google Gemini API key before using Quill or other AI functions. '
-                    'Manual writing and eligible project saving do not require a key.\n\n'
-                    '**Setup:** Follow [Google API Key Setup]('+API_GUIDE+'), then enter your key below and authorize its use. '
-                    'Google usage charges and quotas apply separately from your WBS membership.\n\n'
-                    'Your key is held in server memory for this signed-in session; it is not saved in your manuscript or shared with other accounts.')
+        st.markdown(
+            'To use Quill or other AI features, [get a Google Gemini API key]('+API_GUIDE+') or use your existing Gemini key. '
+            'Paste the full key into the box below, check the authorization box, then select **Activate My API Key**.\n\n'
+            'Google usage charges apply separately from your WBS membership. Your key is held only for this signed-in session. '
+            'Manual writing and eligible project saving do not require a key.'
+        )
+        st.markdown(
+            '<style>.st-key-wbs_activate_personal_api button {'
+            'background-color:#c62828 !important;color:#fff !important;border:1px solid #c62828 !important;}'
+            '.st-key-wbs_activate_personal_api button:hover {'
+            'background-color:#a51f1f !important;border-color:#a51f1f !important;}</style>',
+            unsafe_allow_html=True,
+        )
         with st.form('wbs_personal_api_'+owner):
             key=st.text_input('Personal Google Gemini API key',type='password',key=widget)
             consent=st.checkbox('I authorize Gemini requests using my key and accept any Google usage charges.',value=False)
-            use=st.form_submit_button('Use My Personal API Key')
+            use=st.form_submit_button('Activate My API Key',type='primary',key='wbs_activate_personal_api')
             remove=st.form_submit_button('Remove My API Key')
         if use:
             key=str(key or '').strip()
@@ -155,7 +163,7 @@ def personal_api_controls(st):
             st.markdown(
                 '<div role="status" style="color:#86efac;border:1px solid #fff;border-radius:6px;'
                 'padding:10px 12px;margin-top:8px;font-weight:600;">'
-                '✓ Personal API key configured — ready to use Quill for this session.</div>',
+                '✓ API key activated — ready to use Quill for this session.</div>',
                 unsafe_allow_html=True,
             )
         else:
