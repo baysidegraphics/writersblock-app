@@ -138,22 +138,39 @@ def personal_api_controls(st):
         activation_background='#262730' if configured else '#c62828'
         activation_border='#4b4d55' if configured else '#c62828'
         activation_hover='#34363e' if configured else '#a51f1f'
+        # Important rules in a named layer outrank the shared theme's unlayered
+        # important rules, including its deliberately high-specificity selectors.
         st.markdown(
-            '<style>div.st-key-wbs_api_activation_action div[data-testid="stFormSubmitButton"] button {'
+            '<style>@layer wbs_api_controls {'
+            '.st-key-wbs_api_activation_action button {'
             'background:'+activation_background+' !important;background-image:none !important;'
             'color:#fff !important;border:1px solid '+activation_border+' !important;}'
-            'div.st-key-wbs_api_activation_action div[data-testid="stFormSubmitButton"] button:hover {'
+            '.st-key-wbs_api_activation_action button:hover {'
             'background:'+activation_hover+' !important;}'
-            'div.st-key-wbs_api_activation_action div[data-testid="stFormSubmitButton"] button * {'
-            'color:#fff !important;}</style>',
+            '.st-key-wbs_api_activation_action button * {'
+            'color:#fff !important;-webkit-text-fill-color:#fff !important;}'
+            ':is(.st-key-wbs_api_activation_action,.st-key-wbs_api_removal_action) {'
+            'align-items:center !important;}'
+            ':is(.st-key-wbs_api_activation_action,.st-key-wbs_api_removal_action) '
+            '[data-testid="stFormSubmitButton"] {'
+            'display:flex !important;justify-content:center !important;width:100% !important;}'
+            ':is(.st-key-wbs_api_activation_action,.st-key-wbs_api_removal_action) button {'
+            'margin-left:auto !important;margin-right:auto !important;'
+            'justify-content:center !important;text-align:center !important;}'
+            ':is(.st-key-wbs_api_activation_action,.st-key-wbs_api_removal_action) button * {'
+            'text-align:center !important;justify-content:center !important;}'
+            '.wbs-api-key-entry-label {text-align:center !important;width:100% !important;}'
+            '}</style>',
             unsafe_allow_html=True,
         )
         with st.form('wbs_personal_api_'+owner):
-            key=st.text_input('Enter Your API Key',type='password',key=widget)
+            st.markdown('<div class="wbs-api-key-entry-label">Enter Your API Key</div>',unsafe_allow_html=True)
+            key=st.text_input('Enter Your API Key',type='password',key=widget,label_visibility='collapsed')
             consent=st.checkbox('I authorize Gemini requests using my key and accept any Google usage charges.',value=False)
             with st.container(key='wbs_api_activation_action'):
                 use=st.form_submit_button('Activate My API Key',type='secondary' if configured else 'primary',key='wbs_activate_personal_api')
-            remove=st.form_submit_button('Remove My API Key')
+            with st.container(key='wbs_api_removal_action'):
+                remove=st.form_submit_button('Remove My API Key')
         if use:
             key=str(key or '').strip()
             if not consent or len(key)<20 or any(ord(c)<33 or ord(c)>126 for c in key) or any(c in key for c in ('"',"'")):
