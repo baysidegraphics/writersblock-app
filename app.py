@@ -20,6 +20,8 @@ from core.writer_credit_runtime import generate_content as credit_generate, acti
 # WBS_DIALOGUE_REWRITE_2026_09_07
 # Writing-only build: story, script, and manuscript development.
 import streamlit as st
+from core.performance_trace import begin as _wbs_timing_begin, mark as _wbs_timing_mark
+_wbs_timing_begin()
 from core.site_branding import render_site_header, render_sidebar_api_notice
 if 'active_format_id' not in st.session_state:
     st.session_state['active_format_id']='short_story'
@@ -159,6 +161,7 @@ except AuthenticationError as _wbs_auth_configuration_error:
 from core.browser_activation import restore_browser_activation
 restore_browser_activation(st, _wbs_auth)
 supabase = _wbs_auth.owned_client(_observe_saved_project_rows, checkpoint_state=st.session_state)
+_wbs_timing_mark('imports_and_client_setup')
 
 # ==========================================
 # AFFITOR AFFILIATE LEAD ATTRIBUTION
@@ -7089,6 +7092,7 @@ def is_demo_access_valid(user_row: dict):
 
     return True, ""
 
+_wbs_timing_mark('pre_access_setup')
 # Revalidate evaluation access before the rest of the app processes this rerun.
 if not sync_access_state(st.session_state, _wbs_auth, is_license_access_valid, is_demo_access_valid):
     # Keep the approved branded entry separate from the writing workspace.
@@ -7096,10 +7100,12 @@ if not sync_access_state(st.session_state, _wbs_auth, is_license_access_valid, i
     render_login_page(st, _wbs_auth, globals())
     st.stop()
 enforce_evaluation_session()
+_wbs_timing_mark('access_check')
 
 # Personal API use and membership permissions are independent of Writer Credits.
 from core.personal_api import configure as configure_personal_api
-configure_personal_api(st, _wbs_auth)
+configure_personal_api(st, _wbs_auth, access_verified=True)
+_wbs_timing_mark('personal_api_setup')
 
 # ==========================================
 # WBS PROGRAM / ADD-ON STATE
@@ -8375,6 +8381,7 @@ with _wbs_reference_status_group:
 
 
 # ==========================================
+_wbs_timing_mark('sidebar_and_navigation')
 # PHASE 1: CONCEPT DEVELOPMENT
 # ==========================================
 SPARK_BANK = {

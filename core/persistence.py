@@ -1,3 +1,4 @@
+from core.performance_trace import timed
 """Central database boundary. All writing records are owner scoped."""
 class OwnershipError(PermissionError):
     pass
@@ -49,6 +50,7 @@ class OwnedClient:
         self._authorize = authorize
         self._checkpoint_state = checkpoint_state
 
+    @timed('owned_authorization')
     def _checked_owner(self):
         if self._authorize is not None:
             verified = require_owner_id(self._authorize())
@@ -59,7 +61,10 @@ class OwnedClient:
     def table(self, name):
         if name not in self.TABLES | {"writersblock_users"}:
             raise OwnershipError("Unapproved database table")
-        return OwnedQuery(self, name, self._checked_owner())
+        # Constructing a query makes no database request. Capture its owner
+        # locally; _execute_owned still performs the unchanged live access
+        # check and rejects owner changes before touching the database.
+        return OwnedQuery(self, name, require_owner_id(self._owner_provider()))
 
     def save_project_checkpoint(self, project_id, row_id, expected_content, new_content):
         """POST the exact expected text; avoid large manuscript filters in URLs."""
@@ -119,6 +124,7 @@ class OwnedQuery:
             persistence_quota(self.boundary,self.table_name,self.operation,self.payload)
             return self._execute_owned()
 
+    @timed('owned_query_total')
     def _execute_owned(self):
         if self.boundary._checked_owner() != self.owner:
             raise OwnershipError("Owner changed during query")

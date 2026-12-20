@@ -190,6 +190,8 @@ def run_workflow(name, namespace):
         if namespace.get('_wbs_project_status_views'):
             from sidebar.project_status import refresh_project_status
             refresh_project_status(namespace)
+        from core.performance_trace import finish
+        finish(namespace)
 
 
 # Compose the shared toolbar around every format-owned renderer, including

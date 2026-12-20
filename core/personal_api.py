@@ -10,10 +10,12 @@ class PersonalAPIUnavailable(PermissionError):pass
 
 class MissingPersonalAPIKey(PersonalAPIUnavailable):pass
 
-def resolve_membership(auth,overrides=None):
-    owner=str(auth.require_owner())
+def resolve_membership(auth,overrides=None,*,access_verified=False):
+    # Only the application startup path passes this after sync_access_state
+    # has just performed its live account check in the same execution.
+    owner=str(auth.owner_id or '') if access_verified else str(auth.require_owner())
     row=auth.account or {}
-    if str(row.get('id',''))!=owner:
+    if not owner or str(row.get('id',''))!=owner:
         raise PersonalAPIUnavailable('Account identity could not be verified.')
     # Existing licensing/purchase row is returned by the unchanged authenticated
     # account RPC. Never trust query parameters, saved projects or payment amounts.
@@ -25,13 +27,13 @@ def resolve_membership(auth,overrides=None):
         return owner,override,'owner-approved legacy exception'
     return owner,None,'legacy edition requires owner review'
 
-def configure(st,auth,client_factory=None):
+def configure(st,auth,client_factory=None,*,access_verified=False):
     state=st.session_state
     state['_wbs_personal_api_launch']=True
     state['_wbs_credits_enabled']=False
     for name in ('_wbs_credit_balance','_wbs_credit_balance_owner','_wbs_credit_ledger','_wbs_quill_credit_manager'):
         state.pop(name,None)
-    owner,tier,source=resolve_membership(auth,st.secrets.get('wbs_membership_overrides',{}))
+    owner,tier,source=resolve_membership(auth,st.secrets.get('wbs_membership_overrides',{}),access_verified=access_verified)
     if state.get('demo_mode'):
         tier,source='trial','existing verified Trial'
     state['_wbs_launch_membership']={'owner':owner,'edition':tier,'source':source}
@@ -102,16 +104,18 @@ class PersonalModels:
         finally:_action.reset(token)
     def generate_content(self,*,wbs_action=None,**kwargs):
         if not wbs_action:raise PersonalAPIUnavailable('This AI action is not registered. No request was sent.')
-        self.authorize(wbs_action)
         packet=_action.get()
         if packet is None:
             with self.action_scope(wbs_action):return self.generate_content(wbs_action=wbs_action,**kwargs)
+        from core.performance_trace import span
+        with span('ai_authorization'):self.authorize(wbs_action)
         if packet['owner']!=self.owner or packet['action']!=wbs_action:
             raise PersonalAPIUnavailable('AI request differs from the selected action.')
         if packet['calls']>=(2 if wbs_action=='concept' else 1):
             raise PersonalAPIUnavailable('This action has used its request allowance. No automatic retry was sent.')
         packet['calls']+=1
-        try:return self.raw.generate_content(**kwargs)
+        try:
+            with span('google_response'):return self.raw.generate_content(**kwargs)
         except Exception:
             raise PersonalAPIUnavailable('Google Gemini could not complete this request. Review your personal key, API access, billing and quota. No WBS-funded fallback or automatic retry was made; saved work is unchanged.') from None
 
