@@ -109,7 +109,7 @@ def _legacy_render(context):
             if _wbs_premise_widget_key not in st.session_state or not _wbs_premise_editable:
                 st.session_state[_wbs_premise_widget_key] = _wbs_premise_current
             if _wbs_premise_editable:
-                _wbs_premise_text = st.text_area('Story Premise:', height=210, key=_wbs_premise_widget_key, disabled=not _wbs_premise_editable, help="The author's story blueprint. Used with Central Conflict and Subplots to develop Plot A, B and C.")
+                _wbs_premise_text = st.text_area('Story Premise:', height=210, key=_wbs_premise_widget_key, disabled=not _wbs_premise_editable, help="The author's story blueprint. Used with Central Conflict and Subplots to develop Plot Architecture.")
                 if _wbs_premise_editable:
                     st.session_state.story_seed = _wbs_premise_text
                     _wbs_premise_words = count_words(_wbs_premise_text)
