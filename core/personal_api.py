@@ -127,6 +127,7 @@ def personal_api_controls(st):
         return
     widget='_wbs_personal_key_input_'+owner
     if state.pop('_wbs_clear_personal_key_input',False):state.pop(widget,None)
+    configured=(state.get('_wbs_personal_gemini') or {}).get('owner')==owner
     with st.expander('Personal API Key Setup',expanded=False):
         st.markdown(
             'To use Quill or other AI features, [get a Google Gemini API key]('+API_GUIDE+') or use your existing Gemini key. '
@@ -134,19 +135,24 @@ def personal_api_controls(st):
             'Google usage charges apply separately from your WBS membership. Your key is held only for this signed-in session. '
             'Manual writing and eligible project saving do not require a key.'
         )
+        activation_background='#262730' if configured else '#c62828'
+        activation_border='#4b4d55' if configured else '#c62828'
+        activation_hover='#34363e' if configured else '#a51f1f'
         st.markdown(
-            '<style>section[data-testid="stSidebar"] .st-key-wbs_activate_personal_api button[kind] {'
-            'background:#c62828 !important;color:#fff !important;border:1px solid #c62828 !important;}'
-            'section[data-testid="stSidebar"] .st-key-wbs_activate_personal_api button[kind]:hover {'
-            'background:#a51f1f !important;border-color:#a51f1f !important;}'
-            'section[data-testid="stSidebar"] .st-key-wbs_activate_personal_api button[kind] p {'
+            '<style>div.st-key-wbs_api_activation_action div[data-testid="stFormSubmitButton"] button {'
+            'background:'+activation_background+' !important;background-image:none !important;'
+            'color:#fff !important;border:1px solid '+activation_border+' !important;}'
+            'div.st-key-wbs_api_activation_action div[data-testid="stFormSubmitButton"] button:hover {'
+            'background:'+activation_hover+' !important;}'
+            'div.st-key-wbs_api_activation_action div[data-testid="stFormSubmitButton"] button * {'
             'color:#fff !important;}</style>',
             unsafe_allow_html=True,
         )
         with st.form('wbs_personal_api_'+owner):
             key=st.text_input('Personal Google Gemini API key',type='password',key=widget)
             consent=st.checkbox('I authorize Gemini requests using my key and accept any Google usage charges.',value=False)
-            use=st.form_submit_button('Activate My API Key',type='primary',key='wbs_activate_personal_api')
+            with st.container(key='wbs_api_activation_action'):
+                use=st.form_submit_button('Activate My API Key',type='secondary' if configured else 'primary',key='wbs_activate_personal_api')
             remove=st.form_submit_button('Remove My API Key')
         if use:
             key=str(key or '').strip()
