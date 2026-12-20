@@ -7104,7 +7104,13 @@ _wbs_timing_mark('access_check')
 
 # Personal API use and membership permissions are independent of Writer Credits.
 from core.personal_api import configure as configure_personal_api
-configure_personal_api(st, _wbs_auth, access_verified=True)
+# Warm Streamlit workers may retain the previous helper signature after a
+# source update. Use its original validated path until the new helper loads.
+from inspect import signature as _wbs_api_signature
+if 'access_verified' in _wbs_api_signature(configure_personal_api).parameters:
+    configure_personal_api(st, _wbs_auth, access_verified=True)
+else:
+    configure_personal_api(st, _wbs_auth)
 _wbs_timing_mark('personal_api_setup')
 
 # ==========================================
