@@ -70,7 +70,7 @@ class PersonalModels:
         if owner!=self.owner:raise PersonalAPIUnavailable('Account changed. Configure your personal API key for the current account.')
         personal=self.state.get('_wbs_personal_gemini') or {}
         if not self.raw or personal.get('owner')!=owner or personal.get('consent') is not True:
-            raise PersonalAPIUnavailable('Configure your personal Google Gemini API key in Project Status → Personal API Key Setup before using AI. Google usage charges apply.')
+            raise PersonalAPIUnavailable('Configure your personal Google Gemini API key in Project Management → Personal API Key Setup before using AI. Google usage charges apply.')
         row=self.auth.account or {}
         record=self.state.get('_wbs_launch_membership') or {}
         tier='trial' if self.state.get('demo_mode') else str(row.get('plan_tier') or '').strip().lower()
@@ -116,10 +116,11 @@ def personal_api_controls(st):
     widget='_wbs_personal_key_input_'+owner
     if state.pop('_wbs_clear_personal_key_input',False):state.pop(widget,None)
     with st.expander('Personal API Key Setup',expanded=False):
-        st.markdown('Trial, Developer and Studio each require your personal Google Gemini API key before AI use. '
-                    'Google bills usage separately under its applicable rates and quotas. '
-                    '[Setup instructions]('+API_GUIDE+'). Your key remains in server memory for this signed-in session; '
-                    'it is not saved in your manuscript or shared with other accounts.')
+        st.markdown('**AI access:** Trial, Developer and Studio require a personal Google Gemini API key before using Quill or other AI functions. '
+                    'Manual writing and eligible project saving do not require a key.\n\n'
+                    '**Setup:** Follow [Google API Key Setup]('+API_GUIDE+'), then enter your key below and authorize its use. '
+                    'Google usage charges and quotas apply separately from your WBS membership.\n\n'
+                    'Your key is held in server memory for this signed-in session; it is not saved in your manuscript or shared with other accounts.')
         with st.form('wbs_personal_api_'+owner):
             key=st.text_input('Personal Google Gemini API key',type='password',key=widget)
             consent=st.checkbox('I authorize Gemini requests using my key and accept any Google usage charges.',value=False)

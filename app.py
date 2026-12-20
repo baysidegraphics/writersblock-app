@@ -7406,9 +7406,10 @@ with _wbs_sidebar_action_host.container(key="wbs_sidebar_action_group"):
         st.rerun()
 
     if _startup_access_active:
-        render_sidebar_api_notice(st)
+        from core.personal_api import personal_api_controls
+        personal_api_controls(st)
     else:
-        with _wbs_sidebar_access_host.expander("API setup", key="wbs_startup_api_setup", expanded=False):
+        with _wbs_sidebar_access_host.expander("Personal API Key Setup", key="wbs_startup_api_setup", expanded=False):
             render_sidebar_api_notice(st)
 
     # Preserve the existing center-title revision hint using the exact active row.

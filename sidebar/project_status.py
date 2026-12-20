@@ -153,7 +153,5 @@ def render_project_status(st,namespace):
     if parent is None:parent=st.sidebar
     with parent.container(key='wbs_sidebar_project_status'):
         view=st.empty()
-        from core.personal_api import personal_api_controls
-        personal_api_controls(st)
     namespace.setdefault('_wbs_project_status_views',[]).append(view)
     return refresh_project_status(namespace)
