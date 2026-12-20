@@ -37,6 +37,14 @@ STYLE='''<style>
 .wbs-login-resource-navigation a{display:block;color:#f5f5f5!important;text-decoration:none;padding:9px 10px;font:400 14px/1.4 "Segoe UI",Arial,sans-serif;}
 .wbs-login-resource-navigation a:hover{background:#303236;}
 @media(max-width:800px){.wbs-login-resource-navigation{top:90px;right:20px;}}
+
+/* Full header hit targets; keep decorative layers below native links. */
+html body:has(.wbs-master-theme[data-format]):has(.wbs-master-theme[data-format]):has(.wbs-master-theme[data-format]):has(.wbs-master-theme[data-format]) .wbs-header-navigation{z-index:2000000!important;pointer-events:auto!important;}
+html body:has(.wbs-master-theme[data-format]):has(.wbs-master-theme[data-format]):has(.wbs-master-theme[data-format]):has(.wbs-master-theme[data-format]) [data-testid=stElementContainer]:has(> [data-testid=stMarkdown] .wbs-header-navigation){z-index:2000000!important;pointer-events:none!important;}
+html body:has(.wbs-master-theme[data-format]):has(.wbs-master-theme[data-format]):has(.wbs-master-theme[data-format]):has(.wbs-master-theme[data-format]) .wbs-header-navigation :is(a,summary){min-height:44px!important;min-width:44px!important;padding:12px 14px!important;box-sizing:border-box!important;pointer-events:auto!important;touch-action:manipulation;}
+html body:has(.wbs-master-theme[data-format]):has(.wbs-master-theme[data-format]):has(.wbs-master-theme[data-format]):has(.wbs-master-theme[data-format]) .wbs-header-navigation :is(a,summary)>*{pointer-events:none!important;}
+.wbs-login-resource-navigation summary{min-height:44px;min-width:44px;padding:12px 14px;box-sizing:border-box;touch-action:manipulation;}
+:is(.st-key-wbs_quill_collapse_v32,.st-key-wbs_quill_collapse_v34,.st-key-wbs_quill_open_v32) button{min-width:40px!important;min-height:40px!important;margin-left:0!important;margin-right:auto!important;touch-action:manipulation;}
 </style>'''
 
 # A trusted click opens a compact independent window. No Streamlit callback,

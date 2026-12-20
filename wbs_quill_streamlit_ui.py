@@ -1178,8 +1178,8 @@ Quill can discuss and suggest freely, but **you decide what becomes part of the 
                 )
 
         # Collapse control remains available.
-        collapse_space, collapse_button = st.columns(
-            [3.63, 1.87],
+        collapse_button, collapse_space = st.columns(
+            [1.87, 3.63],
             vertical_alignment="center",
         )
         with collapse_button:

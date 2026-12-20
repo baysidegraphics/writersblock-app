@@ -631,17 +631,17 @@ def render_quill_studio_coach(*, agent: Any=None, bridge: Optional[QuillRuntimeB
     with quill_col:
         if collapsed:
             st.markdown('<div class="wbs-quill-v18-collapsed-marker"></div>', unsafe_allow_html=True)
-            _render_quill_logo(st, width=58)
-            st.markdown('<div class="wbs-quill-v18-collapse-title">QUILL</div>', unsafe_allow_html=True)
             if st.button('<', key='wbs_quill_open_v32', help='Open Quill', use_container_width=False):
                 state[COLLAPSED_KEY] = False
                 st.rerun()
+            _render_quill_logo(st, width=58)
+            st.markdown('<div class="wbs-quill-v18-collapse-title">QUILL</div>', unsafe_allow_html=True)
             return None
         st.markdown('<div class="wbs-quill-v18-marker"></div>', unsafe_allow_html=True)
         if state.get('_wbs_quill_test_mode'):
             from quill.test_connection import render as render_test_connection
             render_test_connection(st, state)
-        header_reference, header_toggle = st.columns([5, 1], gap='small', vertical_alignment='center')
+        header_toggle, header_reference = st.columns([1, 5], gap='small', vertical_alignment='center')
         with header_reference:
             if hasattr(st, 'popover'):
                 with st.popover('WHAT CAN QUILL DO?', use_container_width=True):
