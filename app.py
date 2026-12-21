@@ -7351,6 +7351,13 @@ def _wbs_project_choice_changed():
 
 
 with _wbs_sidebar_action_host.container(key="wbs_sidebar_action_group"):
+    if _startup_access_active or getattr(st.session_state.get('_wbs_auth_controller'), 'owner_id', None):
+        # Account guidance and key setup precede project selection.
+        from core.personal_api import personal_api_controls
+        personal_api_controls(st)
+    else:
+        with _wbs_sidebar_access_host.expander("Personal API Key Setup", key="wbs_startup_api_setup", expanded=False):
+            render_sidebar_api_notice(st)
     if _wbs_master_sidebar:
         st.radio("Project action", ["Start New Project", "Load Saved Project"],
                  index=None, key="wbs_project_choice", label_visibility="collapsed",
@@ -7455,15 +7462,6 @@ with _wbs_sidebar_action_host.container(key="wbs_sidebar_action_group"):
         st.session_state.rewrite_preview_id = 0
         st.session_state.rewrite_target_length = "Keep Current Length"
         st.rerun()
-
-    if _startup_access_active or getattr(st.session_state.get('_wbs_auth_controller'), 'owner_id', None):
-        # Key setup is available to a signed-in owner independently of credit/access status.
-        # Existing membership and Trial expiry checks still gate every writing/AI action.
-        from core.personal_api import personal_api_controls
-        personal_api_controls(st)
-    else:
-        with _wbs_sidebar_access_host.expander("Personal API Key Setup", key="wbs_startup_api_setup", expanded=False):
-            render_sidebar_api_notice(st)
 
     # Preserve the existing center-title revision hint using the exact active row.
     from sidebar.project_status import active_revision

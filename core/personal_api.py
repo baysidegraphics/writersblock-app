@@ -127,10 +127,22 @@ def personal_api_controls(st):
         st.info('Sign in to configure your personal API key.')
         return
     trial_funded=state.get('_wbs_credits_enabled') and state.get('demo_mode')
+    from core.membership_access import edition
+    tier=edition(state)
+    title={'trial':'Writer Credits / API Key Setup',
+           'developer':'Developer / API Key Setup',
+           'studio':'Studio / API Key Setup'}.get(tier,'Personal API Key Setup')
     widget='_wbs_personal_key_input_'+owner
     if state.pop('_wbs_clear_personal_key_input',False):state.pop(widget,None)
     configured=(state.get('_wbs_personal_gemini') or {}).get('owner')==owner
-    with st.expander('Writer Credits / API Key Setup' if trial_funded else 'Personal API Key Setup',expanded=False):
+    with st.expander(title,expanded=False):
+        if tier in ('developer','studio'):
+            access='access confirmed' if state.get('licensed_mode') else 'membership; active access needs verification'
+            benefits=('All 11 formats, Stages 1–4, 5 active projects and 5 retained revisions.'
+                      if tier=='developer' else
+                      'All 11 formats and all 6 stages, with no membership project or revision cap.')
+            st.markdown('**'+tier.title()+' Edition '+access+'.** '+benefits+
+                        ' **Your personal Gemini API key is required for AI use.**')
         if trial_funded:
             from core.resource_navigation import TRIAL_NOTICE
             st.markdown(TRIAL_NOTICE)
