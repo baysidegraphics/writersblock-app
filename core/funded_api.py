@@ -76,6 +76,8 @@ class FundedModels:
 
     def generate_content(self,*,wbs_action=None,**kwargs):
         if not wbs_action:raise CreditServiceError('UNREGISTERED_ACTION')
+        if not self.state.get('demo_mode'):
+            return self.personal.generate_content(wbs_action=wbs_action,**kwargs)
         packet=_group.get()
         if packet is None:
             with self.credit_action(wbs_action):return self.generate_content(wbs_action=wbs_action,**kwargs)
@@ -116,8 +118,13 @@ class FundedClient(PersonalClient):
 
 def configure(st,auth):
     state=st.session_state;backend=state['backend'];active=st.secrets.get('WBS_WRITER_CREDITS_ENABLED',False) is True
-    if not active:
+    membership=state.get('_wbs_launch_membership') or {}
+    trial=state.get('demo_mode') and membership.get('owner')==str(auth.owner_id) and membership.get('edition')=='trial'
+    if not active or not trial:
         if isinstance(backend.client,FundedClient):backend.client=backend.client.personal_client
+        state['_wbs_credits_enabled']=False
+        for name in ('_wbs_credit_balance','_wbs_credit_balance_owner','_wbs_credit_balance_time'):
+            state.pop(name,None)
         return
     state['_wbs_credits_enabled']=True
     existing=backend.client
