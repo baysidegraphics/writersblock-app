@@ -134,22 +134,29 @@ def personal_api_controls(st):
     if state.pop('_wbs_clear_personal_key_input',False):state.pop(widget,None)
     configured=(state.get('_wbs_personal_gemini') or {}).get('owner')==owner
     with st.expander(title,expanded=False):
-        if tier in ('developer','studio'):
-            access='access confirmed' if state.get('licensed_mode') else 'membership; active access needs verification'
-            benefits=('All 11 formats, Stages 1–4, 5 active projects and 5 retained revisions.'
-                      if tier=='developer' else
-                      'All 11 formats and all 6 stages, with no membership project or revision cap.')
-            st.markdown('**'+tier.title()+' Edition '+access+'.** '+benefits+
-                        ' **Your personal Gemini API key is required for AI use.**')
-        if trial_funded:
-            from core.resource_navigation import TRIAL_NOTICE
-            st.markdown(TRIAL_NOTICE)
         st.markdown(
-            ('' if trial_funded else '[Get a Gemini API key]('+API_GUIDE+') or use your existing key. ')+
-            'Enter your key below. '
-            'Authorize its use, then select **Activate My API Key**. '
-            'Google charges apply separately; your key is held for this session only.'
+            '<style>@layer wbs_membership_guidance {'
+            '.st-key-wbs_membership_intro :is(p,li,a,strong,b) {'
+            'font-size:13px !important;font-weight:400 !important;line-height:1.45 !important;}'
+            '}</style>',unsafe_allow_html=True,
         )
+        with st.container(key='wbs_membership_intro'):
+            if tier in ('developer','studio'):
+                access='access confirmed' if state.get('licensed_mode') else 'membership; active access needs verification'
+                benefits=('All 11 formats, Stages 1–4, 5 active projects and 5 retained revisions.'
+                          if tier=='developer' else
+                          'All 11 formats and all 6 stages, with no membership project or revision cap.')
+                st.markdown(tier.title()+' Edition '+access+'. '+benefits+
+                            ' Your personal Gemini API key is required for AI use.')
+            if trial_funded:
+                from core.resource_navigation import TRIAL_NOTICE
+                st.markdown(TRIAL_NOTICE)
+            st.markdown(
+                ('' if trial_funded else '[Get a Gemini API key]('+API_GUIDE+') or use your existing key. ')+
+                'Enter your key below. '
+                'Authorize its use, then select Activate My API Key. '
+                'Google charges apply separately; your key is held for this session only.'
+            )
         activation_background='#262730' if configured else '#c62828'
         activation_border='#4b4d55' if configured else '#c62828'
         activation_hover='#34363e' if configured else '#a51f1f'
