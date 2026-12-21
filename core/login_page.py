@@ -30,13 +30,6 @@ def render(st, auth, context):
         st.session_state['_wbs_login_entry_route'] = route
     if st.session_state.get('access_mode_choice') is None:
         st.session_state['access_mode_choice'] = 'Licensed User Email'
-    with st.container(key='wbs_login_account'):
-        st.markdown(
-            '<div class="wbs-login-title">Login to Your Account</div>'
-            '<div class="wbs-login-description">Sign in to continue your writing journey.</div>',
-            unsafe_allow_html=True,
-        )
-        render_auth_access(st, auth, context, login_page=True)
     with st.container(key='wbs_login_registration'):
         st.markdown('<div class="wbs-login-description">New to WritersBlock Studios?</div>', unsafe_allow_html=True)
         from core.personal_api_ui import trial_disclosure
@@ -50,3 +43,10 @@ def render(st, auth, context):
         with paid:
             st.link_button('Paid Registration', 'https://writersblockstudios.com/overview.html#pricing',
                            use_container_width=True)
+    with st.container(key='wbs_login_account'):
+        st.markdown(
+            '<div class="wbs-login-title">Login to Your Account</div>'
+            '<div class="wbs-login-description">Sign in to continue your writing journey.</div>',
+            unsafe_allow_html=True,
+        )
+        render_auth_access(st, auth, context, login_page=True)
