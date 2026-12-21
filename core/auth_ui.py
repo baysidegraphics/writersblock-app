@@ -52,9 +52,11 @@ ACCESS_STYLE='''<style>
 
 def render_trial_notice(st,context,*,active=False):
     """Trial-only explanation; no activation or account changes."""
-    text=('Seven days of Short Story development in Stages 1–3. Save and reopen one project; it is preserved for paid continuation. '
-          'Additional revisions, importing, AI rewrites, editorial/publisher assessments, printing and exports require eligible paid access. '
-          'A personal Google Gemini API key is required before AI use; Google usage charges apply separately.')
+    from core.resource_navigation import TRIAL_NOTICE
+    text=TRIAL_NOTICE if st.secrets.get('WBS_WRITER_CREDITS_ENABLED',False) is True else (
+          'Seven days of Short Story development in Stages 1–3. '
+          '[Limited stages available](https://writersblockstudios.com/trial-guide.html). '
+          'A personal Gemini API key is required for AI use. Upgrade after seven days to continue.')
     message='**7-Day Trial — Limited Access**\n\n'+text
     url=str(context.get('PURCHASE_URL') or '')
     if url.startswith(('https://buy.stripe.com/','https://checkout.stripe.com/')):
