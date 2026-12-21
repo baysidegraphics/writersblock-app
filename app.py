@@ -7121,6 +7121,8 @@ if 'access_verified' in _wbs_api_signature(configure_personal_api).parameters:
     configure_personal_api(st, _wbs_auth, access_verified=True)
 else:
     configure_personal_api(st, _wbs_auth)
+from core.funded_api import configure as configure_funded_api
+configure_funded_api(st, _wbs_auth)
 _wbs_timing_mark('personal_api_setup')
 
 # ==========================================
@@ -7454,7 +7456,9 @@ with _wbs_sidebar_action_host.container(key="wbs_sidebar_action_group"):
         st.session_state.rewrite_target_length = "Keep Current Length"
         st.rerun()
 
-    if _startup_access_active:
+    if _startup_access_active or getattr(st.session_state.get('_wbs_auth_controller'), 'owner_id', None):
+        # Key setup is available to a signed-in owner independently of credit/access status.
+        # Existing membership and Trial expiry checks still gate every writing/AI action.
         from core.personal_api import personal_api_controls
         personal_api_controls(st)
     else:

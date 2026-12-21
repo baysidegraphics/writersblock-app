@@ -66,7 +66,8 @@ def customer_guidance(state):
     import json
     public={'membership':member.name,'eligible_stages':list(member.stages),
         'saved_project_limit':member.project_limit,'additional_revision_limit':member.revision_limit}
-    return ('All memberships require a personal Google Gemini API key before any AI use; Google usage charges and quotas apply separately. '
+    funding=('Trial includes 25, Developer 150 and Studio 300 one-time Writer Credits. No personal API key is required while included credits suffice. All tiers require a personal key only when included credits cannot cover an AI action; Google bills personal use separately. Trial personal-key use stays within its seven-day expiry and existing Trial permissions; after seven days an upgrade is required. ' if state.get('_wbs_credits_enabled') else 'All memberships require a personal Google Gemini API key before any AI use; Google usage charges and quotas apply separately. ')
+    return (funding+
         'Manual work and eligible saving/reopening do not require an API key. '
         'Trial: Short Story only, Stages 1–3, save/reopen one project; no additional revisions, importing, AI rewrites, assessments, printing or exports. Preserve saved work for paid continuation. '
         'Developer: all 11 formats, Stages 1–4, five active projects and five retained revisions; eligible working-draft output. '

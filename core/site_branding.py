@@ -26,6 +26,9 @@ def render_site_header(st, *, show_opening=False):
         render_popup_support(st)
 
 def render_sidebar_api_notice(st):
+    if st.secrets.get('WBS_WRITER_CREDITS_ENABLED',False) is True:
+        st.markdown('Trial includes 25, Developer 150 and Studio 300 Writer Credits. No personal API key is needed while included credits cover an AI action. All tiers can continue eligible AI use with a personal key when credits are insufficient. Trial access still ends after seven days, when an upgrade is required. [API setup instructions](https://writersblockstudios.com/google-api-key-setup.html).')
+        return
     st.markdown('A personal Google Gemini API key is required before AI use for Trial, Developer and Studio. '
                 '[API setup instructions](https://writersblockstudios.com/google-api-key-setup.html). '
                 'Google usage charges apply separately.')

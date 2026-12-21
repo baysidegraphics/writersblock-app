@@ -4,7 +4,9 @@ import time
 class ProviderFailure(RuntimeError):
     def __init__(self,category,status=None,diagnostics=None):
         self.category=category;self.status=status;self.diagnostics=diagnostics or {}
-        if category=='PERSONAL_API_KEY_REQUIRED':
+        if category in ('TRIAL_CREDITS_EXHAUSTED','CREDIT_UNAVAILABLE'):
+            message=('Your remaining Trial credits cannot cover this action. Activate your personal Gemini key to continue eligible AI use within the remaining Trial period. After seven days, upgrade to Developer or Studio.' if category=='TRIAL_CREDITS_EXHAUSTED' else 'Writer Credit authorization is unavailable. No automatic retry was sent; your writing is unchanged.')
+        elif category=='PERSONAL_API_KEY_REQUIRED':
             message='Open Project Management → Personal API Key Setup and configure your personal Google Gemini API key before using AI. No Google request was sent. Your writing is unchanged.'
         else:
             message='Quill writing service: '+category+(' (HTTP '+str(status)+')' if status else '')+'. Your saved writing is unchanged; no automatic retry was made.'
@@ -62,6 +64,9 @@ def request(state,question):
         try:status=int(status)
         except (TypeError,ValueError):status=None
         category=exc.category if isinstance(exc,ProviderFailure) else 'AUTHENTICATION' if status in (401,403) else 'QUOTA_OR_RATE_LIMIT' if status==429 else 'BAD_REQUEST' if status==400 else 'PROVIDER_ERROR' if status else 'CONNECTION_OR_PROVIDER_ERROR'
+        from core.wbs_writer_credits import CreditServiceError
+        if isinstance(exc,CreditServiceError):
+            category=exc.code if exc.code in ('PERSONAL_API_KEY_REQUIRED','TRIAL_CREDITS_EXHAUSTED') else 'CREDIT_UNAVAILABLE'
         diagnostics={}
         try:
             from .provider_errors import safe_error_summary

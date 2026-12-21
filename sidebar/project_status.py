@@ -132,6 +132,12 @@ def project_status(namespace):
     tier=edition(state)
     if tier:model['Membership']=MEMBERSHIPS[tier].name
     elif state.get('_wbs_personal_api_launch'):model['Membership']='Edition requires owner review'
+    if state.get('_wbs_credits_enabled'):
+        from core.funded_api import status_fields,low_credit_notice
+        if tier:model['Membership']={'trial':'Trial','developer':'Developer','studio':'Studio'}[tier]
+        model.update(status_fields(state))
+        notice=low_credit_notice(state)
+        if notice:model['Writer Credit Notice']=notice
     return model
 
 
@@ -141,6 +147,9 @@ def refresh_project_status(namespace):
     for key,value in model.items():
         if key=='indicator':continue
         displayed=escape(value)
+        if key=='Writer Credit Notice':
+            from core.personal_api import API_GUIDE
+            displayed+=' <a style="white-space:nowrap" href="'+escape(API_GUIDE,quote=True)+'" target="_blank" rel="noopener noreferrer">Gemini API Key Setup ↗</a>'
         if key=='Saved Word Count':
             displayed='<span title="Exact saved revision: '+escape(namespace.get('_wbs_saved_count_source',''),quote=True)+'">'+displayed+'</span>'
         parts.append('<div style="margin:.2rem 0"><strong>'+escape(key)+':</strong> '+displayed+'</div>')

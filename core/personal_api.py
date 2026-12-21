@@ -31,8 +31,9 @@ def configure(st,auth,client_factory=None,*,access_verified=False):
     state=st.session_state
     state['_wbs_personal_api_launch']=True
     state['_wbs_credits_enabled']=False
-    for name in ('_wbs_credit_balance','_wbs_credit_balance_owner','_wbs_credit_ledger','_wbs_quill_credit_manager'):
-        state.pop(name,None)
+    if st.secrets.get('WBS_WRITER_CREDITS_ENABLED',False) is not True:
+        for name in ('_wbs_credit_balance','_wbs_credit_balance_owner','_wbs_credit_ledger','_wbs_quill_credit_manager'):
+            state.pop(name,None)
     owner,tier,source=resolve_membership(auth,st.secrets.get('wbs_membership_overrides',{}),access_verified=access_verified)
     if state.get('demo_mode'):
         tier,source='trial','existing verified Trial'
@@ -125,12 +126,17 @@ def personal_api_controls(st):
     if not owner:
         st.info('Sign in to configure your personal API key.')
         return
+    trial_funded=state.get('_wbs_credits_enabled') and state.get('demo_mode')
     widget='_wbs_personal_key_input_'+owner
     if state.pop('_wbs_clear_personal_key_input',False):state.pop(widget,None)
     configured=(state.get('_wbs_personal_gemini') or {}).get('owner')==owner
-    with st.expander('Personal API Key Setup',expanded=False):
+    with st.expander('Writer Credits / API Key Setup' if trial_funded else 'Personal API Key Setup',expanded=False):
+        if trial_funded:
+            st.markdown('Your Trial includes **25 one-time Writer Credits** for Short Story development and Quill in Stages 1–3. **No personal key is needed while included credits cover the action.** Your own key can continue eligible AI use within the remaining Trial period. After seven days, upgrade to Developer or Studio; a key does not extend the Trial.')
+        if state.get('_wbs_credits_enabled'):
+            st.markdown('Included Writer Credits are used first. A personal Gemini API key is required **only when the included credits cannot cover an AI action**. You can set up or replace your key here at any time, regardless of credit balance. Activating a key does not extend an expired Trial or change membership permissions. Google bills personal-key use separately.')
         st.markdown(
-            'To use Quill or other AI features, [get a Google Gemini API key]('+API_GUIDE+') or use your existing Gemini key. '
+            ('When needed, ' if state.get('_wbs_credits_enabled') else 'To use Quill or other AI features, ')+ '[get a Google Gemini API key]('+API_GUIDE+') or use your existing Gemini key. '
             'Paste the full key into the box below, check the authorization box, then select **Activate My API Key**.\n\n'
             'Google usage charges apply separately from your WBS membership. Your key is held only for this signed-in session. '
             'Manual writing and eligible project saving do not require a key.'
@@ -192,8 +198,10 @@ def personal_api_controls(st):
             st.markdown(
                 '<div role="status" style="color:#86efac;border:1px solid #fff;border-radius:6px;'
                 'padding:10px 12px;margin-top:8px;font-weight:600;">'
-                '✓ API key activated — ready to use Quill for this session.</div>',
+                '✓ API key configured for this session. Membership access and Trial expiry still apply.</div>',
                 unsafe_allow_html=True,
             )
+        elif state.get('_wbs_credits_enabled'):
+            st.caption('Included Writer Credits are used first. Enter a personal key only when the credits cannot cover an AI action.')
         else:
             st.caption('Personal key required before AI use. Manual work and eligible saving remain available.')
