@@ -7177,6 +7177,7 @@ render_sidebar_controls(st)
 _wbs_sidebar_stage_host = st.sidebar
 _wbs_sidebar_action_host = st.sidebar
 _wbs_sidebar_access_host = st.sidebar
+_wbs_sidebar_api_host = st.sidebar.container(key='wbs_membership_api_setup')
 _wbs_sidebar_status_details = None
 _wbs_master_sidebar = st.session_state.get('active_format_id') in WBS_FORMAT_IDS
 _wbs_sidebar_format_id = st.session_state.get('active_format_id')
@@ -7350,14 +7351,15 @@ def _wbs_project_choice_changed():
         st.session_state["_wbs_project_management_generation"] = int(st.session_state.get("_wbs_project_management_generation", 0)) + 1
 
 
-with _wbs_sidebar_action_host.container(key="wbs_sidebar_action_group"):
+with _wbs_sidebar_api_host:
     if _startup_access_active or getattr(st.session_state.get('_wbs_auth_controller'), 'owner_id', None):
-        # Account guidance and key setup precede project selection.
+        # This reserved sidebar slot appears above Project Management.
         from core.personal_api import personal_api_controls
         personal_api_controls(st)
     else:
-        with _wbs_sidebar_access_host.expander("Personal API Key Setup", key="wbs_startup_api_setup", expanded=False):
+        with st.expander("Credits & API Access", key="wbs_startup_api_setup", expanded=False):
             render_sidebar_api_notice(st)
+with _wbs_sidebar_action_host.container(key="wbs_sidebar_action_group"):
     if _wbs_master_sidebar:
         st.radio("Project action", ["Start New Project", "Load Saved Project"],
                  index=None, key="wbs_project_choice", label_visibility="collapsed",

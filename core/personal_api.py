@@ -72,7 +72,7 @@ class PersonalModels:
     def require_key(self):
         personal=self.state.get('_wbs_personal_gemini') or {}
         if (not self.raw or personal.get('owner')!=self.owner or personal.get('consent') is not True or not personal.get('key')):
-            raise MissingPersonalAPIKey('Open Project Management → Personal API Key Setup and configure your personal Google Gemini API key before using AI. No Google request was sent. Manual writing and eligible saving remain available.')
+            raise MissingPersonalAPIKey('Open Credits & API Access above Project Management and configure your personal Google Gemini API key before using AI. No Google request was sent. Manual writing and eligible saving remain available.')
     def authorize(self,action=None):
         # Reject a missing local key before any remote account/provider checks.
         self.require_key()
@@ -129,9 +129,7 @@ def personal_api_controls(st):
     trial_funded=state.get('_wbs_credits_enabled') and state.get('demo_mode')
     from core.membership_access import edition
     tier=edition(state)
-    title={'trial':'Writer Credits / API Key Setup',
-           'developer':'Developer / API Key Setup',
-           'studio':'Studio / API Key Setup'}.get(tier,'Personal API Key Setup')
+    title='Credits & API Access'
     widget='_wbs_personal_key_input_'+owner
     if state.pop('_wbs_clear_personal_key_input',False):state.pop(widget,None)
     configured=(state.get('_wbs_personal_gemini') or {}).get('owner')==owner

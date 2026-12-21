@@ -28,7 +28,7 @@ Welcome to WritersBlock Studios!
 
 Your **Developer Edition** access is confirmed. Your membership includes all 11 writing formats, Stages 1–4, 5 active projects and 5 retained project revisions, with eligible working-draft output.
 
-Use your own Gemini API key for Quill and other AI features. In Project Management, open **Developer / API Key Setup**, enter your key, authorize its use and select **Activate My API Key**. Google usage charges are separate from your WBS membership. Manual writing and eligible saving do not require a key.
+Use your own Gemini API key for Quill and other AI features. Open **Credits & API Access** above Project Management, enter your key, authorize its use and select **Activate My API Key**. Google usage charges are separate from your WBS membership. Manual writing and eligible saving do not require a key.
 
 [Open WritersBlock Studios](https://writersblock-studios.streamlit.app/?access=login)
 
@@ -44,7 +44,7 @@ Welcome to WritersBlock Studios!
 
 Your **Studio Edition** access is confirmed. Your membership includes all 11 writing formats and all 6 stages, with no membership project or revision cap. Final output remains subject to the application's review and approval requirements.
 
-Use your own Gemini API key for Quill and other AI features. In Project Management, open **Studio / API Key Setup**, enter your key, authorize its use and select **Activate My API Key**. Google usage charges are separate from your WBS membership. Manual writing and eligible saving do not require a key.
+Use your own Gemini API key for Quill and other AI features. Open **Credits & API Access** above Project Management, enter your key, authorize its use and select **Activate My API Key**. Google usage charges are separate from your WBS membership. Manual writing and eligible saving do not require a key.
 
 [Open WritersBlock Studios](https://writersblock-studios.streamlit.app/?access=login)
 

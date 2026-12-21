@@ -1,4 +1,9 @@
 /* Owner-approved shared project sidebar for all writing formats. */
+@ssSidebar .st-key-wbs_membership_api_setup [data-testid=stExpander] > details{background:#141517!important;border:1px solid #20BFFF!important;border-radius:12px!important;}
+@ssSidebar .st-key-wbs_membership_api_setup details > summary{background:transparent!important;border:0!important;padding:12px 10px!important;}
+@ssSidebar .st-key-wbs_membership_api_setup details > summary [data-testid=stMarkdownContainer]{flex:1!important;text-align:center!important;}
+@ssSidebar .st-key-wbs_membership_api_setup details > summary p{font:400 15px/1.3 Arial,sans-serif!important;color:#00AEF0!important;-webkit-text-fill-color:#00AEF0!important;}
+@ssSidebar .st-key-wbs_membership_api_setup [data-testid=stExpanderDetails]{padding:8px 10px 14px!important;}
 @ssSidebar .st-key-wbs_ss_project_management [data-testid=stExpander] > details{background:#141517!important;border:1px solid #20BFFF!important;border-radius:12px!important;}
 @ssSidebar .st-key-wbs_ss_project_management details > summary{background:transparent!important;border:0!important;padding:12px 10px!important;}
 @ssSidebar .st-key-wbs_ss_project_management details > summary [data-testid=stMarkdownContainer]{flex:1!important;text-align:center!important;}
