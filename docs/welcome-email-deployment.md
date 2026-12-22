@@ -1,6 +1,8 @@
 # Recovered Amazon SES welcome delivery
 
-Installed December 21, 2026 after explicit owner approval. Automatic customer delivery remains disabled in the worker flag, private database setting and cron schedule. The single labelled owner-test attempt returned HTTP 503 with its delivery outcome unconfirmed; it is recorded as uncertain and has not been resent. The corrected hosted SMTP transport subsequently authenticated successfully without sending another email. Await owner receipt confirmation and separate activation approval.
+Installed December 21, 2026 after explicit owner approval. Automatic customer delivery remains disabled in the worker flag, private database setting and cron schedule. After the owner reported nonreceipt and explicitly approved a new labelled test on December 22, the corrected worker sent it to dave@baysidegraphics.com; SES accepted it and the function returned HTTP 200. Inbox receipt remains unconfirmed. Await owner receipt confirmation and separate activation approval.
+
+The original uncertain attempt remains in the private test row's `prior_attempts` audit history. Migration `20261222142458_welcome_owner_approved_retry.sql` adds a single-use operator approval flag; the HTTP caller cannot authorize another attempt. The December 22 authorization was consumed and is false again. No customer record or membership was created or changed by either test.
 
 ## Existing setup verified
 
@@ -32,7 +34,7 @@ All three saved DKIM CNAME records match public DNS. The current DMARC policy is
 
 Thirteen tests ran against a disposable, loopback-only PostgreSQL database: new/legacy account separation, all three memberships, paid activation, verified address matching, duplicate suppression, disabled delivery, private grants/RLS, worker authorization, concurrent claims, current access recheck, ambiguous outcomes, registration survival on queue failure and the fixed one-claim owner test. The real Edge handler and SMTP adapter also passed synthetic tests, including test and verification requests while customer sending is disabled. No customer email or production write was performed by these offline tests.
 
-The final hosted worker's SMTP verification returned `smtp_verified=true` and `email_sent=false`. This proves connectivity and authentication, not successful delivery of a welcome message. No queued customer message was sent. Customer, credit-account and ledger row counts remained 15, 6 and 22 during installation. Existing Stripe and credits function source hashes remained unchanged; adding project secrets caused platform function-version increments without source changes.
+The hosted SMTP verification returned `smtp_verified=true` and `email_sent=false`. The separately approved December 22 send returned `result=accepted`; private test state is accepted. This establishes SES acceptance, not inbox delivery. No queued customer message was sent. Customer, credit-account and ledger row counts remained 15, 6 and 22 during installation. Existing Stripe and credits function source hashes remained unchanged; adding project secrets caused platform function-version increments without source changes.
 
 ## Stop and rollback
 
