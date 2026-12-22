@@ -1,6 +1,8 @@
 # Recovered Amazon SES welcome delivery
 
-Installed December 21, 2026 after explicit owner approval. Automatic customer delivery remains disabled in the worker flag, private database setting and cron schedule. After the owner reported nonreceipt and explicitly approved a new labelled test on December 22, the corrected worker sent it to dave@baysidegraphics.com; SES accepted it and the function returned HTTP 200. Inbox receipt remains unconfirmed. Await owner receipt confirmation and separate activation approval.
+Activated December 22, 2026 after the owner confirmed receipt of the labelled test and separately approved activation. The welcome worker flag, private sending setting and once-per-minute cron job are enabled. The activated hosted worker returned HTTP 200 with `pending=false` against an empty queue; this activation check sent no message. Existing customers were not backfilled.
+
+Installed December 21, 2026 after explicit owner approval. The first owner test was uncertain. After the owner reported nonreceipt and explicitly approved a new labelled test on December 22, the corrected worker sent it to dave@baysidegraphics.com; SES accepted it and the owner supplied inbox evidence confirming receipt before activation.
 
 The original uncertain attempt remains in the private test row's `prior_attempts` audit history. Migration `20261222142458_welcome_owner_approved_retry.sql` adds a single-use operator approval flag; the HTTP caller cannot authorize another attempt. The December 22 authorization was consumed and is false again. No customer record or membership was created or changed by either test.
 
