@@ -7164,6 +7164,10 @@ _startup_access_active = bool(
 
 # Account onboarding belongs to the main website, not the writing workspace.
 render_site_header(st, show_opening=False)
+# Planning transfers enter only after the normal authenticated access gate.
+# No persistence or generation is performed by this draft-review path.
+from core.planning_transfer_ui import receive as receive_planning_sheet
+receive_planning_sheet(st, _wbs_auth)
 # Keep native sidebar controls visible without restoring Streamlit sharing chrome.
 from core.sidebar_controls import render as render_sidebar_controls
 render_sidebar_controls(st)

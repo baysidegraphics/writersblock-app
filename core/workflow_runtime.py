@@ -87,6 +87,9 @@ def execute_format_workflow(format_id, name, namespace):
     toolbar_stage=prepare(context,name)
     if toolbar_stage:namespace['_wbs_save_continue_context']=(context,toolbar_stage)
     context['_wbs_rendered_workflow']=name
+    if name=='concept_development':
+        from core.planning_transfer_ui import render_notes as render_planning_notes
+        render_planning_notes(context)
     from core.format_presentation import presentation
     presentation(context,format_id,name)
     from core.writer_credit_runtime import stage_estimates

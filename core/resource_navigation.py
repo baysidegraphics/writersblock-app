@@ -120,6 +120,11 @@ def menu_html(*,prelogin=False):
     return ''.join(parts)
 
 def render_popup_support(st):
+    if st.session_state.get('licensed_mode') or st.session_state.get('demo_mode'):
+        from core.workspace_display import install
+        install(st)
+        st.markdown(STYLE,unsafe_allow_html=True)
+        return
     global _bridge
     import streamlit
     if _bridge is None:
