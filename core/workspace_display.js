@@ -3,7 +3,8 @@ export default function(component) {
  const doc=component.parentElement.ownerDocument,view=doc.defaultView;
  const data=component.data,docs=data.documents;
  const single=view.matchMedia('(max-width:899px), (max-width:1439px) and (orientation:portrait)');
- let panel='create',ticket=0,disposed=false;
+ let panel=doc.documentElement.dataset.wbsWorkspacePanel||'create',ticket=0,disposed=false;
+ if(!['menu','create','quill'].includes(panel))panel='create';
  const owned=new Map();let wanted;
  const columns='[data-testid="stColumn"],[data-testid="column"]';
  function paint(el,prop,value){
@@ -88,10 +89,30 @@ export default function(component) {
   }
   if(q.host){
    for(const ghost of q.ghosts){
-    for(const [k,v] of Object.entries({position:'static',width:'0',minWidth:'0',maxWidth:'0',flex:'0 0 0px',padding:'0',border:'0',overflow:'visible'}))paint(ghost,k.replace(/[A-Z]/g,c=>'-'+c.toLowerCase()),v);
+    for(const [k,v] of Object.entries({position:'static',width:small?'100%':'0',minWidth:'0',maxWidth:small?'100%':'0',flex:small?'1 1 100%':'0 0 0px',padding:'0',border:'0',overflow:'visible'}))paint(ghost,k.replace(/[A-Z]/g,c=>'-'+c.toLowerCase()),v);
    }
    if(q.centre){
     for(const [k,v] of Object.entries({width:'100%',minWidth:'0',maxWidth:'100%',flex:'1 1 0px',display:small&&panel!=='create'?'none':'block'}))paint(q.centre,k.replace(/[A-Z]/g,c=>'-'+c.toLowerCase()),v);
+   }
+   if(small){
+    // Native column wrappers can retain desktop widths/containing blocks on iOS.
+    // Keep both panel paths full width without moving React-owned widgets.
+    for(const target of [q.centre,q.host])for(let p=target?.parentElement;p&&p!==main;p=p.parentElement){
+     paint(p,'min-width','0');paint(p,'max-width','100%');paint(p,'transform','none');paint(p,'contain','none');paint(p,'container-type','normal');
+     if(p.matches(columns)||p.matches('[data-testid="stHorizontalBlock"],[data-testid="stVerticalBlock"]'))paint(p,'width','100%');
+    }
+    q.host.querySelectorAll(':scope > [data-testid="stVerticalBlock"]').forEach(el=>{paint(el,'width','100%');paint(el,'min-width','0');paint(el,'max-width','100%');});
+    if(q.centre){
+     paint(q.centre,'padding-left','0');paint(q.centre,'padding-right','0');
+     q.centre.querySelectorAll('[data-testid="stHorizontalBlock"]').forEach(group=>{
+      if(group.contains(q.host))return;
+      const children=Array.from(group.children).filter(el=>el.matches(columns));
+      if(children.length>1&&group.querySelector('input,textarea,select,[data-testid="stSelectbox"]')){
+       paint(group,'flex-direction','column');paint(group,'gap','12px');
+       for(const child of children){paint(child,'width','100%');paint(child,'min-width','0');paint(child,'max-width','100%');paint(child,'flex','1 1 auto');}
+      }
+     });
+    }
    }
    if(!desktop){
    const values={position:'fixed',top:'112px',bottom:small?'74px':'12px',right:'12px',left:small?'12px':'auto',width:small?'auto':q.collapsed?'44px':'272px',minWidth:'0',maxWidth:small?'calc(100vw - 24px)':q.collapsed?'44px':'272px',height:'auto',maxHeight:small?'calc(100dvh - 190px)':'calc(100dvh - 124px)',overflowY:'auto',overflowX:'hidden',boxSizing:'border-box',zIndex:'100002',display:small&&panel!=='quill'?'none':'block'};
@@ -161,6 +182,7 @@ export default function(component) {
   }
   if(single.matches){
    panel=name;
+   doc.documentElement.dataset.wbsWorkspacePanel=panel;
    if(name==='quill')nativeClick('.st-key-wbs_quill_open_v32 button');
   }else if(name==='menu'){
    const sidebar=doc.querySelector('[data-testid="stSidebar"]');
@@ -172,7 +194,7 @@ export default function(component) {
  };
  nav.addEventListener('click',navClick);
  const routeLink=event=>{
-  if(single.matches&&event.target.closest?.('[data-testid="stSidebarCollapseButton"],.st-key-wbs_quill_collapse_v32')){panel='create';schedule();}
+  if(single.matches&&event.target.closest?.('[data-testid="stSidebarCollapseButton"],.st-key-wbs_quill_collapse_v32,.st-key-wbs_quill_collapse_v34')){panel='create';doc.documentElement.dataset.wbsWorkspacePanel=panel;schedule();}
   const link=event.target.closest&&event.target.closest('a[href]');
   if(!link||event.defaultPrevented||event.button!==0||event.ctrlKey||event.metaKey||event.shiftKey||event.altKey)return;
   let url;try{url=new URL(link.href,doc.baseURI);}catch{return;}
