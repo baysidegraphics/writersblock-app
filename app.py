@@ -7164,6 +7164,8 @@ _startup_access_active = bool(
 
 # Account onboarding belongs to the main website, not the writing workspace.
 render_site_header(st, show_opening=False)
+from core.session_controls import render_workspace_logout
+render_workspace_logout(st, _wbs_auth)
 # Planning transfers enter only after the normal authenticated access gate.
 # No persistence or generation is performed by this draft-review path.
 from core.planning_transfer_ui import receive as receive_planning_sheet
@@ -7301,17 +7303,8 @@ with _wbs_sidebar_access_host.expander(
                 st.error(trial_msg)
 
         if st.button("Switch User / Logout", key="switch_user_logout", use_container_width=True):
-            _wbs_auth.sign_out()
-            st.session_state.clear()
-            st.session_state["_wbs_browser_clear"] = True
-            st.session_state.demo_mode = False
-            st.session_state.licensed_mode = False
-            st.session_state.demo_access_code = ""
-            st.session_state.demo_email = ""
-            st.session_state.demo_user_row = None
-            st.session_state.licensed_user_row = None
-            st.session_state.licensed_email = ""
-            st.session_state.access_success_message = ""
+            from core.session_controls import clear_login
+            clear_login(st, _wbs_auth)
             st.rerun()
 
     else:

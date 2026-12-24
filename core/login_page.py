@@ -50,3 +50,6 @@ def render(st, auth, context):
             unsafe_allow_html=True,
         )
         render_auth_access(st, auth, context, login_page=True)
+        from core.session_controls import clear_login
+        st.button('Clear login / Change email', key='wbs_clear_login',
+                  on_click=lambda: clear_login(st, auth), use_container_width=True)
