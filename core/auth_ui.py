@@ -94,20 +94,22 @@ def render_auth_access(st,auth,context,*,login_page=False):
         with st.form('wbs_access_signin',clear_on_submit=False):
             email=st.text_input('Email for 7-Day Limited Free Trial' if trial else 'Email Used for Writer Edition Purchase',
                 key='trial_email_input' if trial else 'licensed_email_input',placeholder='you@example.com' if trial else None)
-            code=st.text_input('Email verification code',type='default',autocomplete='one-time-code',key='wbs_auth_email_code') if pending else ''
-            label = ('Login Now  →' if pending else 'Send Verification Code') if login_page else ('Start / Resume 7-Day Trial' if trial else 'Activate License')
+            resend=st.form_submit_button('Resend email code' if pending else 'Send Verification Code',use_container_width=True)
+            # A phone may reconnect while its owner switches to their email app.
+            # The provider validates the challenge; local pending state is UX only.
+            code=st.text_input('Email verification code',type='default',autocomplete='one-time-code',key='wbs_auth_email_code')
+            label = 'Login Now  →' if login_page else ('Start / Resume 7-Day Trial' if trial else 'Activate License')
             activate=st.form_submit_button(label,use_container_width=True,key='wbs_reference_activate_license',**({'type':'primary'} if login_page else {}))
-            resend=st.form_submit_button('Resend email code',use_container_width=True) if pending else False
         if activate or resend:
             try:
                 email=auth._registration_email(email)
-                if resend or not pending or pending['email']!=email:
+                if resend:
                     auth.request_email_code(email)
                     st.session_state['_wbs_email_access_pending']={'email':email,'mode':mode,'sent_at':time.monotonic()}
                     _email_notice(st,'Check your email for a verification code.')
                 if not code.strip():
-                    raise AuthenticationError('Enter the verification code sent to your email.')
-                auth.verify_email_code(pending['email'],code)
+                    raise AuthenticationError('Enter the verification code sent to your email, or select Send Verification Code to request one.')
+                auth.verify_email_code(email,code)
                 if trial:
                     auth.start_trial(auth.email)
                 else:
