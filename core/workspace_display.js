@@ -89,7 +89,7 @@ export default function(component) {
   }
   if(q.host){
    for(const ghost of q.ghosts){
-    for(const [k,v] of Object.entries({position:'static',width:small?'100%':'0',minWidth:'0',maxWidth:small?'100%':'0',flex:small?'1 1 100%':'0 0 0px',padding:'0',border:'0',overflow:'visible'}))paint(ghost,k.replace(/[A-Z]/g,c=>'-'+c.toLowerCase()),v);
+    for(const [k,v] of Object.entries({position:'static',width:small?'100%':'0',minWidth:'0',maxWidth:small?'100%':'0',flex:small?'1 1 100%':'0 0 0px',padding:'0',border:'0',overflow:'visible',...(small?{height:'auto',maxHeight:'none',top:'auto'}:{})}))paint(ghost,k.replace(/[A-Z]/g,c=>'-'+c.toLowerCase()),v);
    }
    if(q.centre){
     for(const [k,v] of Object.entries({width:'100%',minWidth:'0',maxWidth:'100%',flex:'1 1 0px',display:small&&panel!=='create'?'none':'block'}))paint(q.centre,k.replace(/[A-Z]/g,c=>'-'+c.toLowerCase()),v);
@@ -115,7 +115,8 @@ export default function(component) {
     }
    }
    if(!desktop){
-   const values={position:'fixed',top:'112px',bottom:small?'74px':'12px',right:'12px',left:small?'12px':'auto',width:small?'auto':q.collapsed?'44px':'272px',minWidth:'0',maxWidth:small?'calc(100vw - 24px)':q.collapsed?'44px':'272px',height:'auto',maxHeight:small?'calc(100dvh - 190px)':'calc(100dvh - 124px)',overflowY:'auto',overflowX:'hidden',boxSizing:'border-box',zIndex:'100002',display:small&&panel!=='quill'?'none':'block'};
+   const phoneHeight=Math.max(220,view.innerHeight-190)+'px';
+   const values={position:small?'relative':'fixed',top:small?'auto':'112px',bottom:small?'auto':'12px',right:small?'auto':'12px',left:'auto',width:small?'100%':q.collapsed?'44px':'272px',minWidth:'0',maxWidth:small?'100%':q.collapsed?'44px':'272px',height:small?phoneHeight:'auto',maxHeight:small?phoneHeight:'calc(100dvh - 124px)',overflowY:'auto',overflowX:'hidden',boxSizing:'border-box',zIndex:'100002',display:small&&panel!=='quill'?'none':'block'};
    for(const [key,value] of Object.entries(values))paint(q.host,key.replace(/[A-Z]/g,c=>'-'+c.toLowerCase()),value);
    paint(q.host,'padding',q.collapsed?'4px':'12px');
    q.host.querySelectorAll('[data-testid="stImage"]').forEach(el=>paint(el,'max-width','100%'));
