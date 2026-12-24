@@ -94,7 +94,8 @@ def render_auth_access(st,auth,context,*,login_page=False):
         with st.form('wbs_access_signin',clear_on_submit=False):
             email=st.text_input('Email for 7-Day Limited Free Trial' if trial else 'Email Used for Writer Edition Purchase',
                 key='trial_email_input' if trial else 'licensed_email_input',placeholder='you@example.com' if trial else None)
-            resend=st.form_submit_button('Resend email code' if pending else 'Send Verification Code',use_container_width=True)
+            resend=st.form_submit_button('Resend email code' if pending else 'Send Verification Code',use_container_width=True,
+                **({'type':'primary'} if login_page and not pending else {}))
             # A phone may reconnect while its owner switches to their email app.
             # The provider validates the challenge; local pending state is UX only.
             code=st.text_input('Email verification code',type='default',autocomplete='one-time-code',key='wbs_auth_email_code')
