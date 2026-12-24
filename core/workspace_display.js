@@ -127,7 +127,12 @@ export default function(component) {
  const navClick=event=>{
   const button=event.target.closest('button[data-panel]');if(!button)return;
   const name=button.dataset.panel;
-  if(name==='resources'){openResource();return;}
+  if(name==='resources'){
+   const menu=doc.querySelector('.wbs-header-resources');
+   if(!single.matches&&menu){menu.open=true;menu.querySelector('summary')?.focus();}
+   else openResource();
+   return;
+  }
   if(single.matches){
    panel=name;
    if(name==='quill')nativeClick('.st-key-wbs_quill_open_v32 button');
@@ -148,7 +153,17 @@ export default function(component) {
   if(!['https://writersblockstudios.com','https://www.writersblockstudios.com'].includes(url.origin))return;
   const key=url.pathname.replace(/^\//,'').replace(/\/$/,'');
   const file=docs[key]?key:docs[key+'.html']?key+'.html':null;
-  if(file){event.preventDefault();openResource(file,url.hash);}
+  if(file){
+   if(single.matches){event.preventDefault();openResource(file,url.hash);return;}
+   // Retain the owner's accepted independent resource windows on wider screens.
+   const width=Math.min(920,Math.max(320,view.innerWidth-48));
+   const height=Math.min(760,Math.max(320,view.innerHeight-48));
+   const popup=view.open('about:blank','_blank',`popup=yes,width=${width},height=${height},resizable=yes,scrollbars=yes`);
+   if(!popup)return; // Preserve the link's normal separate-tab fallback.
+   event.preventDefault();popup.opener=null;
+   const meta=popup.document.createElement('meta');meta.name='referrer';meta.content='no-referrer';popup.document.head.append(meta);
+   url.searchParams.set('wbs_reference','1');popup.location.replace(url.href);
+  }
  };
  doc.addEventListener('click',routeLink,true);
  const frameLoad=()=>{
