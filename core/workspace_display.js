@@ -12,6 +12,7 @@ export default function(component) {
   if(!entries.has(prop))entries.set(prop,{value:el.style.getPropertyValue(prop),priority:el.style.getPropertyPriority(prop),last:''});
   wanted.add(entries.get(prop));entries.get(prop).last=value;
   if(el.style.getPropertyValue(prop)!==value||el.style.getPropertyPriority(prop)!=='important')el.style.setProperty(prop,value,'important');
+  entries.get(prop).last=el.style.getPropertyValue(prop);
  }
  function restore(el,prop,entry){
   if(el.style.getPropertyValue(prop)===entry.last){
@@ -50,13 +51,20 @@ export default function(component) {
   const main=doc.querySelector('[data-testid="stMainBlockContainer"]');
   const q=quillParts();
   if(sidebar){
+   // Streamlit pads the scrolling shell as well as the user-content wrapper.
+   // Remove the duplicate inset so the approved fixed panel width is usable.
+   sidebar.querySelectorAll('[data-testid="stSidebarContent"]').forEach(el=>{
+    paint(el,'padding-left','0');paint(el,'padding-right','0');paint(el,'scrollbar-gutter','auto');
+   });
+   sidebar.querySelectorAll('[data-testid="stSidebarUserContent"]').forEach(el=>{paint(el,'padding-left','8px');paint(el,'padding-right','8px');});
    if(small){
     for(const [k,v] of Object.entries({position:'fixed',top:'100px',bottom:'72px',left:'0',right:'0',width:'100%',minWidth:'0',maxWidth:'100%',height:'auto',marginLeft:'0',transform:'none',zIndex:'100001',display:panel==='menu'?'block':'none'}))paint(sidebar,k.replace(/[A-Z]/g,c=>'-'+c.toLowerCase()),v);
    }else if(sidebar.getAttribute('aria-expanded')!=='false'){
     for(const prop of ['width','min-width','max-width'])paint(sidebar,prop,'272px');
     paint(sidebar,'flex','0 0 272px');
-    sidebar.querySelectorAll('[data-testid="stSidebarUserContent"]').forEach(el=>{paint(el,'padding-left','8px');paint(el,'padding-right','8px');});
    }
+   sidebar.querySelectorAll('.st-key-wbs_reference_stage_navigation').forEach(el=>{paint(el,'padding-left','6px');paint(el,'padding-right','6px');});
+   sidebar.querySelectorAll('[class*="st-key-nav_"] button').forEach(el=>{paint(el,'padding-left','28px');paint(el,'padding-right','4px');});
    if(!small)sidebar.querySelectorAll('[class*="st-key-nav_"] button [data-testid="stMarkdownContainer"] p').forEach(el=>{
     paint(el,'white-space','nowrap');paint(el,'font-size','14px');
    });
@@ -78,6 +86,9 @@ export default function(component) {
    paint(q.host,'padding',q.collapsed?'4px':'12px');
    q.host.querySelectorAll('[data-testid="stImage"]').forEach(el=>paint(el,'max-width','100%'));
    if(!q.collapsed)q.host.querySelectorAll('img').forEach(el=>{paint(el,'width','80px');paint(el,'max-width','100%');paint(el,'height','auto');});
+   q.host.querySelectorAll('button').forEach(button=>{
+    if(button.textContent.trim().startsWith('WHAT CAN QUILL DO?'))button.querySelectorAll('p').forEach(el=>{paint(el,'font-size','14px');paint(el,'white-space','nowrap');});
+   });
    q.host.querySelectorAll('.st-key-wbs_quill_voice_gender_v32 [role="radiogroup"]').forEach(el=>paint(el,'padding-left','0'));
    if(q.collapsed)q.host.querySelectorAll('img,.wbs-quill-v18-collapse-title').forEach(el=>paint(el,'display','none'));
    if(q.centre){
