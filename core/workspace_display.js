@@ -50,6 +50,18 @@ export default function(component) {
   const desktop=view.innerWidth>=1440,small=single.matches,sidebar=doc.querySelector('[data-testid="stSidebar"]');
   const main=doc.querySelector('[data-testid="stMainBlockContainer"]');
   const q=quillParts();
+  const landscapeWorkspace=!desktop&&!small;
+  if(landscapeWorkspace&&q.centre){
+   // Keep the writing area within the viewport; scrolling it must not move Menu or Quill.
+   const top=Math.max(112,Math.round(q.centre.getBoundingClientRect().top));
+   paint(q.centre,'height',`calc(100dvh - ${top+12}px)`);
+   paint(q.centre,'min-height','0');paint(q.centre,'overflow-y','auto');
+   paint(q.centre,'overflow-x','hidden');paint(q.centre,'overscroll-behavior-y','contain');
+   paint(q.centre,'padding-bottom','24px');
+   const mainScroller=main?.closest('[data-testid="stMain"]');
+   if(mainScroller)paint(mainScroller,'overflow-y','hidden');
+   if(sidebar){paint(sidebar,'top','100px');paint(sidebar,'height','calc(100dvh - 112px)');}
+  }
   if(sidebar&&!desktop){
    // Streamlit pads the scrolling shell as well as the user-content wrapper.
    // Remove the duplicate inset so the approved fixed panel width is usable.

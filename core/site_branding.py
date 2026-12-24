@@ -57,7 +57,7 @@ body [data-testid="stSidebar"] .st-key-wbs_license_trial .wbs-access-notice{disp
 body [data-testid="stSidebar"] .st-key-wbs_license_trial [data-testid="stMarkdownContainer"]:has(> .wbs-access-notice){margin:0!important;height:auto!important;max-height:none!important;overflow:visible!important;}
 </style>"""
 
-CSS += '<style>\nbody [data-testid="stMainBlockContainer"] [data-testid="stHorizontalBlock"]:has(img[alt="WritersBlock Studios"]){background:#081d34!important;box-shadow:0 -12px 0 #081d34,0 20px 0 #081d34!important;isolation:isolate;}\nbody [data-testid="stMainBlockContainer"] [data-testid="stHorizontalBlock"]:has(img[alt="WritersBlock Studios"]) > [data-testid="stColumn"]{background:transparent!important;}\n</style>'
+CSS += '<style>\nbody [data-testid="stMainBlockContainer"] [data-testid="stHorizontalBlock"]:has(img[alt="WritersBlock Studios"]){background:transparent!important;box-shadow:none!important;isolation:isolate;}\nbody [data-testid="stMainBlockContainer"] [data-testid="stHorizontalBlock"]:has(img[alt="WritersBlock Studios"]) > [data-testid="stColumn"]{background:transparent!important;}\n</style>'
 
 CSS += """<style>
 body [data-testid="stSidebar"] .st-key-sidebar_load_saved_item.st-key-sidebar_load_saved_item button,
