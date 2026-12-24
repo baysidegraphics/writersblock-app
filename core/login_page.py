@@ -8,6 +8,8 @@ ROOT = Path(__file__).resolve().parents[1]
 
 
 def render(st, auth, context):
+    from core.hosted_display import install
+    install(st)
     background = base64.b64encode((ROOT / 'assets/login-landscape.png').read_bytes()).decode()
     css = (ROOT / 'themes/login_master.css').read_text(encoding='utf-8')
     css = css.replace('__BACKGROUND__', 'data:image/png;base64,' + background)

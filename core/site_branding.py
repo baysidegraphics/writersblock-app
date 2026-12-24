@@ -6,6 +6,8 @@ OPENING_NOTICE = '<div style="width:100%;text-align:center;color:#ff4b4b;font-si
 SIDEBAR_API_NOTICE = '<div class="wbs-sidebar-api-note" style="font-size:0.80rem;line-height:1.45;text-align:center;margin:0;color:#f2f2f2;">\n    <strong style="color:#ff5a5a;">GOOGLE GEMINI API KEY REQUIRED.</strong><br>\n    <span style="font-size:0.60rem;white-space:nowrap;">Google Free tier may be suitable for light/small projects.</span><br>\n    View information at: <a href="https://writersblockstudios.com/google-api-usage.html" target="_blank" style="color:#ff7777;text-decoration:underline;white-space:nowrap;">Google API setup</a>\n    </div>'
 
 def render_site_header(st, *, show_opening=False):
+    from core.hosted_display import install
+    install(st)
     st.markdown('<style>'+CSS.replace('<style>','').replace('</style>','')+'</style>', unsafe_allow_html=True)
     assets=Path(__file__).resolve().parents[1]/'assets'
     asset=assets/'writersblock-studios-header-blended.svg'
