@@ -21,7 +21,7 @@ export default function(component) {
   }
  }
  const nav=doc.createElement('nav');nav.id='wbs-workspace-controls';nav.setAttribute('aria-label','Workspace panels');
- Object.assign(nav.style,{position:'fixed',right:'12px',bottom:'10px',display:'flex',gap:'4px',padding:'5px',background:'#0b1928',border:'1px solid #37566c',borderRadius:'9px',zIndex:'2000002'});
+ Object.assign(nav.style,{position:'fixed',right:'12px',bottom:'10px',display:'flex',gap:'4px',padding:'5px',background:'#0b1928',border:'2px solid #20bfff',borderRadius:'9px',zIndex:'2000002'});
  for(const [name,label] of [['menu','Menu'],['create','Create'],['quill','Quill'],['resources','Resources']]){
   const button=doc.createElement('button');button.type='button';button.dataset.panel=name;button.textContent=label;
   button.setAttribute('aria-pressed',String(name===panel));
