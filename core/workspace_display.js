@@ -47,10 +47,10 @@ export default function(component) {
  }
  function layout(){
   ticket=0;if(disposed)return;wanted=new Set();
-  const small=single.matches,sidebar=doc.querySelector('[data-testid="stSidebar"]');
+  const desktop=view.innerWidth>=1440,small=single.matches,sidebar=doc.querySelector('[data-testid="stSidebar"]');
   const main=doc.querySelector('[data-testid="stMainBlockContainer"]');
   const q=quillParts();
-  if(sidebar){
+  if(sidebar&&!desktop){
    // Streamlit pads the scrolling shell as well as the user-content wrapper.
    // Remove the duplicate inset so the approved fixed panel width is usable.
    sidebar.querySelectorAll('[data-testid="stSidebarContent"]').forEach(el=>{
@@ -71,8 +71,8 @@ export default function(component) {
   }
   if(main){
    paint(main,'width','100%');paint(main,'max-width','100%');paint(main,'min-width','0');
-   paint(main,'padding-left','12px');paint(main,'padding-bottom','86px');
-   paint(main,'padding-right',small||!q.host?'12px':q.collapsed?'70px':'300px');
+   if(!desktop){paint(main,'padding-left','12px');paint(main,'padding-bottom','86px');}
+   paint(main,'padding-right',small||!q.host?'12px':q.collapsed?'70px':desktop?'365px':'300px');
   }
   if(q.host){
    for(const ghost of q.ghosts){
@@ -81,6 +81,7 @@ export default function(component) {
    if(q.centre){
     for(const [k,v] of Object.entries({width:'100%',minWidth:'0',maxWidth:'100%',flex:'1 1 0px',display:small&&panel!=='create'?'none':'block'}))paint(q.centre,k.replace(/[A-Z]/g,c=>'-'+c.toLowerCase()),v);
    }
+   if(!desktop){
    const values={position:'fixed',top:'112px',bottom:small?'74px':'76px',right:'12px',left:small?'12px':'auto',width:small?'auto':q.collapsed?'44px':'272px',minWidth:'0',maxWidth:small?'calc(100vw - 24px)':q.collapsed?'44px':'272px',height:'auto',maxHeight:'calc(100dvh - 190px)',overflowY:'auto',overflowX:'hidden',boxSizing:'border-box',zIndex:'100002',display:small&&panel!=='quill'?'none':'block'};
    for(const [key,value] of Object.entries(values))paint(q.host,key.replace(/[A-Z]/g,c=>'-'+c.toLowerCase()),value);
    paint(q.host,'padding',q.collapsed?'4px':'12px');
@@ -91,9 +92,10 @@ export default function(component) {
    });
    q.host.querySelectorAll('.st-key-wbs_quill_voice_gender_v32 [role="radiogroup"]').forEach(el=>paint(el,'padding-left','0'));
    if(q.collapsed)q.host.querySelectorAll('img,.wbs-quill-v18-collapse-title').forEach(el=>paint(el,'display','none'));
+   }
    if(q.centre){
     const openSidebar=sidebar&&sidebar.getAttribute('aria-expanded')!=='false';
-    const available=q.centre.getBoundingClientRect().width||(view.innerWidth-(small?0:openSidebar?272:0)-(small?0:q.collapsed?70:300)-24);
+    const available=q.centre.getBoundingClientRect().width||(view.innerWidth-(small?0:openSidebar?(desktop?336:272):0)-(small?0:q.collapsed?70:desktop?365:300)-24);
     if(available<=520)q.centre.querySelectorAll('[data-testid="stHorizontalBlock"]').forEach(group=>{
      const fields=Array.from(group.children).filter(el=>el.matches(columns));
      if(fields.length===2&&group.querySelector('input,textarea,select,[data-testid="stSelectbox"]')){
@@ -106,6 +108,7 @@ export default function(component) {
     });
    }
   }
+  nav.style.display=desktop?'none':'flex';
   nav.style.left=small?'8px':'auto';nav.style.right=small?'8px':'12px';nav.style.bottom='8px';
   nav.style.justifyContent=small?'space-around':'flex-start';
   for(const b of nav.children){b.setAttribute('aria-pressed',String(b.dataset.panel===panel));b.style.background=b.dataset.panel===panel?'#193b4e':'transparent';}
