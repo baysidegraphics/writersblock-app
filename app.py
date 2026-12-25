@@ -7163,6 +7163,10 @@ _startup_access_active = bool(
 )
 
 # Account onboarding belongs to the main website, not the writing workspace.
+import core.sidebar_controls as _wbs_sidebar_controls
+if getattr(_wbs_sidebar_controls, 'SIDEBAR_CONTROLS_VERSION', 0) != 2:
+    _reload_format_presentation(_wbs_sidebar_controls)
+_wbs_sidebar_controls.initialize_workspace_panels(st)
 render_site_header(st, show_opening=False)
 from core.session_controls import render_workspace_logout
 render_workspace_logout(st, _wbs_auth)

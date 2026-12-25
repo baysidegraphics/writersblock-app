@@ -86,7 +86,10 @@ export default function(component) {
    paint(main,'width','100%');paint(main,'max-width','100%');paint(main,'min-width','0');
    if(!desktop){paint(main,'padding-left','12px');paint(main,'padding-bottom',small?'86px':'24px');}
    paint(main,'padding-right',small||!q.host?'12px':q.collapsed?'70px':desktop?'365px':'300px');
+   if(!small&&sidebar?.getAttribute('aria-expanded')==='false')paint(main,'padding-left','64px');
   }
+  const menuOpenButton=doc.querySelector('[data-testid="stExpandSidebarButton"]');
+  if(menuOpenButton)paint(menuOpenButton,'display',small?'none':'flex');
   if(q.host){
    for(const ghost of q.ghosts){
     for(const [k,v] of Object.entries({position:'static',width:small?'100%':'0',minWidth:'0',maxWidth:small?'100%':'0',flex:small?'1 1 100%':'0 0 0px',padding:'0',border:'0',overflow:'visible',...(small?{height:'auto',maxHeight:'none',top:'auto'}:{})}))paint(ghost,k.replace(/[A-Z]/g,c=>'-'+c.toLowerCase()),v);
